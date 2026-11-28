@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title id="page-title">Enti d'Istruzione e Formazione | CulturaLavoro</title>
-    <meta name="description" content="Enti d'istruzione e formazione nei settori Musei, Biblioteche, Archivi e Digital per distinguersi nel settore culturale.">
+    <meta name="description" content="Enti d'istruzione e formazione nei settori Musei, Biblioteche, Archivi e Digital per formarsi e distinguersi nel settore culturale.">
     <meta name="robots" content="index, follow">
 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -162,7 +162,7 @@
             font-weight: 700;
             margin-bottom: 10px;
             line-height: 1.3;
-            padding-right: 48px;
+            padding-right: 64px;
         }
 
         .badge-container {
@@ -192,7 +192,7 @@
             text-transform: uppercase;
             font-weight: 700;
             color: #6E6E73;
-            margin-top: 12px;
+            margin-top: 10px;
             letter-spacing: 0.05em;
         }
 
@@ -207,7 +207,7 @@
             font-size: 0.875rem;
             color: var(--text-muted);
             line-height: 1.5;
-            margin: 4px 0 6px;
+            margin: 4px 0 4px;
         }
 
         .btn-site {
@@ -254,58 +254,15 @@
 </head>
 <body class="bg-slate-50 text-slate-900">
 
-    <!-- HEADER / NAV BAR -->
-    <header class="border-b border-slate-200 bg-white sticky top-0 z-40 shadow-sm">
-      <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between relative" aria-label="Navigazione principale">
-
-        <a href="index.html" class="text-slate-900 font-extrabold text-lg tracking-tight hover:text-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded px-1 py-0.5 transition-colors shrink-0">
-          CulturaLavoro <span class="text-xs font-semibold text-slate-600 block sm:inline sm:ml-2 uppercase tracking-widest">Guida Professionale</span>
-        </a>
-
-        <button id="mobile-menu-btn"
-                type="button"
-                class="md:hidden p-2 text-slate-800 hover:text-orange-600 hover:bg-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
-                aria-expanded="false"
-                aria-controls="mobile-menu"
-                aria-label="Apri menu di navigazione">
-          <svg id="icon-open" class="w-6 h-6 block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-
-        <ul class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-semibold text-slate-700 tracking-wide">
-          <li><a href="index.html" class="hover:text-orange-600 transition-colors">Home</a></li>
-          <li><a href="biblioteca.html" aria-current="page" class="text-orange-600 font-bold border-b-2 border-orange-500 pb-1">Biblioteca</a></li>
-          <li><a href="archivio.html" class="hover:text-orange-600 transition-colors">Archivio</a></li>
-          <li><a href="museo.html" class="hover:text-orange-600 transition-colors">Museo</a></li>
-          <li><a href="digital.html" class="hover:text-orange-600 transition-colors">Digital</a></li>
-          <li><a href="database/index.html" class="hover:text-orange-600 transition-colors">Database</a></li>
-          <li><a href="sitografia.html" class="hover:text-orange-600 transition-colors">Sitografia</a></li>
-        </ul>
-
-        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-xl md:hidden">
-          <ul class="flex flex-col py-4 px-6 gap-2 text-base font-semibold text-slate-800">
-            <li><a href="index.html" class="block py-2 hover:text-orange-600">Home</a></li>
-            <li><a href="biblioteca.html" class="block py-2 text-orange-600 font-bold pl-2 border-l-4 border-orange-500">Biblioteca</a></li>
-            <li><a href="archivio.html" class="block py-2 hover:text-orange-600">Archivio</a></li>
-            <li><a href="museo.html" class="block py-2 hover:text-orange-600">Museo</a></li>
-            <li><a href="digital.html" class="block py-2 hover:text-orange-600">Digital</a></li>
-            <li><a href="database/index.html" class="block py-2 hover:text-orange-600">Database</a></li>
-            <li><a href="sitografia.html" class="block py-2 hover:text-orange-600">Sitografia</a></li>
-          </ul>
-        </div>
-      </nav>
-    </header>
+    <div id="site-navbar"></div>
+    <script src="navbar.js" data-root="" data-page="istruzione"></script>
 
     <!-- MAIN CONTENT -->
     <main id="main-content" class="container-custom">
 
         <div class="hero-section">
             <h1 id="hero-title" class="hero-title">Enti d'Istruzione e Formazione</h1>
-            <p id="hero-subtitle" class="hero-subtitle">Percorsi, atenei, scuole e piattaforme per formarsi e distinguersi nel settore culturale</p>
+            <p id="hero-subtitle" class="hero-subtitle">Come formarsi per distinguersi nei settori Musei, Biblioteche, Archivi e Digital</p>
 
             <!-- Filtri per Settore: Musei, Biblioteche, Archivi, Digital -->
             <div class="flex flex-wrap justify-center gap-2 mb-5" role="group" aria-label="Filtra per settore">
@@ -317,8 +274,8 @@
             </div>
 
             <div class="search-wrapper">
-                <label for="hero-search" class="sr-only">Cerca enti di formazione, competenze, email o province</label>
-                <input type="search" id="hero-search" placeholder="Cerca enti, competenze, email o province..." aria-label="Cerca nel database istruzione">
+                <label for="hero-search" class="sr-only">Cerca enti, corsi, costi, modalità o competenze</label>
+                <input type="search" id="hero-search" placeholder="Cerca enti, CAA, libro antico, gratuito, febbraio..." aria-label="Cerca nel database istruzione">
             </div>
 
             <p id="results-count" class="mt-4 text-sm font-medium text-slate-600" aria-live="polite" role="status"></p>
@@ -360,22 +317,6 @@
     <script src="istruzione-data.js"></script>
     <script>
       document.addEventListener('DOMContentLoaded', () => {
-        // Menu mobile
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const iconOpen = document.getElementById('icon-open');
-        const iconClose = document.getElementById('icon-close');
-
-        if (mobileBtn && mobileMenu) {
-          mobileBtn.addEventListener('click', () => {
-            const isExpanded = mobileBtn.getAttribute('aria-expanded') === 'true';
-            mobileBtn.setAttribute('aria-expanded', String(!isExpanded));
-            mobileMenu.classList.toggle('hidden');
-            if (iconOpen) iconOpen.classList.toggle('hidden');
-            if (iconClose) iconClose.classList.toggle('hidden');
-          });
-        }
-
         const searchInput = document.getElementById('hero-search');
         const emptyState = document.getElementById('empty-state');
         const resultsCount = document.getElementById('results-count');
@@ -403,6 +344,9 @@
             ${pilloleHTML}
             <h3 class="ente-nome">${ente.nome}</h3>
             ${ente.tipologia ? `<div class="info-label">Tipologia</div><div class="info-content">${ente.tipologia}</div>` : ''}
+            ${ente.costo ? `<div class="info-label">Costo</div><div class="info-content">${ente.costo}</div>` : ''}
+            ${ente.modalita ? `<div class="info-label">Modalità</div><div class="info-content">${ente.modalita}</div>` : ''}
+            ${ente.periodo ? `<div class="info-label">Periodo</div><div class="info-content">${ente.periodo}</div>` : ''}
             ${ente.focus ? `<div class="info-label">Focus</div><p class="focus-text">${ente.focus}</p>` : ''}
             ${contattoValore ? `<div class="info-label">${etichettaContatto}</div><div class="info-content">${contattoValore}</div>` : ''}
             <a href="${ente.sito}" target="_blank" rel="noopener noreferrer" class="btn-site">${ente.testoBtn || 'Sito Ufficiale'} →</a>
@@ -421,6 +365,9 @@
             const matchQuery = query === '' ||
               (ente.nome && ente.nome.toLowerCase().includes(query)) ||
               (ente.tipologia && ente.tipologia.toLowerCase().includes(query)) ||
+              (ente.costo && ente.costo.toLowerCase().includes(query)) ||
+              (ente.modalita && ente.modalita.toLowerCase().includes(query)) ||
+              (ente.periodo && ente.periodo.toLowerCase().includes(query)) ||
               (ente.focus && ente.focus.toLowerCase().includes(query)) ||
               (ente.province && ente.province.some(p => p.toLowerCase().includes(query))) ||
               (ente.email && ente.email.toLowerCase().includes(query)) ||
