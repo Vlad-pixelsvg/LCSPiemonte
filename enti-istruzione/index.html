@@ -356,7 +356,7 @@
 
         function renderizzatore() {
           const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-          const dati = Array.isArray(window.databaseIstruzione) ? databaseIstruzione : [];
+          const dati = typeof databaseIstruzione !== 'undefined' && Array.isArray(databaseIstruzione) ? databaseIstruzione : [];
 
           const entiFiltrati = dati.filter(ente => {
             const settoriEnte = (ente.settori || []).map(s => s.toLowerCase());
