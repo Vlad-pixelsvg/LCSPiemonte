@@ -1,1 +1,89 @@
 
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog.css">
+  <title>{{TITOLO}} · Blog · LCSPiemonte</title>
+  <meta name="description" content="{{DESCRIZIONE}}">
+  <link rel="canonical" href="{{CANONICAL_URL}}">
+  {{JSON_LD}}
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <div class="topbar"></div>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html"><b>LCSPiemonte</b><small>GUIDA PROFESSIONALE</small></a>
+      <button class="chip menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="nav" id="menu" aria-label="Principale">
+        <a href="../index.html">Home</a>
+        <a href="../biblioteca.html">Biblioteca</a>
+        <a href="../archivio.html">Archivio</a>
+        <a href="../digital.html">Digital</a>
+        <a href="index.html" aria-current="page">Blog</a>
+        <a href="../database/">Database</a>
+        <a href="../enti-istruzione/">Formazione</a>
+        <a href="../sitografia.html">Sitografia</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap layout">
+    <main id="contenuto" class="article">
+      <nav class="crumbs" aria-label="Percorso di navigazione">
+        <a href="index.html">Blog</a> / <span>{{CAT_LABEL}}</span> / <span aria-current="page">{{TITOLO}}</span>
+      </nav>
+      <article style="margin-top:24px">
+        <span class="pill {{CAT_CODE}}">{{CAT_LABEL}}</span>
+        <h1>{{TITOLO}}</h1>
+        <p class="lead">{{LEAD}}</p>
+        <p class="meta" style="margin:20px 0 32px">Redazione · <time datetime="{{DATA}}">{{DATA}}</time> · {{MINUTI}} min di lettura</p>
+        {{FIGURA}}
+        {{CONTENUTO}}
+      </article>
+    </main>
+
+    <aside class="aside" aria-label="Indice e risorse">
+      <nav class="card" aria-labelledby="toc">
+        <h2 id="toc">In questo articolo</h2>
+        <ul>
+          {{TOC}}
+        </ul>
+      </nav>
+      <div class="card">
+        <h2>Dalla guida</h2>
+        <p>Approfondisci i percorsi di accesso alla professione nel settore MAB.</p>
+        <a class="more" href="../index.html">Vai alla guida →</a>
+      </div>
+    </aside>
+  </div>
+
+  <section class="wrap" aria-labelledby="co" style="margin-top:72px">
+    <h2 id="co" class="sec">Continua a leggere</h2>
+    <div class="grid">
+      {{CORRELATI}}
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>LCSPiemonte</strong> · Guida professionale a biblioteche, archivi e musei in Piemonte</p>
+      <p><a href="../sitografia.html">Sitografia</a> · <a href="../enti-istruzione/">Formazione</a></p>
+    </div>
+  </footer>
+
+  <script>
+    var b = document.querySelector(".menu-btn"), m = document.getElementById("menu");
+    b.addEventListener("click", function () {
+      var o = m.classList.toggle("open");
+      b.setAttribute("aria-expanded", o);
+      b.textContent = o ? "Chiudi" : "Menu";
+    });
+  </script>
+</body>
+</html>
