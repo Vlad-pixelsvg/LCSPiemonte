@@ -1,1 +1,118 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog.css">
+  <title>Blog MAB e digitale · LCSPiemonte</title>
+  <meta name="description" content="Notizie, strumenti e riflessioni su musei, archivi e biblioteche nell'era digitale, in Piemonte.">
+  <link rel="canonical" href="{{CANONICAL_URL}}">
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <div class="topbar"></div>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="../index.html"><b>LCSPiemonte</b><small>GUIDA PROFESSIONALE</small></a>
+      <button class="chip menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="nav" id="menu" aria-label="Principale">
+        <a href="../index.html">Home</a>
+        <a href="../biblioteca.html">Biblioteca</a>
+        <a href="../archivio.html">Archivio</a>
+        <a href="../digital.html">Digital</a>
+        <a href="index.html" aria-current="page">Blog</a>
+        <a href="../database/">Database</a>
+        <a href="../enti-istruzione/">Formazione</a>
+        <a href="../sitografia.html">Sitografia</a>
+      </nav>
+    </div>
+  </header>
 
+  <main id="contenuto" class="wrap">
+    <section class="hero">
+      <h1>Il blog su musei, archivi e biblioteche <span class="hl">nell'era digitale.</span></h1>
+      <p>Notizie, strumenti e riflessioni per orientarsi nel lavoro culturale in Piemonte, tra pubblico, privato e fondazioni.</p>
+      <form class="search" role="search" onsubmit="return false;">
+        <div>
+          <label for="q">Cerca nel blog</label>
+          <input id="q" name="q" type="search" placeholder="Es. bandi, catalogazione, METS...">
+        </div>
+        <button class="chip dark" type="submit" style="min-height:48px;border-radius:10px">Cerca</button>
+      </form>
+    </section>
+
+    <div class="filters" role="group" aria-labelledby="fl">
+      <p id="fl">Filtra per area</p>
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Tutti</button>
+      <button class="chip" type="button" data-f="B" aria-pressed="false">Biblioteca</button>
+      <button class="chip" type="button" data-f="A" aria-pressed="false">Archivio</button>
+      <button class="chip" type="button" data-f="M" aria-pressed="false">Museo</button>
+      <button class="chip" type="button" data-f="D" aria-pressed="false">Digital</button>
+    </div>
+
+    <h2 class="sec">In evidenza <span>/ L'articolo del momento</span></h2>
+    {{IN_EVIDENZA}}
+
+    <h2 class="sec" style="margin-top:64px">Ultimi articoli <span>/ Dal blog</span></h2>
+    <p class="meta" id="count" role="status" style="margin:-8px 0 16px"></p>
+    <div class="grid" id="lista">
+      {{LISTA_ARTICOLI}}
+    </div>
+
+    <section class="card cta" aria-labelledby="gd">
+      <div style="max-width:620px">
+        <h2 id="gd">Cerchi lavoro nei MAB?</h2>
+        <p>La guida mappa percorsi pubblici, cooperative e fondazioni, con il database degli enti in Piemonte.</p>
+      </div>
+      <a class="chip" href="../database/">Vai al database →</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>LCSPiemonte</strong> · Guida professionale a biblioteche, archivi e musei in Piemonte</p>
+      <p><a href="../sitografia.html">Sitografia</a> · <a href="../enti-istruzione/">Formazione</a></p>
+    </div>
+  </footer>
+
+  <script>
+    var b = document.querySelector(".menu-btn"), m = document.getElementById("menu");
+    b.addEventListener("click", function () {
+      var o = m.classList.toggle("open");
+      b.setAttribute("aria-expanded", o);
+      b.textContent = o ? "Chiudi" : "Menu";
+    });
+
+    var cards = [].slice.call(document.querySelectorAll("#lista .card")),
+        fb = document.querySelectorAll("[data-f]"),
+        ct = document.getElementById("count"),
+        qInput = document.getElementById("q"),
+        currentCat = "all";
+
+    function upd() {
+      var q = (qInput.value || "").trim().toLowerCase(), n = 0;
+      cards.forEach(function (c) {
+        var matchCat = currentCat === "all" || c.dataset.cat === currentCat;
+        var matchTxt = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+        var s = matchCat && matchTxt;
+        c.hidden = !s;
+        if (s) n++;
+      });
+      ct.textContent = n + (n === 1 ? " articolo" : " articoli");
+    }
+
+    fb.forEach(function (x) {
+      x.addEventListener("click", function () {
+        fb.forEach(function (y) { y.setAttribute("aria-pressed", y === x); });
+        currentCat = x.dataset.f;
+        upd();
+      });
+    });
+    qInput.addEventListener("input", upd);
+    upd();
+  </script>
+</body>
+</html>
