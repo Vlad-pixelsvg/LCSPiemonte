@@ -103,28 +103,29 @@
 <body class="bg-slate-50 text-slate-900">
 
     <!-- HEADER / NAV BAR -->
-    <header class="border-b border-slate-200 bg-white sticky top-0 z-40 shadow-sm">
+    <header class="border-b border-slate-200 bg-white sticky top-0 z-50 shadow-sm">
       <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between relative" aria-label="Navigazione principale">
         
-        <a href="index.html" class="text-slate-900 font-extrabold text-lg tracking-tight hover:text-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded px-1 py-0.5 transition-colors shrink-0">
+        <a href="../index.html" class="text-slate-900 font-extrabold text-lg tracking-tight hover:text-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded px-1 py-0.5 transition-colors shrink-0">
           CulturaLavoro <span class="text-xs font-semibold text-slate-600 block sm:inline sm:ml-2 uppercase tracking-widest">Guida Professionale</span>
         </a>
 
         <button id="mobile-menu-btn" 
                 type="button"
-                class="md:hidden p-2 text-slate-800 hover:text-orange-600 hover:bg-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                class="lg:hidden p-2 text-slate-800 hover:text-orange-600 hover:bg-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 touch-manipulation"
                 aria-expanded="false" 
                 aria-controls="mobile-menu"
                 aria-label="Apri menu di navigazione">
-          <svg id="icon-open" class="w-6 h-6 block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="icon-open" class="w-6 h-6 block pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
-          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg id="icon-close" class="w-6 h-6 hidden pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
           </svg>
         </button>
 
-       <ul class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-semibold text-slate-700 tracking-wide">
+        <!-- Menu Desktop -->
+        <ul class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-semibold text-slate-700 tracking-wide">
             <li><a href="../index.html" class="pb-1 hover:text-orange-600 transition-colors">Home</a></li>
             <li><a href="../biblioteca.html" class="pb-1 hover:text-orange-600 transition-colors">Biblioteca</a></li>
             <li><a href="../archivio.html" class="pb-1 hover:text-orange-600 transition-colors">Archivio</a></li>
@@ -135,7 +136,7 @@
             <li><a href="../sitografia.html" class="pb-1 hover:text-orange-600 transition-colors">Sitografia</a></li>
         </ul>
 
-       <!-- Menu Mobile -->
+        <!-- Menu Mobile -->
         <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-xl lg:hidden z-50">
             <ul class="flex flex-col py-4 px-6 gap-1.5 text-base font-semibold text-slate-800">
                 <li><a href="../index.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Home</a></li>
@@ -146,7 +147,7 @@
                 <li><a href="index.html" class="block py-2 px-2 rounded-lg text-orange-600 bg-orange-50" aria-current="page">Database</a></li>
                 <li><a href="../enti-istruzione/index.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Formazione</a></li>
                 <li><a href="../sitografia.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Sitografia</a></li>
-             </ul>
+            </ul>
         </div>
        
       </nav>
@@ -159,7 +160,7 @@
             <h1 id="hero-title" class="hero-title">CulturaLavoro Piemonte</h1>
             <p id="hero-subtitle" class="hero-subtitle">Archivio completo degli enti culturali della Regione</p>
             
-           <div class="flex flex-wrap justify-center gap-2 mb-8">
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
                 <a href="index.html?regione=piemonte" class="region-pill px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-orange-600 hover:text-white transition-colors shadow-sm" data-reg="piemonte">Piemonte</a>
                 <a href="index.html?regione=lombardia" class="region-pill px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-orange-600 hover:text-white transition-colors shadow-sm" data-reg="lombardia">Lombardia</a>
                 <a href="index.html?regione=valle-d-aosta" class="region-pill px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-orange-600 hover:text-white transition-colors shadow-sm" data-reg="valle-d-aosta">Valle d'Aosta</a>
@@ -217,6 +218,47 @@
     <script src="enti-data.js"></script>
     <script>
       document.addEventListener('DOMContentLoaded', () => {
+        // Gestione Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+
+        if (mobileMenuBtn && mobileMenu) {
+            const setMenuState = (open) => {
+                mobileMenu.classList.toggle('hidden', !open);
+                mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                mobileMenuBtn.setAttribute('aria-label', open ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione');
+                if (iconOpen) iconOpen.classList.toggle('hidden', open);
+                if (iconClose) iconClose.classList.toggle('hidden', !open);
+            };
+
+            mobileMenuBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setMenuState(mobileMenu.classList.contains('hidden'));
+            });
+
+            mobileMenu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => setMenuState(false));
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!mobileMenu.classList.contains('hidden') &&
+                    !mobileMenu.contains(e.target) &&
+                    !mobileMenuBtn.contains(e.target)) {
+                    setMenuState(false);
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                    setMenuState(false);
+                    mobileMenuBtn.focus();
+                }
+            });
+        }
+
         const urlParams = new URLSearchParams(window.location.search);
         const paramRegione = (urlParams.get('regione') || 'piemonte').toLowerCase().trim();
         
