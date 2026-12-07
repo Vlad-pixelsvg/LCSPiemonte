@@ -9,76 +9,114 @@
 </head>
 <body class="bg-white text-slate-900 font-sans antialiased leading-relaxed pb-20">
 
-        
-   <!-- HEADER / NAV BAR -->
-    <header class="border-b border-slate-200 bg-white sticky top-0 z-40 shadow-sm">
-      <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between relative" aria-label="Navigazione principale">
-        
-        <a href="index.html" class="text-slate-900 font-extrabold text-lg tracking-tight hover:text-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded px-1 py-0.5 transition-colors shrink-0">
-          CulturaLavoro <span class="text-xs font-semibold text-slate-600 block sm:inline sm:ml-2 uppercase tracking-widest">Guida Professionale</span>
-        </a>
+    <!-- HEADER / NAV BAR -->
+    <header class="border-b border-slate-200 bg-white sticky top-0 z-50 shadow-sm">
+        <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between relative" aria-label="Navigazione principale">
+            <a href="index.html" class="text-slate-900 font-extrabold text-lg tracking-tight hover:text-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded px-1 py-0.5 transition-colors shrink-0">
+                CulturaLavoro <span class="text-xs font-semibold text-slate-600 block sm:inline sm:ml-2 uppercase tracking-widest">Guida Professionale</span>
+            </a>
 
-        <button id="mobile-menu-btn" 
-                type="button"
-                class="md:hidden p-2 text-slate-800 hover:text-orange-600 hover:bg-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
-                aria-expanded="false" 
-                aria-controls="mobile-menu"
-                aria-label="Apri menu di navigazione">
-          <svg id="icon-open" class="w-6 h-6 block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
+            <button id="mobile-menu-btn"
+                    type="button"
+                    class="lg:hidden p-2 text-slate-800 hover:text-orange-600 hover:bg-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 touch-manipulation"
+                    aria-expanded="false"
+                    aria-controls="mobile-menu"
+                    aria-label="Apri menu di navigazione">
+                <svg id="icon-open" class="w-6 h-6 block pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <svg id="icon-close" class="w-6 h-6 hidden pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
 
-        <ul class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-semibold text-slate-700 tracking-wide">
-          <li><a href="index.html" class="hover:text-orange-600 transition-colors">Home</a></li>
-          <li><a href="biblioteca.html" class="hover:text-orange-600 transition-colors">Biblioteca</a></li>
-          <li><a href="archivio.html" class="hover:text-orange-600 transition-colors">Archivio</a></li>
-          <li><a href="museo.html" class="hover:text-orange-600 transition-colors">Museo</a></li>
-          <li><a href="digital.html" class="hover:text-orange-600 transition-colors">Digital</a></li>
-          <li><a href="database/index.html" class="hover:text-orange-600 transition-colors">Database</a></li>
-          <li><a href="enti-istruzione/index.html" class="hover:text-orange-600 transition-colors">Formazione</a></li>
-          <li><a href="sitografia.html" class="hover:text-orange-600 transition-colors">Sitografia</a></li>
-        </ul>
+            <!-- Menu Desktop -->
+            <ul class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-semibold text-slate-700 tracking-wide">
+                <li><a href="index.html" class="pb-1 hover:text-orange-600 transition-colors">Home</a></li>
+                <li><a href="biblioteca.html" class="pb-1 hover:text-orange-600 transition-colors">Biblioteca</a></li>
+                <li><a href="archivio.html" class="pb-1 hover:text-orange-600 transition-colors">Archivio</a></li>
+                <li><a href="museo.html" class="pb-1 hover:text-orange-600 transition-colors">Museo</a></li>
+                <li><a href="digital.html" class="pb-1 text-orange-600 border-b-2 border-orange-600" aria-current="page">Digital</a></li>
+                <li><a href="database/index.html" class="pb-1 hover:text-orange-600 transition-colors">Database</a></li>
+                <li><a href="enti-istruzione/index.html" class="pb-1 hover:text-orange-600 transition-colors">Formazione</a></li>
+                <li><a href="sitografia.html" class="pb-1 hover:text-orange-600 transition-colors">Sitografia</a></li>
+            </ul>
 
-        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-xl md:hidden">
-          <ul class="flex flex-col py-4 px-6 gap-2 text-base font-semibold text-slate-800">
-            <li><a href="index.html" class="block py-2 hover:text-orange-600">Home</a></li>
-            <li><a href="biblioteca.html" class="block py-2 hover:text-orange-600">Biblioteca</a></li>
-            <li><a href="archivio.html" class="block py-2 hover:text-orange-600">Archivio</a></li>
-            <li><a href="museo.html" class="block py-2 hover:text-orange-600">Museo</a></li>
-            <li><a href="digital.html" class="block py-2 hover:text-orange-600">Digital</a></li>
-            <li><a href="database/index.html" class="block py-2 hover:text-orange-600">Database</a></li>
-            <li><a href="enti-istruzione/index.html" class="block py-2 hover:text-orange-600">Formazione</a></li>
-            <li><a href="sitografia.html" class="block py-2 hover:text-orange-600">Sitografia</a></li>
-          </ul>
-        </div>
-      </nav>
+            <!-- Menu Mobile -->
+            <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-xl lg:hidden z-50">
+                <ul class="flex flex-col py-4 px-6 gap-1.5 text-base font-semibold text-slate-800">
+                    <li><a href="index.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Home</a></li>
+                    <li><a href="biblioteca.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Biblioteca</a></li>
+                    <li><a href="archivio.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Archivio</a></li>
+                    <li><a href="museo.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Museo</a></li>
+                    <li><a href="digital.html" class="block py-2 px-2 rounded-lg text-orange-600 bg-orange-50" aria-current="page">Digital</a></li>
+                    <li><a href="database/index.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Database</a></li>
+                    <li><a href="enti-istruzione/index.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Formazione</a></li>
+                    <li><a href="sitografia.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Sitografia</a></li>
+                </ul>
+            </div>
+        </nav>
     </header>
+
     <main>
 
-        <!-- HERO SECTION -->
-        <section class="max-w-4xl mx-auto px-6 pt-16 pb-12 text-center">
-            <h1 class="text-3xl sm:text-5xl font-medium tracking-tight leading-tight text-black mb-6">
-                Oggi ogni professionista culturale è un operatore digitale
-                <span class="relative inline-block">
-                    Spazio alle Competenze
-                    <span aria-hidden="true" class="absolute left-0 bottom-1 w-full h-1 bg-orange-600 rounded"></span>
-                </span>.
-            </h1>
-            <p class="text-lg text-slate-700 leading-relaxed max-w-3xl mx-auto">
-                Ogni profilo culturale digitale possiede un'identità ben precisa, strumenti dedicati e un ruolo cruciale nella trasformazione del dato in conoscenza diffusa.
-            </p>
+        <!-- HERO SECTION RINNOVATA -->
+        <section class="bg-slate-50 border-b border-slate-200/80 py-14 sm:py-16">
+            <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7">
+                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-700 bg-orange-100/80 border border-orange-200 px-3.5 py-1.5 rounded-full mb-4">
+                        Competenze &amp; Filiera MAB
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-4">
+                        Competenze digitali per il <span class="text-orange-600">patrimonio culturale</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-7 max-w-2xl">
+                        Ogni profilo culturale digitale possiede un'identità ben precisa, strumenti dedicati e un ruolo concreto lungo tutta la filiera che trasforma il dato in conoscenza accessibile.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#profili-digitali" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-orange-600 text-white text-sm font-bold shadow-sm hover:bg-orange-700 transition-colors">
+                            Esplora i 4 profili
+                        </a>
+                        <a href="#ciclo-mab" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-white text-slate-800 text-sm font-bold border border-slate-300 hover:border-orange-500 hover:text-orange-600 transition-colors">
+                            Ciclo di vita in 7 fasi
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
+                            Ruoli chiave del comparto digitale
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-sm font-bold text-slate-800">1. Bibliotecario Digitale</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-blue-50 text-blue-700">IIIF · OAI-PMH</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-sm font-bold text-slate-800">2. Archivista Digitale</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-orange-50 text-orange-700">EAD · AgID</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-sm font-bold text-slate-800">3. Metadata Specialist</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-green-50 text-green-700">METS · LOD</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <span class="text-sm font-bold text-slate-800">4. Cultural Storyteller</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-purple-50 text-purple-700">Mostre · GeoJSON</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- SEZIONE 1: BIBLIOTECARIO DIGITALE -->
-        <section class="py-20 border-b border-slate-100 bg-white">
+        <section id="profili-digitali" class="py-20 border-b border-slate-100 bg-white">
             <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div>
                     <span class="inline-block text-xs font-bold px-3.5 py-1.5 rounded-full tracking-wider uppercase mb-3 bg-blue-50 text-blue-700">
-                        Repository & Accesso Aperto
+                        Repository &amp; Accesso Aperto
                     </span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4 leading-tight">
                         <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-blue-700 text-white font-extrabold text-sm mr-2 align-middle">1</span>
@@ -157,7 +195,7 @@
 
                 <div class="order-1 lg:order-2">
                     <span class="inline-block text-xs font-bold px-3.5 py-1.5 rounded-full tracking-wider uppercase mb-3 bg-orange-50 text-orange-700">
-                        Conservazione & Born Digital
+                        Conservazione &amp; Born Digital
                     </span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4 leading-tight">
                         <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-orange-600 text-white font-extrabold text-sm mr-2 align-middle">2</span>
@@ -168,7 +206,7 @@
                     </p>
                     <ul class="space-y-3 text-slate-700 text-base">
                         <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-orange-600 before:font-bold">
-                            <strong>Modellazione XML EAD & EAC-CPF:</strong> Traduzione delle strutture complesse degli archivi storici e delle relazioni tra soggetti produttori e conservatori.
+                            <strong>Modellazione XML EAD &amp; EAC-CPF:</strong> Traduzione delle strutture complesse degli archivi storici e delle relazioni tra soggetti produttori e conservatori.
                         </li>
                         <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-orange-600 before:font-bold">
                             <strong>Conservazione a Norma:</strong> Applicazione delle regole tecniche AgID per i depositi digitali protetti, evitando l'obsolescenza dei formati.
@@ -186,7 +224,7 @@
             <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div>
                     <span class="inline-block text-xs font-bold px-3.5 py-1.5 rounded-full tracking-wider uppercase mb-3 bg-green-50 text-green-700">
-                        Data Governance & LOD
+                        Data Governance &amp; LOD
                     </span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4 leading-tight">
                         <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-green-700 text-white font-extrabold text-sm mr-2 align-middle">3</span>
@@ -256,7 +294,7 @@
 
                 <div class="order-1 lg:order-2">
                     <span class="inline-block text-xs font-bold px-3.5 py-1.5 rounded-full tracking-wider uppercase mb-3 bg-purple-50 text-purple-700">
-                        Valorizzazione & Engagement
+                        Valorizzazione &amp; Engagement
                     </span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4 leading-tight">
                         <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-purple-700 text-white font-extrabold text-sm mr-2 align-middle">4</span>
@@ -281,7 +319,7 @@
         </section>
 
         <!-- SEZIONE CICLO DI VITA COMPLETO DELL'ARCHIVIO DIGITALE -->
-        <section class="py-24 bg-white border-t-2 border-slate-900">
+        <section id="ciclo-mab" class="py-24 bg-white border-t-2 border-slate-900">
             <div class="max-w-6xl mx-auto px-6">
 
                 <div class="text-center max-w-3xl mx-auto mb-16">
@@ -344,7 +382,7 @@
 
                     <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-orange-600">
                         <span class="text-3xl font-black text-orange-600 leading-none mb-4 block">05</span>
-                        <h3 class="text-xl font-extrabold text-slate-900 mb-2.5">Archiviazione & Preservation</h3>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-2.5">Archiviazione &amp; Preservation</h3>
                         <p class="text-sm text-slate-700 leading-relaxed mb-4">
                             Ingestione nei depositi digitali protetti, monitoraggio delle impronte checksum (MD5/SHA256) e piani di preservazione contro l'obsolescenza dei formati.
                         </p>
@@ -387,9 +425,6 @@
         <p>© CulturaLavoro / LCSPiemonte — Guida per accedere alle professioni culturali e MAB in Piemonte.</p>
     </footer>
 
-    <!-- =====================================================================
-         SCRIPT MENU MOBILE (COPIA E INCOLLA SULLE ALTRE PAGINE CON LA HEADER)
-         ===================================================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -397,43 +432,42 @@
             const iconOpen = document.getElementById('icon-open');
             const iconClose = document.getElementById('icon-close');
 
-            if (!mobileMenuBtn || !mobileMenu) return;
+            if (mobileMenuBtn && mobileMenu) {
+                const setMenuState = (open) => {
+                    mobileMenu.classList.toggle('hidden', !open);
+                    mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    mobileMenuBtn.setAttribute('aria-label', open ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione');
+                    if (iconOpen) iconOpen.classList.toggle('hidden', open);
+                    if (iconClose) iconClose.classList.toggle('hidden', !open);
+                };
 
-            function setMenuState(open) {
-                mobileMenu.classList.toggle('hidden', !open);
-                mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-                mobileMenuBtn.setAttribute('aria-label', open ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione');
-                if (iconOpen) iconOpen.classList.toggle('hidden', open);
-                if (iconClose) iconClose.classList.toggle('hidden', !open);
+                mobileMenuBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setMenuState(mobileMenu.classList.contains('hidden'));
+                });
+
+                mobileMenu.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', () => setMenuState(false));
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenu.classList.contains('hidden') &&
+                        !mobileMenu.contains(e.target) &&
+                        !mobileMenuBtn.contains(e.target)) {
+                        setMenuState(false);
+                    }
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                        setMenuState(false);
+                        mobileMenuBtn.focus();
+                    }
+                });
             }
-
-            mobileMenuBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setMenuState(mobileMenu.classList.contains('hidden'));
-            });
-
-            mobileMenu.querySelectorAll('a').forEach((link) => {
-                link.addEventListener('click', () => setMenuState(false));
-            });
-
-            document.addEventListener('click', (e) => {
-                if (!mobileMenu.classList.contains('hidden') &&
-                    !mobileMenu.contains(e.target) &&
-                    !mobileMenuBtn.contains(e.target)) {
-                    setMenuState(false);
-                }
-            });
-
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
-                    setMenuState(false);
-                    mobileMenuBtn.focus();
-                }
-            });
         });
 
-        // Widget Code Switcher Metadati
         function switchCode(type, btn) {
             document.querySelectorAll('.code-tab-btn').forEach((b) => {
                 b.classList.remove('bg-green-700', 'text-white');
