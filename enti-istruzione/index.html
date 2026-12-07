@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,308 +11,89 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <style>
-        :root {
-            --bg-pure: #FBFBFD;
-            --bg-card: rgba(255, 255, 255, 0.88);
-            --text-main: #1D1D1F;
-            --text-muted: #555559;
-            --accent: #0071E3;
-            --accent-orange: #EA580C;
-            --radius: 18px;
-            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-serif: 'Cormorant Garamond', serif;
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    }
+                }
+            }
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-pure);
-            font-family: var(--font-sans);
-            color: var(--text-main);
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border-width: 0;
-        }
-
-        .container-custom {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        /* HERO & SEARCH */
-        .hero-section {
-            padding: 56px 0 28px;
-            text-align: center;
-        }
-
-        .hero-title {
-            font-size: 2.75rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            margin-bottom: 8px;
-        }
-
-        .hero-subtitle {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            margin-bottom: 24px;
-        }
-
-        .search-wrapper {
-            max-width: 520px;
-            margin: 0 auto;
-        }
-
-        #hero-search {
-            width: 100%;
-            padding: 14px 20px;
-            border-radius: 12px;
-            border: 1px solid #C7C7CC;
-            background: #FFFFFF;
-            font-size: 1rem;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-        }
-
-        #hero-search:focus {
-            border-color: var(--accent-orange);
-            box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.15);
-            outline: none;
-        }
-
-        /* FILTRI SETTORIALI */
-        .sector-filter-btn {
-            padding: 8px 16px;
-            border-radius: 9999px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            background-color: #F1F5F9;
-            color: #334155;
-            border: 1px solid #CBD5E1;
-            cursor: pointer;
-            transition: all 0.18s ease;
-        }
-
-        .sector-filter-btn:hover {
-            background-color: #E2E8F0;
-            color: #0F172A;
-        }
-
-        .sector-filter-btn.is-active {
-            background-color: #EA580C;
-            color: #FFFFFF;
-            border-color: #EA580C;
-            box-shadow: 0 4px 10px rgba(234, 88, 12, 0.2);
-        }
-
-        /* CARDS & GRID */
-        section.sector-block {
-            padding: 36px 0;
-        }
-
-        .section-title {
-            font-size: 1.85rem;
-            font-weight: 700;
-            margin-bottom: 24px;
-            letter-spacing: -0.02em;
-        }
-
-        .grid-entities {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 24px;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            border-radius: var(--radius);
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            position: relative;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-            background: #FFFFFF;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-        }
-
-        .ente-nome {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            line-height: 1.3;
-            padding-right: 64px;
-        }
-
-        .badge-container {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 14px;
-            flex-wrap: wrap;
-        }
-
-        .pill {
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-weight: 600;
-            background: #F2F2F7;
-            color: var(--text-muted);
-        }
-
-        .pill-museo { background: #E3F2FD; color: #0D47A1; }
-        .pill-arch { background: #FFF3E0; color: #E65100; }
-        .pill-biblio { background: #F3E5F5; color: #4A148C; }
-        .pill-digital { background: #E0F2FE; color: #0369A1; }
-        .pill-ricerca { background: #E8F5E9; color: #1B5E20; }
-
-        .info-label {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            font-weight: 700;
-            color: #6E6E73;
-            margin-top: 10px;
-            letter-spacing: 0.05em;
-        }
-
-        .info-content {
-            font-size: 0.9rem;
-            color: var(--text-main);
-            margin-top: 2px;
-            word-break: break-word;
-        }
-
-        .focus-text {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-            margin: 4px 0 4px;
-        }
-
-        .btn-site {
-            margin-top: auto;
-            padding-top: 18px;
-            color: var(--accent);
-            font-weight: 600;
-            font-size: 0.875rem;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .btn-site:hover {
-            text-decoration: underline;
-        }
-
-        .badge-prov {
-            position: absolute;
-            top: 24px;
-            right: 24px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            background: #E5E5EA;
-            padding: 4px 8px;
-            border-radius: 6px;
-        }
-
-        #empty-state {
-            display: none;
-            text-align: center;
-            padding: 60px 0;
-            color: var(--text-muted);
-            font-size: 1.1rem;
-        }
-
-        :focus-visible {
-            outline: 3px solid #EA580C;
-            outline-offset: 2px;
-        }
-    </style>
+    </script>
 </head>
-<body class="bg-slate-50 text-slate-900">
+<body class="bg-[#FBFBFD] text-[#1D1D1F] font-sans antialiased">
 
     <div id="site-navbar"></div>
     <script src="navbar.js" data-root="" data-page="istruzione"></script>
 
     <!-- MAIN CONTENT -->
-    <main id="main-content" class="container-custom">
+    <main id="main-content" class="max-w-[1200px] mx-auto px-6">
 
-        <div class="hero-section">
-            <h1 id="hero-title" class="hero-title">Enti d'Istruzione e Formazione</h1>
-            <p id="hero-subtitle" class="hero-subtitle">Come formarsi per distinguersi nei settori Musei, Biblioteche, Archivi e Digital</p>
+        <div class="pt-14 pb-7 text-center">
+            <h1 id="hero-title" class="text-3xl sm:text-[2.75rem] font-bold tracking-[-0.03em] leading-tight mb-2">
+                Enti d'Istruzione e Formazione
+            </h1>
+            <p id="hero-subtitle" class="text-lg text-[#555559] mb-6">
+                Come formarsi per distinguersi nei settori Musei, Biblioteche, Archivi e Digital
+            </p>
 
             <!-- Filtri per Settore: Musei, Biblioteche, Archivi, Digital -->
             <div class="flex flex-wrap justify-center gap-2 mb-5" role="group" aria-label="Filtra per settore">
-                <button type="button" class="sector-filter-btn is-active" data-sector="tutti" aria-pressed="true">Tutti</button>
-                <button type="button" class="sector-filter-btn" data-sector="musei" aria-pressed="false">Musei</button>
-                <button type="button" class="sector-filter-btn" data-sector="biblioteche" aria-pressed="false">Biblioteche</button>
-                <button type="button" class="sector-filter-btn" data-sector="archivi" aria-pressed="false">Archivi</button>
-                <button type="button" class="sector-filter-btn" data-sector="digital" aria-pressed="false">Digital</button>
+                <button type="button" class="sector-filter-btn px-4 py-2 rounded-full text-sm font-semibold border cursor-pointer transition-all duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-600 focus-visible:outline-offset-2 bg-orange-600 text-white border-orange-600 shadow-md shadow-orange-600/20" data-sector="tutti" aria-pressed="true">Tutti</button>
+                <button type="button" class="sector-filter-btn px-4 py-2 rounded-full text-sm font-semibold border cursor-pointer transition-all duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-600 focus-visible:outline-offset-2 bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200 hover:text-slate-900" data-sector="musei" aria-pressed="false">Musei</button>
+                <button type="button" class="sector-filter-btn px-4 py-2 rounded-full text-sm font-semibold border cursor-pointer transition-all duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-600 focus-visible:outline-offset-2 bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200 hover:text-slate-900" data-sector="biblioteche" aria-pressed="false">Biblioteche</button>
+                <button type="button" class="sector-filter-btn px-4 py-2 rounded-full text-sm font-semibold border cursor-pointer transition-all duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-600 focus-visible:outline-offset-2 bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200 hover:text-slate-900" data-sector="archivi" aria-pressed="false">Archivi</button>
+                <button type="button" class="sector-filter-btn px-4 py-2 rounded-full text-sm font-semibold border cursor-pointer transition-all duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-600 focus-visible:outline-offset-2 bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200 hover:text-slate-900" data-sector="digital" aria-pressed="false">Digital</button>
             </div>
 
-            <div class="search-wrapper">
+            <div class="max-w-[520px] mx-auto">
                 <label for="hero-search" class="sr-only">Cerca enti, corsi, costi, modalità o competenze</label>
-                <input type="search" id="hero-search" placeholder="Cerca enti, CAA, libro antico, gratuito, febbraio..." aria-label="Cerca nel database istruzione">
+                <input type="search"
+                       id="hero-search"
+                       placeholder="Cerca enti, CAA, libro antico, gratuito, febbraio..."
+                       aria-label="Cerca nel database istruzione"
+                       class="w-full px-5 py-3.5 rounded-xl border border-[#C7C7CC] bg-white text-base shadow-sm transition-all duration-200 focus:border-orange-600 focus:ring-4 focus:ring-orange-600/15 focus:outline-none">
             </div>
 
             <p id="results-count" class="mt-4 text-sm font-medium text-slate-600" aria-live="polite" role="status"></p>
         </div>
 
-        <div id="empty-state">Nessun ente di istruzione corrisponde ai filtri o alla ricerca inserita.</div>
+        <div id="empty-state" class="hidden text-center py-16 text-[#555559] text-lg">
+            Nessun ente di istruzione corrisponde ai filtri o alla ricerca inserita.
+        </div>
 
         <!-- SEZIONE 1: MUSEI -->
-        <section id="sec-musei" class="sector-block">
-            <h2 class="section-title">Musei</h2>
-            <div id="grid-musei" class="grid-entities"></div>
+        <section id="sec-musei" class="py-9">
+            <h2 class="text-[1.85rem] font-bold mb-6 tracking-[-0.02em]">Musei</h2>
+            <div id="grid-musei" class="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-6"></div>
         </section>
 
         <!-- SEZIONE 2: BIBLIOTECHE -->
-        <section id="sec-biblioteche" class="sector-block">
-            <h2 class="section-title">Biblioteche</h2>
-            <div id="grid-biblioteche" class="grid-entities"></div>
+        <section id="sec-biblioteche" class="py-9">
+            <h2 class="text-[1.85rem] font-bold mb-6 tracking-[-0.02em]">Biblioteche</h2>
+            <div id="grid-biblioteche" class="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-6"></div>
         </section>
 
         <!-- SEZIONE 3: ARCHIVI -->
-        <section id="sec-archivi" class="sector-block">
-            <h2 class="section-title">Archivi</h2>
-            <div id="grid-archivi" class="grid-entities"></div>
+        <section id="sec-archivi" class="py-9">
+            <h2 class="text-[1.85rem] font-bold mb-6 tracking-[-0.02em]">Archivi</h2>
+            <div id="grid-archivi" class="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-6"></div>
         </section>
 
         <!-- SEZIONE 4: DIGITAL -->
-        <section id="sec-digital" class="sector-block">
-            <h2 class="section-title">Digital</h2>
-            <div id="grid-digital" class="grid-entities"></div>
+        <section id="sec-digital" class="py-9">
+            <h2 class="text-[1.85rem] font-bold mb-6 tracking-[-0.02em]">Digital</h2>
+            <div id="grid-digital" class="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-6"></div>
         </section>
 
     </main>
 
     <footer class="py-12 border-t border-slate-200 bg-white text-center text-xs text-slate-500 mt-20">
         <p id="footer-text">Database Enti d'Istruzione &copy; 2026</p>
-        <p class="mt-2">Per segnalazioni: <a href="mailto:gabriel.corcodel04@gmail.com" class="text-blue-600 hover:underline">Invia Email</a></p>
+        <p class="mt-2">Per segnalazioni: <a href="mailto:gabriel.corcodel04@gmail.com" class="text-blue-600 hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-600 focus-visible:outline-offset-2 rounded">Invia Email</a></p>
     </footer>
 
     <script src="db-istruzione.js"></script>
@@ -326,14 +107,29 @@
         const settoriOrdinati = ['musei', 'biblioteche', 'archivi', 'digital'];
         let settoreAttivo = 'tutti';
 
+        const pillStyles = {
+          museo: 'bg-[#E3F2FD] text-[#0D47A1]',
+          arch: 'bg-[#FFF3E0] text-[#E65100]',
+          biblio: 'bg-[#F3E5F5] text-[#4A148C]',
+          digital: 'bg-[#E0F2FE] text-[#0369A1]',
+          ricerca: 'bg-[#E8F5E9] text-[#1B5E20]',
+          default: 'bg-[#F2F2F7] text-[#555559]'
+        };
+
+        const activeBtnClasses = ['bg-orange-600', 'text-white', 'border-orange-600', 'shadow-md', 'shadow-orange-600/20'];
+        const inactiveBtnClasses = ['bg-slate-100', 'text-slate-700', 'border-slate-300', 'hover:bg-slate-200', 'hover:text-slate-900'];
+
         function creaCard(ente) {
           const card = document.createElement('article');
-          card.className = 'card';
+          card.className = 'relative flex flex-col rounded-[18px] border border-black/[0.08] bg-white/[0.88] p-7 transition-all duration-200 hover:-translate-y-1 hover:bg-white hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)]';
 
           let pilloleHTML = '';
           if (ente.pillole && ente.pillole.length > 0) {
-            pilloleHTML = '<div class="badge-container">' +
-              ente.pillole.map(p => `<span class="pill pill-${p.tipo}">${p.testo}</span>`).join('') +
+            pilloleHTML = '<div class="flex flex-wrap gap-1.5 mb-3.5">' +
+              ente.pillole.map(p => {
+                const styleClass = pillStyles[p.tipo] || pillStyles.default;
+                return `<span class="text-xs px-2.5 py-1 rounded-md font-semibold ${styleClass}">${p.testo}</span>`;
+              }).join('') +
               '</div>';
           }
 
@@ -341,16 +137,16 @@
           const etichettaContatto = contattoValore.includes('@') ? 'Email' : 'Contatti';
 
           card.innerHTML = `
-            <span class="badge-prov">${(ente.province || []).join('/')}</span>
+            <span class="absolute top-6 right-6 text-xs font-bold text-[#555559] bg-[#E5E5EA] px-2 py-1 rounded-md">${(ente.province || []).join('/')}</span>
             ${pilloleHTML}
-            <h3 class="ente-nome">${ente.nome}</h3>
-            ${ente.tipologia ? `<div class="info-label">Tipologia</div><div class="info-content">${ente.tipologia}</div>` : ''}
-            ${ente.costo ? `<div class="info-label">Costo</div><div class="info-content">${ente.costo}</div>` : ''}
-            ${ente.modalita ? `<div class="info-label">Modalità</div><div class="info-content">${ente.modalita}</div>` : ''}
-            ${ente.periodo ? `<div class="info-label">Periodo</div><div class="info-content">${ente.periodo}</div>` : ''}
-            ${ente.focus ? `<div class="info-label">Focus</div><p class="focus-text">${ente.focus}</p>` : ''}
-            ${contattoValore ? `<div class="info-label">${etichettaContatto}</div><div class="info-content">${contattoValore}</div>` : ''}
-            <a href="${ente.sito}" target="_blank" rel="noopener noreferrer" class="btn-site">${ente.testoBtn || 'Sito Ufficiale'} →</a>
+            <h3 class="text-[1.2rem] font-bold mb-2.5 leading-[1.3] pr-16">${ente.nome}</h3>
+            ${ente.tipologia ? `<div class="text-[0.7rem] uppercase font-bold text-[#6E6E73] mt-2.5 tracking-[0.05em]">Tipologia</div><div class="text-[0.9rem] text-[#1D1D1F] mt-0.5 break-words">${ente.tipologia}</div>` : ''}
+            ${ente.costo ? `<div class="text-[0.7rem] uppercase font-bold text-[#6E6E73] mt-2.5 tracking-[0.05em]">Costo</div><div class="text-[0.9rem] text-[#1D1D1F] mt-0.5 break-words">${ente.costo}</div>` : ''}
+            ${ente.modalita ? `<div class="text-[0.7rem] uppercase font-bold text-[#6E6E73] mt-2.5 tracking-[0.05em]">Modalità</div><div class="text-[0.9rem] text-[#1D1D1F] mt-0.5 break-words">${ente.modalita}</div>` : ''}
+            ${ente.periodo ? `<div class="text-[0.7rem] uppercase font-bold text-[#6E6E73] mt-2.5 tracking-[0.05em]">Periodo</div><div class="text-[0.9rem] text-[#1D1D1F] mt-0.5 break-words">${ente.periodo}</div>` : ''}
+            ${ente.focus ? `<div class="text-[0.7rem] uppercase font-bold text-[#6E6E73] mt-2.5 tracking-[0.05em]">Focus</div><p class="text-[0.875rem] text-[#555559] leading-normal my-1">${ente.focus}</p>` : ''}
+            ${contattoValore ? `<div class="text-[0.7rem] uppercase font-bold text-[#6E6E73] mt-2.5 tracking-[0.05em]">${etichettaContatto}</div><div class="text-[0.9rem] text-[#1D1D1F] mt-0.5 break-words">${contattoValore}</div>` : ''}
+            <a href="${ente.sito}" target="_blank" rel="noopener noreferrer" class="mt-auto pt-[18px] text-[#0071E3] font-semibold text-sm no-underline inline-flex items-center gap-1 hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-600 focus-visible:outline-offset-2 rounded">${ente.testoBtn || 'Sito Ufficiale'} →</a>
           `;
           return card;
         }
@@ -386,7 +182,7 @@
 
             const mostraSezione = settoreAttivo === 'tutti' || settoreAttivo === settore;
             if (!mostraSezione) {
-              sezione.style.display = 'none';
+              sezione.classList.add('hidden');
               griglia.innerHTML = '';
               return;
             }
@@ -397,13 +193,13 @@
 
             griglia.innerHTML = '';
             if (entiDelSettore.length > 0) {
-              sezione.style.display = 'block';
+              sezione.classList.remove('hidden');
               entiDelSettore.forEach(ente => {
                 griglia.appendChild(creaCard(ente));
                 cardTotaliRenderizzate++;
               });
             } else {
-              sezione.style.display = 'none';
+              sezione.classList.add('hidden');
             }
           });
 
@@ -412,7 +208,7 @@
           }
 
           if (emptyState) {
-            emptyState.style.display = cardTotaliRenderizzate === 0 ? 'block' : 'none';
+            emptyState.classList.toggle('hidden', cardTotaliRenderizzate !== 0);
           }
         }
 
@@ -421,7 +217,8 @@
             settoreAttivo = btn.getAttribute('data-sector') || 'tutti';
             sectorButtons.forEach(b => {
               const attivo = b === btn;
-              b.classList.toggle('is-active', attivo);
+              b.classList.remove(...(attivo ? inactiveBtnClasses : activeBtnClasses));
+              b.classList.add(...(attivo ? activeBtnClasses : inactiveBtnClasses));
               b.setAttribute('aria-pressed', String(attivo));
             });
             renderizzatore();
