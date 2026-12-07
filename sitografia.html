@@ -28,24 +28,28 @@
    
     <style>
         /* Stili per la nuova sezione */
-.section-note { 
-    max-width: 800px; 
-    margin: -20px auto 40px auto; 
-    text-align: center; 
-    color: #64748b; 
-    font-size: 0.95rem; 
-    line-height: 1.6;
-}
-.section-note b { color: #0f172a; }
+        .section-note { 
+            max-width: 800px; 
+            margin: -20px auto 40px auto; 
+            text-align: center; 
+            color: #64748b; 
+            font-size: 0.95rem; 
+            line-height: 1.6;
+        }
+        .section-note b { color: #0f172a; }
 
-.badge-digital { background: #fdf2f8; color: #db2777; } /* Un tocco di rosa/fucsia per distinguerle */
-* { box-sizing: border-box; margin: 0; padding: 0; }
+        .badge-digital { background: #fdf2f8; color: #db2777; } /* Un tocco di rosa/fucsia per distinguerle */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Inter', sans-serif; color: #1e293b; background-color: #ffffff; line-height: 1.5; letter-spacing: -0.01em; }
         a { text-decoration: none; transition: all 0.2s ease; }
 
         .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-     
+        /* HERO / INTESTAZIONE PAGINA */
+        .page-hero { padding: 72px 0 40px; text-align: center; }
+        .page-hero h1 { font-size: 3rem; font-weight: 800; color: #0f172a; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px; }
+        .page-hero .subtitle { font-size: 1.15rem; color: #64748b; max-width: 720px; margin: 0 auto; line-height: 1.6; }
+
         /* SEZIONI */
         section { padding: 80px 0; }
         .bg-subtle { background-color: #fcfcfc; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; }
@@ -94,7 +98,7 @@
         .test-links a.italic { font-style: italic; font-weight: 600; color: #475569; }
 
         @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
+            .page-hero h1 { font-size: 2.25rem; }
             .grid-2, .hub-link-grid { grid-template-columns: 1fr; }
         }
     </style>
@@ -157,12 +161,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    
    
 
-    <header>
+    <div class="page-hero">
         <div class="container">
             <h1>Strumenti per <b>orientarsi</b> nel settore.</h1>
             <p class="subtitle">Una selezione ragionata di portali per il reclutamento, network professionali e centri di eccellenza nel panorama culturale.</p>
         </div>
-    </header>
+    </div>
 
     <div class="path-line"></div>
 
