@@ -9,28 +9,53 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://vlad-pixelsvg.github.io/LCSPiemonte/database/index.html">
     
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     
     <style>
         :root {
             --bg-pure: #FBFBFD;
-            --bg-card: rgba(255, 255, 255, 0.85);
-            --text-main: #1D1D1F;
-            --text-muted: #555559;
-            --accent: #0071E3;
+            --bg-card: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #334155;
+            --accent: #1E40AF;
+            --accent-hover: #1E3A8A;
+            --focus-ring: #C2410C;
             --radius: 18px;
             --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-serif: 'Cormorant Garamond', serif;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
 
         body { 
             background-color: var(--bg-pure); 
             font-family: var(--font-sans); 
             color: var(--text-main); 
+            line-height: 1.6;
             -webkit-font-smoothing: antialiased;
+        }
+
+        a:focus-visible, button:focus-visible, input:focus-visible, [tabindex="-1"]:focus-visible {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .skip-link {
+            position: fixed;
+            left: -9999px;
+            top: 12px;
+            z-index: 70;
+            background: #0F172A;
+            color: #FFFFFF;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .skip-link:focus {
+            left: 12px;
         }
 
         .sr-only {
@@ -40,79 +65,90 @@
         .container-custom { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
         /* HERO & SEARCH */
-        .hero-section { padding: 60px 0 30px; text-align: center; }
-        .hero-title { font-size: 3rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px; }
-        .hero-subtitle { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 24px; }
+        .hero-section { padding: 56px 0 28px; text-align: center; }
+        .hero-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px; color: #0F172A; line-height: 1.15; }
+        .hero-subtitle { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 24px; }
 
-        .search-wrapper { max-width: 500px; margin: 0 auto; }
+        .search-wrapper { max-width: 520px; margin: 0 auto; }
         #hero-search { 
-            width: 100%; padding: 16px 24px; border-radius: 12px; border: 1px solid #C7C7CC; background: #FFFFFF; font-size: 1rem; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            width: 100%; padding: 14px 20px; min-height: 44px; border-radius: 12px; border: 2px solid #94A3B8; background: #FFFFFF; color: #0F172A; font-size: 1rem; transition: border-color 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
         }
-        #hero-search:focus {
-            border-color: var(--accent); box-shadow: 0 0 0 4px rgba(0,113,227,0.15); outline: none;
+        #hero-search::placeholder { color: #475569; }
+        #hero-search:focus-visible {
+            border-color: var(--focus-ring); box-shadow: 0 0 0 4px rgba(194,65,12,0.15); outline: 3px solid var(--focus-ring); outline-offset: 2px;
         }
 
         /* CARDS & GRID */
-        section { padding: 40px 0; }
-        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 32px; letter-spacing: -0.02em; }
+        section { padding: 36px 0; }
+        .section-title { font-size: 1.85rem; font-weight: 700; margin-bottom: 28px; letter-spacing: -0.02em; color: #0F172A; }
         .grid-entities { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
 
         .card { 
-            background: var(--bg-card); border: 1px solid rgba(0, 0, 0, 0.08); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; position: relative;
+            background: var(--bg-card); border: 1px solid #CBD5E1; border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; position: relative;
         }
-        .card:hover { transform: translateY(-4px); background: #FFFFFF; box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(15,23,42,0.08); }
+        .card:focus-within { border-color: var(--focus-ring); }
 
-        .ente-nome { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; line-height: 1.3; }
+        .ente-nome { font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; line-height: 1.3; color: #0F172A; }
 
-        .badge-container { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
-        .pill { font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; font-weight: 600; background: #F2F2F7; color: var(--text-muted); }
-        .pill-museo { background: #E3F2FD; color: #0D47A1; }
-        .pill-arch { background: #FFF3E0; color: #E65100; }
-        .pill-biblio { background: #F3E5F5; color: #4A148C; }
-        .pill-ricerca { background: #E8F5E9; color: #1B5E20; }
+        .badge-container { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; padding-right: 76px; }
+        .pill { font-size: 0.75rem; padding: 4px 10px; border-radius: 6px; font-weight: 700; background: #E2E8F0; color: #0F172A; border: 1px solid #CBD5E1; }
+        .pill-museo { background: #DBEAFE; color: #1E3A8A; border-color: #93C5FD; }
+        .pill-arch { background: #FFEDD5; color: #9A3412; border-color: #FDBA74; }
+        .pill-biblio { background: #EDE9FE; color: #5B21B6; border-color: #C4B5FD; }
+        .pill-ricerca { background: #D1FAE5; color: #065F46; border-color: #6EE7B7; }
+        .pill-digital { background: #CFFAFE; color: #155E75; border-color: #67E8F9; }
 
-        .info-label { font-size: 0.7rem; text-transform: uppercase; font-weight: 700; color: #6E6E73; margin-top: 12px; letter-spacing: 0.05em; }
-        .info-content { font-size: 0.9rem; color: var(--text-main); margin-top: 2px; }
-        .focus-text { font-size: 0.875rem; color: var(--text-muted); line-height: 1.5; margin: 6px 0; }
+        .info-label { font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: #334155; margin-top: 14px; letter-spacing: 0.05em; }
+        .info-content { font-size: 0.95rem; color: var(--text-main); margin-top: 2px; overflow-wrap: anywhere; }
+        .focus-text { font-size: 0.925rem; color: var(--text-muted); line-height: 1.55; margin: 4px 0; }
 
         .btn-site { 
-            margin-top: auto; padding-top: 20px; color: var(--accent); font-weight: 600; font-size: 0.875rem; text-decoration: none; display: inline-flex; align-items: center;
+            margin-top: auto; padding-top: 20px; color: var(--accent); font-weight: 700; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 4px; width: fit-content; border-radius: 4px;
         }
-        .btn-site:hover { text-decoration: underline; }
+        .btn-site:hover { color: var(--accent-hover); }
 
         .badge-prov { 
-            position: absolute; top: 28px; right: 28px; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); background: #E5E5EA; padding: 4px 8px; border-radius: 6px;
+            position: absolute; top: 24px; right: 24px; font-size: 0.75rem; font-weight: 700; color: #0F172A; background: #E2E8F0; border: 1px solid #94A3B8; padding: 4px 8px; border-radius: 6px;
         }
 
         /* ACCADEMIE ITEM */
         .accademia-item { 
-            display: flex; align-items: stretch; background: #FFFFFF; border-radius: 16px; margin-bottom: 20px; border: 1px solid rgba(0, 0, 0, 0.08); overflow: hidden; transition: transform 0.2s ease;
+            display: flex; align-items: stretch; background: #FFFFFF; border-radius: 16px; margin-bottom: 20px; border: 1px solid #CBD5E1; overflow: hidden; transition: transform 0.2s ease;
         }
         .accademia-item:hover { transform: translateY(-3px); }
-        .acc-letter { width: 100px; background: #8D1919; display: flex; align-items: center; justify-content: center; color: white; font-family: var(--font-serif); font-size: 3rem; font-weight: 700; }
-        .acc-body { padding: 24px; flex: 1; }
+        .accademia-item:focus-within { border-color: var(--focus-ring); }
+        .acc-letter { width: 100px; background: #7F1D1D; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-family: var(--font-serif); font-size: 3rem; font-weight: 700; flex-shrink: 0; }
+        .acc-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
 
         @media (max-width: 600px) {
             .accademia-item { flex-direction: column; }
             .acc-letter { width: 100%; height: 80px; }
         }
 
-        #empty-state { display: none; text-align: center; padding: 60px 0; color: var(--text-muted); font-size: 1.1rem; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .card, .accademia-item, #hero-search { transition: none; }
+        }
+
+        #empty-state { display: none; text-align: center; padding: 56px 0; color: var(--text-main); font-size: 1.1rem; font-weight: 500; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900">
+
+    <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
 
     <!-- HEADER / NAV BAR -->
     <header class="border-b border-slate-200 bg-white sticky top-0 z-50 shadow-sm">
       <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between relative" aria-label="Navigazione principale">
         
-        <a href="../index.html" class="text-slate-900 font-extrabold text-lg tracking-tight hover:text-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded px-1 py-0.5 transition-colors shrink-0">
-          CulturaLavoro <span class="text-xs font-semibold text-slate-600 block sm:inline sm:ml-2 uppercase tracking-widest">Guida Professionale</span>
+        <a href="../index.html" class="text-slate-900 font-extrabold text-lg tracking-tight hover:text-orange-700 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 rounded px-1.5 py-1 transition-colors shrink-0">
+          CulturaLavoro <span class="text-xs font-semibold text-slate-700 block sm:inline sm:ml-2 uppercase tracking-widest">Guida Professionale</span>
         </a>
 
         <button id="mobile-menu-btn" 
                 type="button"
-                class="lg:hidden p-2 text-slate-800 hover:text-orange-600 hover:bg-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 touch-manipulation"
+                class="lg:hidden p-2.5 text-slate-900 hover:text-orange-700 hover:bg-slate-100 rounded-lg focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 touch-manipulation"
                 aria-expanded="false" 
                 aria-controls="mobile-menu"
                 aria-label="Apri menu di navigazione">
@@ -125,28 +161,28 @@
         </button>
 
         <!-- Menu Desktop -->
-        <ul class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-semibold text-slate-700 tracking-wide">
-            <li><a href="../index.html" class="pb-1 hover:text-orange-600 transition-colors">Home</a></li>
-            <li><a href="../biblioteca.html" class="pb-1 hover:text-orange-600 transition-colors">Biblioteca</a></li>
-            <li><a href="../archivio.html" class="pb-1 hover:text-orange-600 transition-colors">Archivio</a></li>
-            <li><a href="../museo.html" class="pb-1 hover:text-orange-600 transition-colors">Museo</a></li>
-            <li><a href="../digital.html" class="pb-1 hover:text-orange-600 transition-colors">Digital</a></li>
-            <li><a href="index.html" class="pb-1 hover:text-orange-600 transition-colors">Database</a></li>
-            <li><a href="../enti-istruzione/index.html" class="pb-1 hover:text-orange-600 transition-colors">Formazione</a></li>
-            <li><a href="../sitografia.html" class="pb-1 hover:text-orange-600 transition-colors">Sitografia</a></li>
+        <ul class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-semibold text-slate-800 tracking-wide">
+            <li><a href="../index.html" class="px-1.5 py-1 rounded hover:text-orange-700 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Home</a></li>
+            <li><a href="../biblioteca.html" class="px-1.5 py-1 rounded hover:text-orange-700 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Biblioteca</a></li>
+            <li><a href="../archivio.html" class="px-1.5 py-1 rounded hover:text-orange-700 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Archivio</a></li>
+            <li><a href="../museo.html" class="px-1.5 py-1 rounded hover:text-orange-700 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Museo</a></li>
+            <li><a href="../digital.html" class="px-1.5 py-1 rounded hover:text-orange-700 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Digital</a></li>
+            <li><a href="index.html" aria-current="page" class="px-1.5 py-1 rounded text-orange-700 underline decoration-2 underline-offset-4 hover:text-orange-800 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Database</a></li>
+            <li><a href="../enti-istruzione/index.html" class="px-1.5 py-1 rounded hover:text-orange-700 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Formazione</a></li>
+            <li><a href="../sitografia.html" class="px-1.5 py-1 rounded hover:text-orange-700 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Sitografia</a></li>
         </ul>
 
         <!-- Menu Mobile -->
         <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-xl lg:hidden z-50">
-            <ul class="flex flex-col py-4 px-6 gap-1.5 text-base font-semibold text-slate-800">
-                <li><a href="../index.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Home</a></li>
-                <li><a href="../biblioteca.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Biblioteca</a></li>
-                <li><a href="../archivio.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Archivio</a></li>
-                <li><a href="../museo.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Museo</a></li>
-                <li><a href="../digital.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Digital</a></li>
-                <li><a href="index.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Database</a></li>
-                <li><a href="../enti-istruzione/index.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Formazione</a></li>
-                <li><a href="../sitografia.html" class="block py-2 px-2 rounded-lg hover:text-orange-600 hover:bg-orange-50 transition-colors">Sitografia</a></li>
+            <ul class="flex flex-col py-4 px-6 gap-1.5 text-base font-semibold text-slate-900">
+                <li><a href="../index.html" class="block py-2.5 px-3 rounded-lg hover:text-orange-700 hover:bg-orange-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Home</a></li>
+                <li><a href="../biblioteca.html" class="block py-2.5 px-3 rounded-lg hover:text-orange-700 hover:bg-orange-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Biblioteca</a></li>
+                <li><a href="../archivio.html" class="block py-2.5 px-3 rounded-lg hover:text-orange-700 hover:bg-orange-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Archivio</a></li>
+                <li><a href="../museo.html" class="block py-2.5 px-3 rounded-lg hover:text-orange-700 hover:bg-orange-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Museo</a></li>
+                <li><a href="../digital.html" class="block py-2.5 px-3 rounded-lg hover:text-orange-700 hover:bg-orange-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Digital</a></li>
+                <li><a href="index.html" aria-current="page" class="block py-2.5 px-3 rounded-lg text-orange-700 bg-orange-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Database</a></li>
+                <li><a href="../enti-istruzione/index.html" class="block py-2.5 px-3 rounded-lg hover:text-orange-700 hover:bg-orange-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Formazione</a></li>
+                <li><a href="../sitografia.html" class="block py-2.5 px-3 rounded-lg hover:text-orange-700 hover:bg-orange-50 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors">Sitografia</a></li>
             </ul>
         </div>
        
@@ -154,28 +190,30 @@
     </header>
 
     <!-- MAIN CONTENT -->
-    <main id="main-content" class="container-custom">
+    <main id="main-content" tabindex="-1" class="container-custom focus:outline-none">
 
         <div class="hero-section">
             <h1 id="hero-title" class="hero-title">CulturaLavoro Piemonte</h1>
             <p id="hero-subtitle" class="hero-subtitle">Archivio completo degli enti culturali della Regione</p>
             
-            <div class="flex flex-wrap justify-center gap-2 mb-8">
-                <a href="index.html?regione=piemonte" class="region-pill px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-orange-600 hover:text-white transition-colors shadow-sm" data-reg="piemonte">Piemonte</a>
-                <a href="index.html?regione=lombardia" class="region-pill px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-orange-600 hover:text-white transition-colors shadow-sm" data-reg="lombardia">Lombardia</a>
-                <a href="index.html?regione=valle-d-aosta" class="region-pill px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-orange-600 hover:text-white transition-colors shadow-sm" data-reg="valle-d-aosta">Valle d'Aosta</a>
-                <a href="index.html?regione=veneto" class="region-pill px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-orange-600 hover:text-white transition-colors shadow-sm" data-reg="veneto">Veneto</a>
-                <a href="index.html?regione=lazio" class="region-pill px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-orange-600 hover:text-white transition-colors shadow-sm" data-reg="lazio">Lazio</a>
-                <a href="index.html?regione=liguria" class="region-pill px-4 py-2 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-orange-600 hover:text-white transition-colors shadow-sm" data-reg="liguria">Liguria</a>
-            </div>
+            <nav aria-label="Filtra per regione" class="flex flex-wrap justify-center gap-2 mb-6">
+                <a href="index.html?regione=piemonte" class="region-pill min-h-[44px] inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-900 border border-slate-400 hover:bg-slate-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors" data-reg="piemonte">Piemonte</a>
+                <a href="index.html?regione=lombardia" class="region-pill min-h-[44px] inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-900 border border-slate-400 hover:bg-slate-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors" data-reg="lombardia">Lombardia</a>
+                <a href="index.html?regione=valle-d-aosta" class="region-pill min-h-[44px] inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-900 border border-slate-400 hover:bg-slate-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors" data-reg="valle-d-aosta">Valle d'Aosta</a>
+                <a href="index.html?regione=veneto" class="region-pill min-h-[44px] inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-900 border border-slate-400 hover:bg-slate-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors" data-reg="veneto">Veneto</a>
+                <a href="index.html?regione=lazio" class="region-pill min-h-[44px] inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-900 border border-slate-400 hover:bg-slate-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors" data-reg="lazio">Lazio</a>
+                <a href="index.html?regione=liguria" class="region-pill min-h-[44px] inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-900 border border-slate-400 hover:bg-slate-100 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 transition-colors" data-reg="liguria">Liguria</a>
+            </nav>
 
             <div class="search-wrapper">
                 <label for="hero-search" class="sr-only">Cerca enti culturali, email o province</label>
                 <input type="search" id="hero-search" placeholder="Cerca enti, email o province..." aria-label="Cerca nel database">
             </div>
+
+            <p id="results-count" class="mt-4 text-sm font-semibold text-slate-800" aria-live="polite" role="status"></p>
         </div>
 
-        <div id="empty-state">Nessun ente corrisponde alla ricerca inserita per questa regione.</div>
+        <div id="empty-state" role="status" aria-live="polite">Nessun ente corrisponde alla ricerca inserita per questa regione.</div>
 
         <!-- SEZIONE 1: COOPERATIVE CULTURALI -->
         <section id="sec-cooperative">
@@ -185,13 +223,13 @@
 
         <!-- SEZIONE 2: SOCIETÀ DI SERVIZI E DIGITALIZZAZIONE -->
         <section id="sec-servizi">
-            <h2 class="section-title">Società di Servizi & Digitalizzazione</h2>
+            <h2 class="section-title">Società di Servizi &amp; Digitalizzazione</h2>
             <div id="grid-servizi" class="grid-entities"></div>
         </section>
 
         <!-- SEZIONE 3: FONDAZIONI & ARCHIVI STORICI -->
         <section id="sec-fondazioni">
-            <h2 class="section-title">Fondazioni & Archivi STORICI</h2>
+            <h2 class="section-title">Fondazioni &amp; Archivi Storici</h2>
             <div id="grid-fondazioni" class="grid-entities"></div>
         </section>
 
@@ -209,9 +247,9 @@
 
     </main>
 
-    <footer class="py-12 border-t border-slate-200 bg-white text-center text-xs text-slate-500 mt-20">
+    <footer class="py-12 border-t border-slate-200 bg-white text-center text-sm text-slate-700 mt-20">
         <p id="footer-text">Database Enti &copy; 2026</p>
-        <p class="mt-2">Per segnalazioni: <a href="mailto:gabriel.corcodel04@gmail.com" class="text-blue-600 hover:underline">Invia Email</a></p>
+        <p class="mt-2">Per segnalazioni: <a href="mailto:gabriel.corcodel04@gmail.com" class="text-blue-800 font-semibold underline hover:text-blue-950 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-orange-700 focus-visible:outline-offset-2 rounded px-1">Invia Email</a></p>
     </footer>
 
     <!-- SCRIPT DATI E LOGICA -->
@@ -262,7 +300,6 @@
         const urlParams = new URLSearchParams(window.location.search);
         const paramRegione = (urlParams.get('regione') || 'piemonte').toLowerCase().trim();
         
-        // Funzione di normalizzazione avanzata: ignora spazi, trattini, apostrofi e maiuscole
         const normalizza = (str) => {
             return str.toLowerCase().trim()
                       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -272,16 +309,16 @@
         const regioneNormalizzata = normalizza(paramRegione);
         const nomeRegioneFormattato = paramRegione.replace(/[-_]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 
-        // Evidenzia correttamente il bottone della regione attiva
         document.querySelectorAll('.region-pill').forEach(pill => {
             const regPill = pill.getAttribute('data-reg');
-            if (regPill && normalizza(regPill) === regioneNormalizzata) {
-                pill.classList.remove('bg-slate-100', 'text-slate-700');
-                pill.classList.add('bg-orange-600', 'text-white', 'shadow-md');
+            const isCurrent = Boolean(regPill && normalizza(regPill) === regioneNormalizzata);
+            if (isCurrent) {
+                pill.classList.remove('bg-white', 'text-slate-900', 'border-slate-400', 'hover:bg-slate-100');
+                pill.classList.add('bg-orange-700', 'text-white', 'border-orange-700', 'shadow-md');
+                pill.setAttribute('aria-current', 'page');
             }
         });
 
-        // Imposta i testi dinamici della pagina
         const pageTitle = document.getElementById('page-title');
         const heroTitle = document.getElementById('hero-title');
         const heroSubtitle = document.getElementById('hero-subtitle');
@@ -294,9 +331,11 @@
 
         const searchInput = document.getElementById('hero-search');
         const emptyState = document.getElementById('empty-state');
+        const resultsCount = document.getElementById('results-count');
 
         function renderizzatore() {
             const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+            const dati = typeof databaseCulturale !== 'undefined' && Array.isArray(databaseCulturale) ? databaseCulturale : [];
 
             const containers = {
                 'cooperative': document.getElementById('grid-cooperative'),
@@ -310,15 +349,15 @@
 
             let totalVisible = 0;
 
-            // Filtro centralizzato sicuro
-            const entiFiltrati = databaseCulturale.filter(ente => {
-                const matchRegione = ente.regioni.some(r => normalizza(r) === regioneNormalizzata);
+            const entiFiltrati = dati.filter(ente => {
+                const matchRegione = (ente.regioni || []).some(r => normalizza(r) === regioneNormalizzata);
                 
                 const matchQuery = query === '' || 
-                                   ente.nome.toLowerCase().includes(query) || 
+                                   (ente.nome && ente.nome.toLowerCase().includes(query)) || 
                                    (ente.focus && ente.focus.toLowerCase().includes(query)) ||
-                                   ente.province.some(p => p.toLowerCase().includes(query)) ||
-                                   (ente.email && ente.email.toLowerCase().includes(query));
+                                   (ente.province && ente.province.some(p => p.toLowerCase().includes(query))) ||
+                                   (ente.email && ente.email.toLowerCase().includes(query)) ||
+                                   (ente.contatti && ente.contatti.toLowerCase().includes(query));
                                    
                 return matchRegione && matchQuery;
             });
@@ -339,6 +378,9 @@
                     contatoriSezione[ente.categoria]++;
                 }
 
+                const testoLink = ente.testoBtn || 'Sito Ufficiale';
+                const labelLink = `${testoLink} — ${ente.nome}`;
+
                 if (ente.categoria !== 'accademie') {
                     const card = document.createElement('article');
                     card.className = 'card';
@@ -348,14 +390,16 @@
                         pilloleHTML = '<div class="badge-container">' + ente.pillole.map(p => `<span class="pill pill-${p.tipo}">${p.testo}</span>`).join('') + '</div>';
                     }
 
+                    const contattoValore = ente.email || ente.contatti || '';
+                    const etichettaContatto = contattoValore.includes('@') ? 'Email' : 'Contatti';
+
                     card.innerHTML = `
-                        <span class="badge-prov">${ente.province.join('/')}</span>
+                        <span class="badge-prov">${(ente.province || []).join('/')}</span>
                         ${pilloleHTML}
                         <h3 class="ente-nome">${ente.nome}</h3>
                         ${ente.focus ? `<div class="info-label">Focus</div><p class="focus-text">${ente.focus}</p>` : ''}
-                        <div class="info-label">${ente.email && ente.email.includes('@') ? 'Email' : 'Contatti'}</div>
-                        <div class="info-content">${ente.email || ente.contatti}</div>
-                        <a href="${ente.sito}" target="_blank" rel="noopener" class="btn-site">${ente.testoBtn || 'Sito Ufficiale'} →</a>
+                        ${contattoValore ? `<div class="info-label">${etichettaContatto}</div><div class="info-content">${contattoValore}</div>` : ''}
+                        <a href="${ente.sito}" target="_blank" rel="noopener noreferrer" aria-label="${labelLink}" class="btn-site">${testoLink} →</a>
                     `;
                     if (containers[ente.categoria]) {
                         containers[ente.categoria].appendChild(card);
@@ -367,9 +411,8 @@
                         <div class="acc-letter" aria-hidden="true">${ente.lettera || 'A'}</div>
                         <div class="acc-body">
                             <h3 class="ente-nome">${ente.nome}</h3>
-                            <div class="info-label">Contatti</div>
-                            <div class="info-content">${ente.contatti}</div>
-                            <a href="${ente.sito}" target="_blank" rel="noopener" class="btn-site">Sito Istituzionale →</a>
+                            ${ente.contatti ? `<div class="info-label">Contatti</div><div class="info-content">${ente.contatti}</div>` : ''}
+                            <a href="${ente.sito}" target="_blank" rel="noopener noreferrer" aria-label="Sito Istituzionale — ${ente.nome}" class="btn-site">Sito Istituzionale →</a>
                         </div>
                     `;
                     if (containers['accademie']) {
@@ -383,6 +426,10 @@
                     sezioniDOM[cat].style.display = contatoriSezione[cat] > 0 ? 'block' : 'none';
                 }
             });
+
+            if (resultsCount) {
+                resultsCount.textContent = `${totalVisible} ${totalVisible === 1 ? 'ente trovato' : 'enti trovati'} per ${nomeRegioneFormattato}`;
+            }
 
             if (emptyState) {
                 emptyState.style.display = totalVisible === 0 ? 'block' : 'none';
