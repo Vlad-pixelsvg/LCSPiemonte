@@ -35,7 +35,7 @@ const databaseIstruzione = [
   },
   {
     nome: "Dicolab. Cultura al digitale",
-    settori: ["digital", "biblioteche", "archivi", "musei"],
+    settori: ["digital", "biblioteche", "archivi", "musei", "accessibilita"],
     province: ["ONLINE"],
     tipologia: "Piattaforma Formativa MiC",
     costo: "Gratuito",
@@ -49,7 +49,8 @@ const databaseIstruzione = [
       { tipo: "digital", testo: "Digital" },
       { tipo: "biblio", testo: "Biblioteche" },
       { tipo: "arch", testo: "Archivi" },
-      { tipo: "museo", testo: "Musei" }
+      { tipo: "museo", testo: "Musei" },
+      { tipo: "accessibilita", testo: "Accessibilità" }
     ]
   },
   {
@@ -70,7 +71,7 @@ const databaseIstruzione = [
   },
   {
     nome: "Fondazione Paideia — Centro Paideia",
-    settori: ["biblioteche", "digital"],
+    settori: ["accessibilita", "biblioteche", "digital"],
     province: ["TO", "ONLINE"],
     tipologia: "Fondazione / Ente Formativo",
     costo: "A pagamento",
@@ -81,13 +82,14 @@ const databaseIstruzione = [
     sito: "https://www.fondazionepaideia.it",
     testoBtn: "Sito Centro Paideia",
     pillole: [
+      { tipo: "accessibilita", testo: "Accessibilità" },
       { tipo: "biblio", testo: "Biblioteche" },
       { tipo: "digital", testo: "Digital" }
     ]
   },
   {
     nome: "APRI — Associazione Piemontese Retinopatici e Ipovedenti",
-    settori: ["biblioteche", "musei", "digital"],
+    settori: ["accessibilita", "biblioteche", "musei", "digital"],
     province: ["TO", "ONLINE"],
     tipologia: "Associazione / Ente Terzo Settore",
     costo: "Variabile / Convenzioni",
@@ -98,6 +100,7 @@ const databaseIstruzione = [
     sito: "https://www.apri-onlus.it",
     testoBtn: "Sito APRI",
     pillole: [
+      { tipo: "accessibilita", testo: "Accessibilità" },
       { tipo: "biblio", testo: "Biblioteche" },
       { tipo: "museo", testo: "Musei" },
       { tipo: "digital", testo: "Digital" }
@@ -138,7 +141,7 @@ const databaseIstruzione = [
   },
   {
     nome: "ICOM Italia — Coordinamento Piemonte e Valle d'Aosta",
-    settori: ["musei"],
+    settori: ["musei", "accessibilita"],
     province: ["TO", "ONLINE"],
     tipologia: "Consiglio Internazionale dei Musei",
     costo: "Variabile / Riservato soci o gratuito",
@@ -149,7 +152,8 @@ const databaseIstruzione = [
     sito: "https://icom-italia.org",
     testoBtn: "Sito ICOM Italia",
     pillole: [
-      { tipo: "museo", testo: "Musei" }
+      { tipo: "museo", testo: "Musei" },
+      { tipo: "accessibilita", testo: "Accessibilità" }
     ]
   },
   {
