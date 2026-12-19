@@ -2,8 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<title>Lcspiemonte – Brand book Strati</title>
-<meta name="claude:search" content="Brand book di Lcspiemonte, portale di orientamento per le professioni culturali del Piemonte (musei, archivi, biblioteche). Il simbolo è formato da quattro barre sfalsate come ripiani o strati. Include logo e sua costruzione, varianti, palette, tipografia Lexend, regole d’uso, pattern, tono di voce, componenti d’interfaccia, applicazioni e mockup di adesivi, poster e copertine.">
+<title>Lcspiemonte – Brand book Strati (v2 completo)</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,6 +71,33 @@ button:focus-visible{outline:3px solid #DC9632;outline-offset:2px}
 .ph{font-size:9cqw;font-weight:700;line-height:1.08;letter-spacing:-.02em}
 .ps{font-size:4.4cqw;font-weight:300;margin-top:3cqw}
 .hb{display:grid;gap:2.4cqw}.hb i{display:block;height:4.4cqw;border-radius:99px}
+
+/* Nuovi stili: Browser mockup e Merchandising */
+.browser{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#F4F6F5;color:#1B242B;box-shadow:0 14px 34px rgba(0,0,0,.12)}
+.b-bar{background:#1B242B;color:#C9D2D5;padding:10px 16px;display:flex;align-items:center;gap:12px;font-size:.8rem}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;display:block;background:rgba(255,255,255,.28)}
+.url{background:rgba(255,255,255,.1);padding:4px 12px;border-radius:6px;flex:1;max-width:340px}
+.web-head{background:#fff;border-bottom:1px solid rgba(27,36,43,.12);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.web-nav{display:flex;gap:16px;font-size:.85rem}.web-nav a{color:#17525A;text-decoration:underline;text-underline-offset:3px}
+.web-hero{padding:28px 22px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
+.web-hero h3{font-size:clamp(1.25rem,2.6vw,1.8rem);font-weight:700;margin:0 0 8px;color:#1B242B;line-height:1.15}
+.web-hero p{font-size:.9rem;margin:0 0 14px;color:#55636B}
+.web-search{margin:0 22px 20px;background:#fff;border:1px solid rgba(27,36,43,.14);border-radius:12px;padding:12px;display:grid;grid-template-columns:2fr 1fr auto;gap:10px}
+.web-search input,.web-search select{font:inherit;font-size:.85rem;padding:8px 12px;border:1px solid rgba(27,36,43,.16);border-radius:8px;background:#F4F6F5;color:#1B242B}
+.web-grid{padding:0 22px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.web-card{background:#fff;border:1px solid rgba(27,36,43,.12);border-radius:12px;padding:16px;display:grid;gap:8px}
+.web-card h4{margin:0;font-size:.95rem;color:#1B242B}.web-card p{margin:0;font-size:.82rem;color:#55636B}
+.web-foot{background:#1B242B;color:#EEF1F0;padding:14px 22px;font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:700px){.web-hero,.web-search{grid-template-columns:1fr}}
+
+/* Merchandising */
+.tote-wrap{display:flex;flex-direction:column;align-items:center}
+.tote-handle{width:96px;height:44px;border:10px solid #C8BEA9;border-bottom:0;border-radius:48px 48px 0 0;margin-bottom:-6px}
+.tote-bag{width:190px;height:215px;background:#E8E0CE;border-radius:6px 6px 14px 14px;box-shadow:0 10px 24px rgba(0,0,0,.16);display:flex;flex-direction:column;justify-content:space-between;padding:24px 18px 20px;border:1px solid rgba(27,36,43,.1)}
+.notebook{width:160px;height:215px;background:#1B242B;border-radius:4px 12px 12px 4px;box-shadow:0 12px 26px rgba(0,0,0,.22);position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:22px 18px;overflow:hidden;color:#F4F6F5}
+.notebook::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:rgba(255,255,255,.08)}
+.pin{width:84px;height:84px;border-radius:50%;background:#17525A;border:4px solid #D9DFE2;box-shadow:0 8px 18px rgba(0,0,0,.24);display:grid;place-items:center}
+.pin-sq{width:78px;height:78px;border-radius:18px;background:#F4F6F5;border:4px solid #D9DFE2;box-shadow:0 8px 18px rgba(0,0,0,.22);display:grid;place-items:center}
 </style>
 </head>
 <body>
@@ -198,12 +224,102 @@ button:focus-visible{outline:3px solid #DC9632;outline-offset:2px}
 </section>
 
 <section>
+<h2>Mockup del sito web</h2>
+<p>Applicazione completa dei componenti a una pagina reale: header leggero, hero con barre strutturali, filtro per canale e schede ente con data di verifica.</p>
+<div class="browser">
+  <div class="b-bar">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="url">lcspiemonte.it/enti</div>
+  </div>
+  <div class="web-head">
+    <div class="lk" style="--s:1.05rem"><svg class="mk"><use href="#m"/></svg><span class="wm"><b>Lcs</b>piemonte</span></div>
+    <nav class="web-nav" aria-label="Anteprima navigazione">
+      <a href="#percorsi">Percorsi</a>
+      <a href="#enti">Enti</a>
+      <a href="#fonti">Metodologia</a>
+    </nav>
+  </div>
+  <div class="web-hero">
+    <div>
+      <h3>Orientarsi tra musei, archivi e biblioteche in Piemonte.</h3>
+      <p>Schede aggiornate su concorsi pubblici, cooperative, fondazioni e enti territoriali, con fonti verificabili.</p>
+      <button class="b p" type="button" style="padding:9px 18px;font-size:.85rem">Esplora la mappa</button>
+    </div>
+    <div class="bars" aria-hidden="true">
+      <i style="width:76%;background:#17525A"></i>
+      <i style="width:92%;margin-left:8%;background:#D4552A"></i>
+      <i style="width:64%;background:#DC9632"></i>
+      <i style="width:82%;margin-left:18%;background:#1B242B"></i>
+    </div>
+  </div>
+  <div class="web-search">
+    <input type="text" placeholder="Cerca ente, comune o profilo (es. Torino, bibliotecario)" readonly>
+    <select aria-label="Canale di accesso"><option>Tutti i canali</option><option>Concorsi pubblici</option><option>Cooperative</option><option>Fondazioni</option><option>Enti territoriali</option></select>
+    <button class="b p" type="button" style="padding:8px 16px;font-size:.85rem">Filtra</button>
+  </div>
+  <div class="web-grid">
+    <div class="web-card">
+      <span class="tg" style="width:fit-content;font-size:.75rem;padding:4px 10px"><i style="background:#1B242B"></i>Enti territoriali</span>
+      <h4>Biblioteca civica — Torino</h4>
+      <p>Percorsi di accesso, formazione e bandi. Aggiornato a dicembre 2026.</p>
+      <div class="bars"><i style="width:70%;height:10px;background:#17525A"></i><i style="width:45%;height:10px;margin-left:12%;background:#D4552A"></i><i style="width:58%;height:10px;background:#DC9632"></i></div>
+    </div>
+    <div class="web-card">
+      <span class="tg" style="width:fit-content;font-size:.75rem;padding:4px 10px"><i style="background:#D4552A"></i>Cooperative</span>
+      <h4>Servizi archivistici e digitalizzazione</h4>
+      <p>Requisiti tipici, ambiti territoriali e riferimenti istituzionali.</p>
+      <div class="bars"><i style="width:52%;height:10px;background:#17525A"></i><i style="width:84%;height:10px;margin-left:12%;background:#D4552A"></i><i style="width:40%;height:10px;background:#DC9632"></i></div>
+    </div>
+  </div>
+  <div class="web-foot">
+    <span><strong>Lcspiemonte</strong> — Portale di orientamento MAB</span>
+    <span>Ultima verifica fonti: dicembre 2026</span>
+  </div>
+</div>
+<span class="cap">Mockup responsive di riferimento (desktop con griglia fluida): il petrolio gestisce le azioni primarie e i link testuali; le barre rappresentano la densità dei canali.</span>
+</section>
+
+<section>
 <h2>Applicazioni</h2>
 <div class="grid">
 <div><div class="card light"><div class="lk" style="--s:1rem"><svg class="mk"><use href="#m"/></svg><span class="wm"><b>Lcs</b>piemonte</span></div><div><div class="t">Nome Cognome</div><div class="s">Orientamento e mappatura MAB</div></div></div><span class="cap">Biglietto da visita, fronte</span></div>
 <div><div class="card dark" style="align-items:center;justify-content:center"><svg class="mk neg" style="width:30%"><use href="#m"/></svg></div><span class="cap">Biglietto da visita, retro</span></div>
 <div><div class="fav"><div class="ic" style="width:120px;height:120px;border-radius:50%"><svg class="mk neg" style="width:72px"><use href="#m"/></svg></div><div class="ic" style="width:48px;height:48px;border-radius:22%"><svg class="mk neg" style="width:30px"><use href="#m"/></svg></div><div class="ic" style="width:32px;height:32px;border-radius:22%"><svg class="mk neg" style="width:20px"><use href="#m"/></svg></div></div><span class="cap">Avatar social e favicon, sempre su antracite</span></div>
 <div class="wide"><div class="banner"><div class="lk" style="--s:clamp(1.4rem,4vw,2.2rem)"><svg class="mk neg"><use href="#m"/></svg><span class="wm"><b>Lcs</b>piemonte</span></div><p>Orientarsi nel lavoro culturale del Piemonte.</p></div><span class="cap">Copertina social e intestazione newsletter</span></div>
+</div>
+</section>
+
+<section>
+<h2>Merchandising</h2>
+<p>Materiali per fiere, open day universitari e incontri in biblioteca. Stampa essenziale a pochi colori per contenere i costi di produzione da ente non profit.</p>
+<div class="grid">
+  <div class="sp light" style="flex-direction:column;gap:14px">
+    <div class="tote-wrap">
+      <div class="tote-handle"></div>
+      <div class="tote-bag">
+        <div class="lk" style="--s:.95rem;color:#1B242B"><svg class="mk md"><use href="#m"/></svg><span class="wm"><b>Lcs</b>piemonte</span></div>
+        <div class="bars" style="gap:6px"><i style="width:76%;height:10px;background:#17525A"></i><i style="width:92%;height:10px;margin-left:8%;background:#D4552A"></i><i style="width:60%;height:10px;background:#DC9632"></i><i style="width:80%;height:10px;margin-left:16%;background:#1B242B"></i></div>
+      </div>
+    </div>
+    <small>Tote bag in cotone grezzo (serigrafia 1–4 colori)</small>
+  </div>
+  <div class="sp light" style="flex-direction:column;gap:14px">
+    <div class="notebook">
+      <div class="lk" style="--s:.82rem;color:#F4F6F5"><svg class="mk neg"><use href="#m"/></svg><span class="wm"><b>Lcs</b>piemonte</span></div>
+      <div>
+        <div style="font-size:.78rem;font-weight:300;opacity:.85;margin-bottom:8px">Appunti di orientamento</div>
+        <div class="bars" style="gap:5px"><i style="width:70%;height:8px;background:#4A9AA3"></i><i style="width:90%;height:8px;background:#D4552A"></i><i style="width:55%;height:8px;background:#DC9632"></i></div>
+      </div>
+    </div>
+    <small>Taccuino A5 antracite (stampa piatta su copertina opaca)</small>
+  </div>
+  <div class="sp light" style="flex-direction:column;gap:18px">
+    <div style="display:flex;gap:18px;align-items:center">
+      <div class="pin"><svg class="mk mw" style="width:46px"><use href="#m"/></svg></div>
+      <div class="pin-sq"><svg class="mk" style="width:44px"><use href="#m"/></svg></div>
+    </div>
+    <small>Spille smaltate (enamel pin) da 25–30 mm, solo simbolo</small>
+  </div>
 </div>
 </section>
 
