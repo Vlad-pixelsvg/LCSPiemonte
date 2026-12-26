@@ -1,0 +1,24 @@
+:root{--lcs-ink:#1B242B;--lcs-teal:#17525A;--lcs-terra:#D4552A;--lcs-ocra:#DC9632;--lcs-paper:#F4F6F5;--lcs-muted:#55636B;--lcs-line:rgba(27,36,43,.14);--lcs-font:'Lexend',system-ui,-apple-system,'Segoe UI',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--lcs-font);color:var(--lcs-ink)}
+h1{color:var(--lcs-ink)}
+.kw{color:var(--lcs-terra)} /* solo testo grande (≥3:1) */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--lcs-teal);outline-offset:2px}
+button[aria-pressed="true"]:focus-visible,button[aria-expanded="true"]:focus-visible{outline-color:var(--lcs-ink)}
+.lcs-f a:focus-visible,.lcs-dark :focus-visible{outline-color:var(--lcs-ocra)}
+.lcs-skip{position:absolute;left:-9999px;top:12px;z-index:70;background:var(--lcs-ink);color:#fff;padding:10px 16px;border-radius:8px}
+.lcs-skip:focus{left:12px}
+.lcs-h{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--lcs-line);font-family:var(--lcs-font)}
+.lcs-h nav{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.lcs-h .logo{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:300;color:var(--lcs-ink);text-decoration:none}
+.lcs-h ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.lcs-h li a{display:block;padding:8px 10px;font-size:.875rem;font-weight:600;color:var(--lcs-ink);text-decoration:none;border-radius:99px}
+.lcs-h li a:hover{background:#E3EEEF}
+.lcs-h li a[aria-current]{background:var(--lcs-teal);color:#fff}
+.lcs-h button{display:none;font:inherit;font-weight:600;border:2px solid var(--lcs-ink);border-radius:99px;padding:8px 18px;background:#fff;color:var(--lcs-ink)}
+@media(max-width:1023px){.lcs-h{position:static}.lcs-h button{display:block}.lcs-h ul{display:none;width:100%;flex-direction:column}.lcs-h ul.open{display:flex}}
+.lcs-f{margin-top:64px;background:var(--lcs-ink);color:var(--lcs-paper);padding:48px 24px;font-size:.875rem;line-height:1.6}
+.lcs-f div{max-width:1000px;margin:0 auto 24px}
+.lcs-f h2{font-size:1rem;font-weight:600;margin:0 0 8px}
+.lcs-f p{margin:0 0 8px}
+.lcs-f a{color:var(--lcs-paper);text-decoration:underline;text-underline-offset:3px;margin-right:16px}

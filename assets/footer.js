@@ -1,0 +1,5 @@
+(function(){
+var me=document.currentScript,p='https://www.iubenda.com/privacy-policy/49865545';
+me.insertAdjacentHTML('beforebegin','<footer class="lcs-f"><div><h2>Glossario</h2><p><strong>Bando e concorso:</strong> il bando può essere privato e basato sul CV; il concorso è pubblico e richiede prove selettive.</p><p><strong>Appalto:</strong> il contratto con cui un ente affida alcuni servizi a una cooperativa o società.</p></div><div><h2>Contatti</h2><p>Per segnalazioni: <a href="mailto:gabriel.corcodel04@gmail.com">gabriel.corcodel04@gmail.com</a></p><p>Lcspiemonte, progetto di orientamento professionale. Aggiornato 2026.</p></div><div><a href="'+p+'/cookie-policy" class="iubenda-noiframe iubenda-embed" title="Cookie Policy">Cookie Policy</a><a href="'+p+'" class="iubenda-noiframe iubenda-embed" title="Privacy Policy">Privacy Policy</a><a href="#" class="iubenda-cs-preferences-link">Rivedi scelte cookie</a></div></footer>');
+addEventListener('load',function(){var s=document.createElement('script');s.src='https://cdn.iubenda.com/iubenda.js';document.body.appendChild(s);});
+})();
