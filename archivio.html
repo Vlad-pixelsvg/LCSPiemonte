@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <link rel="icon" type="image/png" href="https://img.icons8.com/?size=32&id=LaD94PUPPhFp&format=png&color=000000">
-    
     <script type="text/javascript" src="https://embeds.iubenda.com/widgets/9aa901dc-28ad-4899-8f5e-6fa6ace80448.js"></script>
     <meta name="google-site-verification" content="R1OdQJfnRqipIqr0WtZW6Mouh64hmLEGzrme-blA" />
     <meta charset="UTF-8">
@@ -13,14 +11,12 @@
     <link rel="canonical" href="https://vlad-pixelsvg.github.io/LCSPiemonte/archivio.html" />
 
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;600;700;800&display=swap" rel="stylesheet">
-    
     <meta property="og:title" content="Come Lavorare in Archivio: Guida Completa e Percorsi" />
     <meta property="og:description" content="La guida scientifico-professionale per orientarsi tra bandi, concorsi ed esternalizzazioni nel mondo degli archivi." />
     <meta property="og:url" content="https://vlad-pixelsvg.github.io/LCSPiemonte/archivio.html" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&h=630&fit=crop" />
-    <meta property="og:site_name" content="CulturaLavoro" />
+    <meta property="og:site_name" content="Lcspiemonte" />
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Come Lavorare in Archivio: Guida Completa e Percorsi">
@@ -36,11 +32,11 @@
       "image": "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200&h=630&fit=crop",
       "author": {
         "@type": "Organization",
-        "name": "LCSPiemonte"
+        "name": "Lcspiemonte"
       },
       "publisher": {
         "@type": "Organization",
-        "name": "LCSPiemonte",
+        "name": "Lcspiemonte",
         "url": "https://vlad-pixelsvg.github.io/LCSPiemonte/"
       },
       "url": "https://vlad-pixelsvg.github.io/LCSPiemonte/archivio.html"
@@ -57,153 +53,108 @@
     </script>
     
     <style>
-        body { font-family: 'Inter', sans-serif; letter-spacing: -0.01em; }
         .path-line { height: 1px; background: linear-gradient(to right, transparent, #e5e7eb, transparent); }
         
         @media screen and (max-width: 768px) {
             body { -webkit-text-size-adjust: 100%; }
         }
     </style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='26' fill='%231B242B'/><g transform='translate(0 6)'><rect x='10' y='8' width='76' height='18' rx='9' fill='%234A9AA3'/><rect x='24' y='32' width='86' height='18' rx='9' fill='%23D4552A'/><rect x='10' y='56' width='70' height='18' rx='9' fill='%23DC9632'/><rect x='34' y='80' width='76' height='18' rx='9' fill='%23F4F6F5'/></g></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/design-system.css">
 </head>
-<body class="bg-white text-slate-900 leading-relaxed">
+<body class="bg-white text-[#1B242B] leading-relaxed">
 
     <!-- 1. SKIP LINK PER ACCESSIBILITÀ DA TASTIERA -->
     <a href="#main-content" 
-       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-slate-900 focus:text-white focus:outline-none focus:ring-2 focus:ring-orange-400 rounded-md font-semibold text-sm">
+       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#1B242B] focus:text-white focus:outline-none focus:ring-2 focus:ring-[#D4552A] rounded-md font-semibold text-sm">
        Vai al contenuto principale
     </a>
 
     <!-- HEADER / NAV BAR -->
-    <header class="border-b border-slate-200 bg-white sticky top-0 z-40 shadow-sm">
-      <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between relative" aria-label="Navigazione principale">
-        
-        <a href="index.html" class="text-slate-900 font-extrabold text-lg tracking-tight hover:text-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded px-1 py-0.5 transition-colors shrink-0">
-          CulturaLavoro <span class="text-xs font-semibold text-slate-600 block sm:inline sm:ml-2 uppercase tracking-widest">Guida Professionale</span>
-        </a>
-
-        <button id="mobile-menu-btn" 
-                type="button"
-                class="md:hidden p-2 text-slate-800 hover:text-orange-600 hover:bg-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
-                aria-expanded="false" 
-                aria-controls="mobile-menu"
-                aria-label="Apri menu di navigazione">
-          <svg id="icon-open" class="w-6 h-6 block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-
-        <ul class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-semibold text-slate-700 tracking-wide">
-          <li><a href="index.html" class="hover:text-orange-600 transition-colors">Home</a></li>
-          <li><a href="biblioteca.html" class="hover:text-orange-600 transition-colors">Biblioteca</a></li>
-          <li><a href="archivio.html" class="hover:text-orange-600 transition-colors">Archivio</a></li>
-          <li><a href="museo.html" class="hover:text-orange-600 transition-colors">Museo</a></li>
-          <li><a href="digital.html" class="hover:text-orange-600 transition-colors">Digital</a></li>
-          <li><a href="database/index.html" class="hover:text-orange-600 transition-colors">Database</a></li>
-          <li><a href="enti-istruzione/index.html" class="hover:text-orange-600 transition-colors">Formazione</a></li>
-          <li><a href="sitografia.html" class="hover:text-orange-600 transition-colors">Sitografia</a></li>
-          <li><a href="blog/index.html" class="hover:text-orange-600 transition-colors">Blog</a></li>
-        
-        </ul>
-
-        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-xl md:hidden">
-          <ul class="flex flex-col py-4 px-6 gap-2 text-base font-semibold text-slate-800">
-            <li><a href="index.html" class="block py-2 hover:text-orange-600">Home</a></li>
-            <li><a href="biblioteca.html" class="block py-2 hover:text-orange-600">Biblioteca</a></li>
-            <li><a href="archivio.html" class="block py-2 hover:text-orange-600">Archivio</a></li>
-            <li><a href="museo.html" class="block py-2 hover:text-orange-600">Museo</a></li>
-            <li><a href="digital.html" class="block py-2 hover:text-orange-600">Digital</a></li>
-            <li><a href="database/index.html" class="block py-2 hover:text-orange-600">Database</a></li>
-            <li><a href="enti-istruzione/index.html" class="block py-2 hover:text-orange-600">Formazione</a></li>
-            <li><a href="sitografia.html" class="block py-2 hover:text-orange-600">Sitografia</a></li>
-            <li><a href="blog/index.html" class="block py-2 hover:text-orange-600">Blog</a></li>
-          </ul>
-        </div>
-      </nav>
-    </header>
+    <script src="nav.js"></script><noscript><a href="index.html">Home</a></noscript>
 
 
     <!-- 3. CONTENUTO PRINCIPALE -->
     <main id="main-content" tabindex="-1" class="focus:outline-none">
         
         <header class="py-20 px-6 max-w-4xl mx-auto">
-            <h1 class="text-5xl font-light text-slate-900 mb-6 leading-tight">
-                Non esiste <span class="font-bold border-b-4 border-orange-400">una sola via</span> per lavorare in archivio.
+            <div aria-hidden="true" style="display:grid;gap:6px;width:180px;margin:0 0 24px"><i style="display:block;height:9px;border-radius:9px;width:72%;margin-left:0%;background:#17525A"></i><i style="display:block;height:9px;border-radius:9px;width:84%;margin-left:12%;background:#D4552A"></i><i style="display:block;height:9px;border-radius:9px;width:64%;margin-left:0%;background:#DC9632"></i><i style="display:block;height:9px;border-radius:9px;width:74%;margin-left:22%;background:#1B242B"></i></div>
+<h1 class="text-5xl font-light text-[#1B242B] mb-6 leading-tight">
+                Non esiste <span class="kw">una sola via</span> per lavorare in archivio.
             </h1>
-            <p class="text-xl text-slate-600 font-light leading-relaxed">
+            <p class="text-xl text-[#55636B] font-light leading-relaxed">
                 Il settore archivistico in Piemonte è un ecosistema complesso suddiviso tra conservazione pubblica, servizi esternalizzati, archivi d'impresa e fondazioni. Questa guida mappa le strade d'accesso per trasformare un candidato disorientato in un professionista consapevole.
             </p>
         </header>
 
-        <div class="path-line"></div>
+        
 
         <section class="py-24 px-6 max-w-6xl mx-auto" aria-labelledby="inquadramento-heading">
             <div class="mb-16 border-b border-slate-200 pb-4 max-w-5xl">
-                <h2 id="inquadramento-heading" class="text-2xl font-light text-slate-900 tracking-tight">
-                    Inquadramento professionale <span class="italic text-slate-600 font-light">/ Concorsi, Cooperative, Società e Fondazioni</span>
+                <h2 id="inquadramento-heading" class="text-2xl font-light text-[#1B242B] tracking-tight">
+                    Inquadramento professionale <span class="italic text-[#55636B] font-light">/ Concorsi, Cooperative, Società e Fondazioni</span>
                 </h2>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-x-16 gap-y-20">
                 
                 <!-- Colonna 1: Percorsi Pubblici -->
                 <div class="space-y-12">
-                    <span class="inline-block px-3 py-1 bg-blue-50 text-[10px] font-bold uppercase tracking-widest text-blue-700 rounded-full border border-blue-200">
+                    <span class="inline-block px-3 py-1 bg-[#E3EEEF] text-[10px] font-bold uppercase tracking-widest text-[#17525A] rounded-full border border-[#17525A]/30">
                         Percorsi Pubblici
                     </span>
                     <div class="group relative">
                         <div class="flex items-center gap-4 mb-4">
-                            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white text-sm font-bold shadow-sm">1</span>
-                            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors">Comuni ed Enti Locali</h3>
+                            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-[#17525A] text-white text-sm font-bold shadow-sm">1</span>
+                            <h3 class="text-xl font-bold text-[#1B242B] group-hover:text-[#17525A] transition-colors">Comuni ed Enti Locali</h3>
                         </div>
                         <div class="ml-12">
-                            <p class="text-[15px] text-slate-600 leading-relaxed">
+                            <p class="text-[15px] text-[#55636B] leading-relaxed">
                                 Concorso Pubblico Locale per archivi storici e correnti. 
-                                <strong class="block mt-2 text-slate-800">Nota:</strong> Spesso si entra tramite concorsi per profilo amministrativo generico con mansioni assegnate di protocollo e archivio corrente.
+                                <strong class="block mt-2 text-[#55636B]">Nota:</strong> Spesso si entra tramite concorsi per profilo amministrativo generico con mansioni assegnate di protocollo e archivio corrente.
                             </p>
-                            <a href="https://www.torinogiovani.it/lavoro/ricerca-del-lavoro/come-partecipare-ai-concorsi" rel="noopener" target="_blank" class="inline-block mt-4 text-xs font-bold border-b-2 border-blue-200 text-blue-700 hover:border-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all pb-1 uppercase tracking-wider">
+                            <a href="https://www.torinogiovani.it/lavoro/ricerca-del-lavoro/come-partecipare-ai-concorsi" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-xs font-bold underline underline-offset-4 text-[#17525A] focus:outline-none focus:ring-2 focus:ring-[#17525A] transition-all pb-1 uppercase tracking-wider">
                                 Maggiori info concorsi <span class="sr-only">(apre in una nuova scheda)</span> →
                             </a>
                         </div>
                     </div>
                     <div class="group relative border-t border-slate-100 pt-8">
                         <div class="flex items-center gap-4 mb-4">
-                            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white text-sm font-bold shadow-sm">2</span>
-                            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors">Ministero (MiC)</h3>
+                            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-[#17525A] text-white text-sm font-bold shadow-sm">2</span>
+                            <h3 class="text-xl font-bold text-[#1B242B] group-hover:text-[#17525A] transition-colors">Ministero (MiC)</h3>
                         </div>
                         <div class="ml-12">
-                            <p class="text-[15px] text-slate-600 leading-relaxed">Concorsi Nazionali per l'Archivio di Stato di Torino, gli Archivi provinciali e le Soprintendenze. Verificare il portale <strong>inPA</strong> e la Scuola APD.</p>
+                            <p class="text-[15px] text-[#55636B] leading-relaxed">Concorsi Nazionali per l'Archivio di Stato di Torino, gli Archivi provinciali e le Soprintendenze. Verificare il portale <strong>inPA</strong> e la Scuola APD.</p>
                         </div>
                     </div>
                     <div class="group relative border-t border-slate-100 pt-8">
                         <div class="flex items-center gap-4 mb-4">
-                            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-blue-600 text-white text-sm font-bold shadow-sm">5</span>
-                            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors">Università</h3>
+                            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-[#17525A] text-white text-sm font-bold shadow-sm">5</span>
+                            <h3 class="text-xl font-bold text-[#1B242B] group-hover:text-[#17525A] transition-colors">Università</h3>
                         </div>
                         <div class="ml-12">
-                            <p class="text-[15px] text-slate-600 leading-relaxed">Bandi tecnici o amministrativi per la gestione degli archivi storici e di deposito degli atenei (UniTo, PoliTo, UPO).</p>
+                            <p class="text-[15px] text-[#55636B] leading-relaxed">Bandi tecnici o amministrativi per la gestione degli archivi storici e di deposito degli atenei (UniTo, PoliTo, UPO).</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Colonna 2: Gestione Privata -->
                 <div class="space-y-12">
-                    <span class="inline-block px-3 py-1 bg-orange-50 text-[10px] font-bold uppercase tracking-widest text-orange-800 rounded-full border border-orange-200">
+                    <span class="inline-block px-3 py-1 bg-[#F8E1DA] text-[10px] font-bold uppercase tracking-widest text-[#17525A] rounded-full border border-[#D4552A]/30">
                         Gestione Privata e Servizi
                     </span>
                     <div class="group relative">
                         <div class="flex items-center gap-4 mb-4">
-                            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-orange-500 text-white text-sm font-bold shadow-sm">6</span>
-                            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-orange-600 transition-colors italic">Cooperative e Società</h3>
+                            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-[#17525A] text-white text-sm font-bold shadow-sm">6</span>
+                            <h3 class="text-xl font-bold text-[#1B242B] group-hover:text-[#17525A] transition-colors italic">Cooperative e Società</h3>
                         </div>
                         <div class="ml-12">
-                            <p class="text-[15px] text-slate-600 leading-relaxed">
+                            <p class="text-[15px] text-[#55636B] leading-relaxed">
                                 Invio CV per progetti di riordinamento, inventariazione, scarto documentale e digitalizzazione presso enti pubblici e aziende.
                             </p>
-                            <a href="database.html" title="Elenco Cooperative e Società" class="inline-block mt-4 text-xs font-bold border-b-2 border-orange-200 text-orange-700 hover:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all pb-1 uppercase tracking-wider">Vedi Elenco Cooperative e Società →</a>
-                            <div class="mt-8 p-5 bg-orange-50/60 rounded-2xl border-l-4 border-orange-300">
-                                <p class="text-sm text-slate-700 italic leading-snug">
+                            <a href="database/index.html" title="Elenco Cooperative e Società" class="inline-block mt-4 text-xs font-bold underline underline-offset-4 text-[#17525A] focus:outline-none focus:ring-2 focus:ring-[#D4552A] transition-all pb-1 uppercase tracking-wider">Vedi Elenco Cooperative e Società →</a>
+                            <div class="mt-8 p-5 bg-[#F8E1DA]/60 rounded-2xl ">
+                                <p class="text-sm text-[#55636B] italic leading-snug">
                                     Gli enti pubblici e le grandi aziende esternalizzano i progetti di riordino, gestione dei depositi e digitalizzazione a partner privati.
                                 </p>
                             </div>
@@ -213,27 +164,27 @@
 
                 <!-- Colonna 3: Fondazioni e Imprese -->
                 <div class="space-y-12">
-                    <span class="inline-block px-3 py-1 bg-green-50 text-[10px] font-bold uppercase tracking-widest text-green-800 rounded-full border border-green-200">
+                    <span class="inline-block px-3 py-1 bg-[#FAEFD9] text-[10px] font-bold uppercase tracking-widest text-[#17525A] rounded-full border border-[#DC9632]/30">
                         Fondazioni e Imprese
                     </span>
                     <div class="group relative">
                         <div class="flex items-center gap-4 mb-4">
-                            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-green-700 text-white text-sm font-bold shadow-sm">3</span>
-                            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-green-700 transition-colors">Fondazioni e Heritage</h3>
+                            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-[#DC9632] text-[#1B242B] text-sm font-bold shadow-sm">3</span>
+                            <h3 class="text-xl font-bold text-[#1B242B] group-hover:text-[#17525A] transition-colors">Fondazioni e Heritage</h3>
                         </div>
                         <div class="ml-12">
-                            <p class="text-[15px] text-slate-600 leading-relaxed">Realtà come l'Archivio Storico Intesa Sanpaolo, il Polo del '900 o l'Archivio Storico Italgas. Gestiscono patrimoni d'impresa e valore storico.</p>
-                            <a href="database.html" title="Elenco Fondazioni e Imprese" class="inline-block mt-4 text-xs font-bold border-b-2 border-green-200 text-green-700 hover:border-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 transition-all pb-1 uppercase tracking-wider">Vedi Fondazioni →</a>
+                            <p class="text-[15px] text-[#55636B] leading-relaxed">Realtà come l'Archivio Storico Intesa Sanpaolo, il Polo del '900 o l'Archivio Storico Italgas. Gestiscono patrimoni d'impresa e valore storico.</p>
+                            <a href="database/index.html" title="Elenco Fondazioni e Imprese" class="inline-block mt-4 text-xs font-bold underline underline-offset-4 text-[#17525A] focus:outline-none focus:ring-2 focus:ring-[#17525A] transition-all pb-1 uppercase tracking-wider">Vedi Fondazioni →</a>
                         </div>
                     </div>
                     <div class="group relative border-t border-slate-100 pt-8">
                         <div class="flex items-center gap-4 mb-4">
-                            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-green-700 text-white text-sm font-bold shadow-sm">4</span>
-                            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-green-700 transition-colors">Istituti ed Ecclesiastici</h3>
+                            <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-[#DC9632] text-[#1B242B] text-sm font-bold shadow-sm">4</span>
+                            <h3 class="text-xl font-bold text-[#1B242B] group-hover:text-[#17525A] transition-colors">Istituti ed Ecclesiastici</h3>
                         </div>
                         <div class="ml-12">
-                            <p class="text-[15px] text-slate-600 leading-relaxed">Istituti storici della Resistenza, Archivi Diocesani e Capitolari. Richiedono consultazione diretta dei bandi o candidature spontanee.</p>
-                            <a href="database.html" title="Elenco Istituti" class="inline-block mt-4 text-xs font-bold border-b-2 border-slate-200 text-slate-700 hover:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-500 transition-all pb-1 uppercase tracking-wider">Elenco Istituti →</a>
+                            <p class="text-[15px] text-[#55636B] leading-relaxed">Istituti storici della Resistenza, Archivi Diocesani e Capitolari. Richiedono consultazione diretta dei bandi o candidature spontanee.</p>
+                            <a href="database/index.html" title="Elenco Istituti" class="inline-block mt-4 text-xs font-bold underline underline-offset-4 text-[#55636B] focus:outline-none focus:ring-2 focus:ring-slate-500 transition-all pb-1 uppercase tracking-wider">Elenco Istituti →</a>
                         </div>
                     </div>
                 </div>
@@ -242,17 +193,17 @@
         </section>
 
         <!-- Sezione Esternalizzazione -->
-        <section class="bg-slate-50 py-24 px-6 text-center" aria-labelledby="esternalizzazione-heading">
+        <section class="bg-[#F4F6F5] py-24 px-6 text-center" aria-labelledby="esternalizzazione-heading">
             <div class="max-w-3xl mx-auto">
                 <h2 id="esternalizzazione-heading" class="text-3xl font-light mb-12">Capire l'esternalizzazione archivistica in un colpo d'occhio</h2>
                 <div class="flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0 text-sm uppercase tracking-widest font-bold">
                     <div class="px-8 py-5 border-2 border-slate-300 bg-white rounded-lg shadow-sm">Ente / Azienda</div>
-                    <div class="text-slate-400 hidden md:block" aria-hidden="true">————————▶</div>
-                    <div class="px-8 py-5 border-2 border-orange-400 bg-white shadow-md rounded-lg">Società / Cooperativa</div>
-                    <div class="text-slate-400 hidden md:block" aria-hidden="true">————————▶</div>
-                    <div class="px-8 py-5 bg-slate-900 text-white shadow-xl rounded-lg">Tu (Archivista)</div>
+                    <div class="text-[#55636B] hidden md:block" aria-hidden="true">————————▶</div>
+                    <div class="px-8 py-5 border-2 border-[#D4552A] bg-white shadow-md rounded-lg">Società / Cooperativa</div>
+                    <div class="text-[#55636B] hidden md:block" aria-hidden="true">————————▶</div>
+                    <div class="px-8 py-5 bg-[#1B242B] text-white shadow-xl rounded-lg">Tu (Archivista)</div>
                 </div>
-                <p class="mt-12 text-slate-600 max-w-xl mx-auto italic font-light text-lg">
+                <p class="mt-12 text-[#55636B] max-w-xl mx-auto italic font-light text-lg">
                     "L'ente detiene il patrimonio documentale, la società/cooperativa vince l'appalto di riordino o gestione, tu applichi il metodo archivistico."
                 </p>
             </div>
@@ -263,60 +214,32 @@
     <!-- Footer con Glossario Strategico -->
     <footer class="py-20 px-6 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 text-sm">
         <div>
-            <h2 class="font-bold mb-6 uppercase tracking-widest border-b border-slate-200 pb-2 text-sm text-slate-900">Glossario Strategico</h2>
+            <h2 class="font-bold mb-6 uppercase tracking-widest border-b border-slate-200 pb-2 text-sm text-[#1B242B]">Glossario Strategico</h2>
             <ul class="space-y-6">
-                <li><span class="font-bold text-slate-900">Scuola APD:</span> Scuola di Archivistica, Paleografia e Diplomatica presso gli Archivi di Stato, titolo fondamentale per la professione e i concorsi MiC.</li>
-                <li><span class="font-bold text-slate-900">Riordinamento e Inventariazione:</span> L'intervento scientifico di organizzazione del fondo e redazione dello strumento di ricerca (inventario).</li>
-                <li><span class="font-bold text-slate-900">Appalto di Servizi Archivistici:</span> Il contratto con cui un ente affida la gestione dei depositi, del protocollo o della digitalizzazione a realtà private specializzate.</li>
+                <li><span class="font-bold text-[#1B242B]">Scuola APD:</span> Scuola di Archivistica, Paleografia e Diplomatica presso gli Archivi di Stato, titolo fondamentale per la professione e i concorsi MiC.</li>
+                <li><span class="font-bold text-[#1B242B]">Riordinamento e Inventariazione:</span> L'intervento scientifico di organizzazione del fondo e redazione dello strumento di ricerca (inventario).</li>
+                <li><span class="font-bold text-[#1B242B]">Appalto di Servizi Archivistici:</span> Il contratto con cui un ente affida la gestione dei depositi, del protocollo o della digitalizzazione a realtà private specializzate.</li>
             </ul>
         </div>
         
         <div class="flex flex-col justify-end items-end text-right">
-            <p class="text-slate-600 font-medium">Progetto di Orientamento Professionale</p>
-            <p class="text-slate-500 text-xs mt-2 uppercase tracking-tighter italic">Aggiornato 2026</p>
+            <p class="text-[#55636B] font-medium">Progetto di Orientamento Professionale</p>
+            <p class="text-[#55636B] text-xs mt-2 uppercase tracking-tighter italic">Aggiornato 2026</p>
         </div>
         
         <div class="flex flex-wrap gap-4 col-span-1 md:col-span-2 justify-center mt-6 text-xs border-t border-slate-200 pt-6">
-            <a href="https://www.iubenda.com/privacy-policy/49865545/cookie-policy" class="iubenda-white iubenda-noiframe iubenda-embed text-slate-600 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded px-1" title="Cookie Policy">Cookie Policy</a>
-            <span class="text-slate-400" aria-hidden="true">|</span>
-            <a href="https://www.iubenda.com/privacy-policy/49865545" class="iubenda-white iubenda-noiframe iubenda-embed text-slate-600 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded px-1" title="Privacy Policy">Privacy Policy</a>
-            <span class="text-slate-400" aria-hidden="true">|</span>
-            <a href="#" class="iubenda-cs-preferences-link text-slate-600 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded px-1">Rivedi scelte cookie</a>
+            <a href="https://www.iubenda.com/privacy-policy/49865545/cookie-policy" class="iubenda-white iubenda-noiframe iubenda-embed text-[#55636B] hover:text-[#1B242B] focus:outline-none focus:ring-2 focus:ring-[#D4552A] rounded px-1" title="Cookie Policy">Cookie Policy</a>
+            <span class="text-[#55636B]" aria-hidden="true">|</span>
+            <a href="https://www.iubenda.com/privacy-policy/49865545" class="iubenda-white iubenda-noiframe iubenda-embed text-[#55636B] hover:text-[#1B242B] focus:outline-none focus:ring-2 focus:ring-[#D4552A] rounded px-1" title="Privacy Policy">Privacy Policy</a>
+            <span class="text-[#55636B]" aria-hidden="true">|</span>
+            <a href="#" class="iubenda-cs-preferences-link text-[#55636B] hover:text-[#1B242B] focus:outline-none focus:ring-2 focus:ring-[#D4552A] rounded px-1">Rivedi scelte cookie</a>
         </div>
 
         <script type="text/javascript">(function (w,d) {var loader = function () {var s = d.createElement("script"), tag = d.getElementsByTagName("script")[0]; s.src="https://cdn.iubenda.com/iubenda.js"; tag.parentNode.insertBefore(s,tag);}; if(w.addEventListener){w.addEventListener("load", loader, false);}else if(w.attachEvent){w.attachEvent("onload", loader);}else{w.onload = loader;}})(window, document);</script>
     </footer>
 
     <!-- JS ACCESSIBILITÀ MENU MOBILE -->
-    <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const iconOpen = document.getElementById('icon-open');
-        const iconClose = document.getElementById('icon-close');
-
-        if (menuBtn && mobileMenu) {
-          menuBtn.addEventListener('click', () => {
-            const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
-            
-            menuBtn.setAttribute('aria-expanded', !isExpanded);
-            menuBtn.setAttribute('aria-label', isExpanded ? 'Apri menu di navigazione' : 'Chiudi menu di navigazione');
-            
-            mobileMenu.classList.toggle('hidden');
-            
-            iconOpen.classList.toggle('hidden');
-            iconClose.classList.toggle('hidden');
-          });
-
-          document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
-              menuBtn.click();
-              menuBtn.focus();
-            }
-          });
-        }
-      });
-    </script>
+    
 
 </body>
 </html>

@@ -13,9 +13,7 @@
     <meta property="og:title" content="Sitografia MAB e Lavoro | Guida Professionale">
     <meta property="og:description" content="Strumenti e link utili per orientarsi nel settore dei beni culturali, concorsi pubblici e network professionali.">
     <meta property="og:type" content="website">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-
+    
     <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8FBFG1VPSY"></script>
 <script>
@@ -32,147 +30,103 @@
             max-width: 800px; 
             margin: -20px auto 40px auto; 
             text-align: center; 
-            color: #64748b; 
+            color: #55636B; 
             font-size: 0.95rem; 
             line-height: 1.6;
         }
-        .section-note b { color: #0f172a; }
+        .section-note b { color: #1B242B; }
 
-        .badge-digital { background: #fdf2f8; color: #db2777; } /* Un tocco di rosa/fucsia per distinguerle */
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Inter', sans-serif; color: #1e293b; background-color: #ffffff; line-height: 1.5; letter-spacing: -0.01em; }
+        .badge-digital { background: #F8E1DA; color: #17525A; } /* Un tocco di rosa/fucsia per distinguerle */
+        :where(h1,h2,h3,p) { margin: 0; }
+        a.card:hover strong { text-decoration: underline; }
         a { text-decoration: none; transition: all 0.2s ease; }
 
         .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
         /* HERO / INTESTAZIONE PAGINA */
         .page-hero { padding: 72px 0 40px; text-align: center; }
-        .page-hero h1 { font-size: 3rem; font-weight: 800; color: #0f172a; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px; }
-        .page-hero .subtitle { font-size: 1.15rem; color: #64748b; max-width: 720px; margin: 0 auto; line-height: 1.6; }
+        .page-hero h1 { font-size: 3rem; font-weight: 700; color: #1B242B; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px; }
+        .page-hero .subtitle { font-size: 1.15rem; color: #55636B; max-width: 720px; margin: 0 auto; line-height: 1.6; }
 
         /* SEZIONI */
         section { padding: 80px 0; }
-        .bg-subtle { background-color: #fcfcfc; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; }
-        .bg-hub { background-color: #f1f5f9; border-top: 1px solid #e2e8f0; }
+        .bg-subtle { background-color: #fcfcfc; border-top: 1px solid #E6E9EA; border-bottom: 1px solid #E6E9EA; }
+        .bg-hub { background-color: #E6E9EA; border-top: 1px solid #e2e8f0; }
 
         .section-label-container { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
-        .num-label { background: #eff6ff; color: #2563eb; padding: 4px 12px; border-radius: 50px; font-size: 12px; font-weight: 700; }
-        .num-label.orange { background: #fff7ed; color: #ea580c; }
-        .num-label.green { background: #f0fdf4; color: #16a34a; }
-        .num-label.slate { background: #e2e8f0; color: #475569; }
+        .num-label { background: #E3EEEF; color: #17525A; padding: 4px 12px; border-radius: 50px; font-size: 12px; font-weight: 700; }
+        .num-label.orange { background: #F8E1DA; color: #17525A; }
+        .num-label.green { background: #FAEFD9; color: #1B242B; }
+        .num-label.slate { background: #e2e8f0; color: #55636B; }
 
-        .section-title { font-size: 1.75rem; font-weight: 800; color: #0f172a; }
+        .section-title { font-size: 1.75rem; font-weight: 700; color: #1B242B; }
 
         /* GRIGLIE */
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 40px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(450px, 100%), 1fr)); gap: 40px; }
 
         /* CARDS */
-        .card { border: 1px solid #f1f5f9; border-radius: 24px; padding: 40px; background: #fff; display: flex; flex-direction: column; }
+        .card { border: 1px solid #E6E9EA; border-radius: 24px; padding: 40px; background: #fff; display: flex; flex-direction: column; }
         .card:hover { border-color: #cbd5e1; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); }
         
         .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
-        .card-title { font-size: 1.5rem; font-weight: 700; color: #0f172a; }
+        .card-title { font-size: 1.5rem; font-weight: 700; color: #1B242B; }
         
-        .badge { font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
-        .badge-nazionale { background: #eff6ff; color: #2563eb; }
-        .badge-torino { background: #f0f4ff; color: #4338ca; }
+        .badge { font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .badge-nazionale { background: #E3EEEF; color: #17525A; }
+        .badge-torino { background: #E3EEEF; color: #17525A; }
 
-        .card-desc { font-size: 0.95rem; color: #64748b; line-height: 1.6; margin-bottom: 24px; flex-grow: 1; }
-        .card-link { font-size: 13px; font-weight: 700; color: #2563eb; text-transform: uppercase; }
+        .card-desc { font-size: 0.95rem; color: #55636B; line-height: 1.6; margin-bottom: 24px; flex-grow: 1; }
+        .card-link { font-size: 13px; font-weight: 700; color: #17525A; text-transform: uppercase; }
 
         /* HUB STYLING */
         .hub-info-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 30px; }
-        .hub-info-title { font-size: 1.1rem; font-weight: 700; color: #334155; margin-bottom: 8px; }
-        .hub-info-sub { font-size: 0.85rem; color: #94a3b8; margin-bottom: 20px; font-weight: 500; }
+        .hub-info-title { font-size: 1.1rem; font-weight: 700; color: #1B242B; margin-bottom: 8px; }
+        .hub-info-sub { font-size: 0.85rem; color: #55636B; margin-bottom: 20px; font-weight: 500; }
         
         .hub-link-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .hub-btn { background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 10px; text-align: center; font-size: 0.85rem; font-weight: 700; color: #475569; }
-        .hub-btn:hover { background: #334155; color: #fff; border-color: #334155; }
+        .hub-btn { background: #F4F6F5; border: 1px solid #e2e8f0; padding: 12px; border-radius: 10px; text-align: center; font-size: 0.85rem; font-weight: 700; color: #55636B; }
+        .hub-btn:hover { background: #1B242B; color: #fff; border-color: #1B242B; }
 
         /* TEST RECAP */
-        .test-card { background: #f8fafc; border: 1px solid #f1f5f9; border-radius: 24px; padding: 40px; }
-        .test-header { font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 32px; }
+        .test-card { background: #F4F6F5; border: 1px solid #E6E9EA; border-radius: 24px; padding: 40px; }
+        .test-header { font-size: 12px; font-weight: 700; color: #55636B; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 32px; }
         .test-links { display: flex; flex-direction: column; gap: 20px; }
-        .test-links a { font-size: 15px; font-weight: 700; color: #1e293b; }
-        .test-links a.italic { font-style: italic; font-weight: 600; color: #475569; }
+        .test-links a { font-size: 15px; font-weight: 700; color: #1B242B; }
+        .test-links a.italic { font-style: italic; font-weight: 600; color: #55636B; }
 
         @media (max-width: 768px) {
             .page-hero h1 { font-size: 2.25rem; }
             .grid-2, .hub-link-grid { grid-template-columns: 1fr; }
         }
     </style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='26' fill='%231B242B'/><g transform='translate(0 6)'><rect x='10' y='8' width='76' height='18' rx='9' fill='%234A9AA3'/><rect x='24' y='32' width='86' height='18' rx='9' fill='%23D4552A'/><rect x='10' y='56' width='70' height='18' rx='9' fill='%23DC9632'/><rect x='34' y='80' width='76' height='18' rx='9' fill='%23F4F6F5'/></g></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/design-system.css">
+<script src="https://embeds.iubenda.com/widgets/9aa901dc-28ad-4899-8f5e-6fa6ace80448.js"></script>
+<meta property="og:url" content="https://vlad-pixelsvg.github.io/LCSPiemonte/sitografia.html">
 </head>
 <body>
+<a class="lcs-skip" href="#main-content">Vai al contenuto principale</a>
 
     <!-- HEADER / NAV BAR -->
-    <header class="border-b border-slate-200 bg-white sticky top-0 z-40 shadow-sm">
-      <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between relative" aria-label="Navigazione principale">
-        
-        <a href="index.html" class="text-slate-900 font-extrabold text-lg tracking-tight hover:text-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded px-1 py-0.5 transition-colors shrink-0">
-          CulturaLavoro <span class="text-xs font-semibold text-slate-600 block sm:inline sm:ml-2 uppercase tracking-widest">Guida Professionale</span>
-        </a>
-
-        <button id="mobile-menu-btn" 
-                type="button"
-                class="md:hidden p-2 text-slate-800 hover:text-orange-600 hover:bg-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
-                aria-expanded="false" 
-                aria-controls="mobile-menu"
-                aria-label="Apri menu di navigazione">
-          <svg id="icon-open" class="w-6 h-6 block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-
-        <ul class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-semibold text-slate-700 tracking-wide">
-          <li><a href="index.html" class="hover:text-orange-600 transition-colors">Home</a></li>
-          <li><a href="biblioteca.html" class="hover:text-orange-600 transition-colors">Biblioteca</a></li>
-          <li><a href="archivio.html" class="hover:text-orange-600 transition-colors">Archivio</a></li>
-          <li><a href="museo.html" class="hover:text-orange-600 transition-colors">Museo</a></li>
-          <li><a href="digital.html" class="hover:text-orange-600 transition-colors">Digital</a></li>
-          <li><a href="database/index.html" class="hover:text-orange-600 transition-colors">Database</a></li>
-          <li><a href="enti-istruzione/index.html" class="hover:text-orange-600 transition-colors">Formazione</a></li>
-          <li><a href="sitografia.html" class="hover:text-orange-600 transition-colors">Sitografia</a></li>
-          <li><a href="blog/index.html" class="hover:text-orange-600 transition-colors">Blog</a></li>
-        
-        </ul>
-
-        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-xl md:hidden">
-          <ul class="flex flex-col py-4 px-6 gap-2 text-base font-semibold text-slate-800">
-            <li><a href="index.html" class="block py-2 hover:text-orange-600">Home</a></li>
-            <li><a href="biblioteca.html" class="block py-2 hover:text-orange-600">Biblioteca</a></li>
-            <li><a href="archivio.html" class="block py-2 hover:text-orange-600">Archivio</a></li>
-            <li><a href="museo.html" class="block py-2 hover:text-orange-600">Museo</a></li>
-            <li><a href="digital.html" class="block py-2 hover:text-orange-600">Digital</a></li>
-            <li><a href="database/index.html" class="block py-2 hover:text-orange-600">Database</a></li>
-            <li><a href="enti-istruzione/index.html" class="block py-2 hover:text-orange-600">Formazione</a></li>
-            <li><a href="sitografia.html" class="block py-2 hover:text-orange-600">Sitografia</a></li>
-            <li><a href="blog/index.html" class="block py-2 hover:text-orange-600">Blog</a></li>
-          </ul>
-        </div>
-      </nav>
-    </header>
+    <script src="nav.js"></script><noscript><a href="index.html">Home</a></noscript>
 
 
    
-   <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MR6C2LK3"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-   
+      
    
 
-    <div class="page-hero">
+    <main id="main-content" tabindex="-1">
+<div class="page-hero">
         <div class="container">
-            <h1>Strumenti per <b>orientarsi</b> nel settore.</h1>
+            <div aria-hidden="true" style="display:grid;gap:6px;width:180px;margin:0 auto 24px"><i style="display:block;height:9px;border-radius:9px;width:72%;margin-left:0%;background:#17525A"></i><i style="display:block;height:9px;border-radius:9px;width:84%;margin-left:12%;background:#D4552A"></i><i style="display:block;height:9px;border-radius:9px;width:64%;margin-left:0%;background:#DC9632"></i><i style="display:block;height:9px;border-radius:9px;width:74%;margin-left:22%;background:#1B242B"></i></div>
+<h1>Strumenti per <span class="kw">orientarsi</span> nel settore.</h1>
             <p class="subtitle">Una selezione ragionata di portali per il reclutamento, network professionali e centri di eccellenza nel panorama culturale.</p>
         </div>
     </div>
 
-    <div class="path-line"></div>
+    
 
     <!-- 01. CONCORSI -->
     <section>
@@ -188,7 +142,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <span class="badge badge-nazionale">Nazionale</span>
                     </div>
                     <p class="card-desc">Piattaforma ufficiale per la PA. Canale obbligatorio per i bandi di <b>Ales S.p.A.</b> e selezioni ministeriali in ambito museale.</p>
-                    <a href="https://www.inpa.gov.it" target="_blank" class="card-link">Vai al portale →</a>
+                    <a href="https://www.inpa.gov.it" target="_blank" rel="noopener noreferrer" class="card-link">Vai al portale →</a>
                 </div>
                 <div class="card">
                     <div class="card-header">
@@ -196,14 +150,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                         <span class="badge badge-torino">Torino</span>
                     </div>
                     <p class="card-desc">Monitoraggio bandi locali, opportunità nelle cooperative e borse di studio in ambito culturale per l'area metropolitana.</p>
-                    <a href="https://www.comune.torino.it/torinogiovani/lavoro" target="_blank" class="card-link">Esplora opportunità →</a>
+                    <a href="https://www.comune.torino.it/torinogiovani/lavoro" target="_blank" rel="noopener noreferrer" class="card-link">Esplora opportunità →</a>
                 </div>
                 <div class="test-card">
                     <h3 class="test-header">Preparazione Test</h3>
                     <div class="test-links">
-                        <a href="https://www.concorsando.it" target="_blank">Concorsando</a>
-                        <a href="https://www.concorsipubblici.it" target="_blank">Concorsipubblici.it</a>
-                        <a href="#" target="_blank" class="italic">Simulatore Obiettivo Posto Fisso</a>
+                        <a href="https://www.concorsando.it" target="_blank" rel="noopener noreferrer">Concorsando</a>
+                        <a href="https://www.concorsipubblici.it" target="_blank" rel="noopener noreferrer">Concorsipubblici.it</a>
                     </div>
                 </div>
             </div>
@@ -218,19 +171,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <h2 class="section-title">Network Professionali</h2>
             </div>
             <div class="grid-2">
-                <a href="https://www.culturmedia.legacoop.it" target="_blank" class="card" style="border-left: 4px solid #fb923c;">
+                <a href="https://www.culturmedia.legacoop.it" target="_blank" rel="noopener noreferrer" class="card">
                     <h3 class="card-title" style="margin-bottom:10px">Legacoop Culturmedia</h3>
                     <p class="card-desc">Il network principale per le cooperative culturali, creative e dell'informazione, con particolare focus sul Piemonte.</p>
-                    <span class="card-link" style="color:#ea580c">Visita Network →</span>
+                    <span class="card-link" style="color:#17525A">Visita Network →</span>
                 </a>
                 <div class="hub-link-grid">
-                    <a href="https://www.aib.it" target="_blank" class="hub-btn">AIB (Biblioteche)</a>
-                    <a href="https://www.anai.org" target="_blank" class="hub-btn">ANAI (Archivi)</a>
-                    <a href="https://www.icom-italia.org" target="_blank" class="hub-btn">ICOM (Musei)</a>
-                    <a href="https://www.anmli.it" target="_blank" class="hub-btn">ANMLI (Musei locali)</a>
-                    <a href="https://www.retedellereti.it" target="_blank" class="hub-btn">Rete delle Reti</a>
-                    <a href="https://www.stelline.it" target="_blank" class="hub-btn">Stelline</a>
-                    <a href="https://cobis.to.it/biblioteche/" target="_blank" class="hub-btn">Cobis</a>
+                    <a href="https://www.aib.it" target="_blank" rel="noopener noreferrer" class="hub-btn">AIB (Biblioteche)</a>
+                    <a href="https://www.anai.org" target="_blank" rel="noopener noreferrer" class="hub-btn">ANAI (Archivi)</a>
+                    <a href="https://www.icom-italia.org" target="_blank" rel="noopener noreferrer" class="hub-btn">ICOM (Musei)</a>
+                    <a href="https://www.anmli.it" target="_blank" rel="noopener noreferrer" class="hub-btn">ANMLI (Musei locali)</a>
+                    <a href="https://www.retedellereti.it" target="_blank" rel="noopener noreferrer" class="hub-btn">Rete delle Reti</a>
+                    <a href="https://www.stelline.it" target="_blank" rel="noopener noreferrer" class="hub-btn">Stelline</a>
+                    <a href="https://cobis.to.it/biblioteche/" target="_blank" rel="noopener noreferrer" class="hub-btn">Cobis</a>
                     
                 </div>
             </div>
@@ -245,35 +198,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <h2 class="section-title">Formazione</h2>
             </div>
             <div class="grid-2">
-                <a href="https://www.fondazionescuolapatrimonio.it" target="_blank" class="card" style="padding: 30px; border-color: #dcfce7;">
-                    <strong style="display: block; font-size: 1.1rem; color:#0f172a;">Scuola Nazionale Patrimonio</strong>
-                    <span style="font-size: 0.85rem; color: #64748b; margin-top: 8px; display: block;">Alta formazione MiC per professionisti del settore.</span>
+                <a href="https://www.fondazionescuolapatrimonio.it" target="_blank" rel="noopener noreferrer" class="card" style="padding: 30px; border-color: #DC9632;">
+                    <strong style="display: block; font-size: 1.1rem; color:#1B242B;">Scuola Nazionale Patrimonio</strong>
+                    <span style="font-size: 0.85rem; color: #55636B; margin-top: 8px; display: block;">Alta formazione MiC per professionisti del settore.</span>
                 </a>
-               <a href="https://www.fondazionescuolapatrimonio.it" target="_blank" class="card" style="padding: 30px; border-color: #dcfce7;">
-                    <strong style="display: block; font-size: 1.1rem; color:#0f172a;">AIB</strong>
-                    <span style="font-size: 0.85rem; color: #64748b; margin-top: 8px; display: block;">Formazione certificata dall'associazione italiana biblioteche</span>
+               <a href="https://www.aib.it" target="_blank" rel="noopener noreferrer" class="card" style="padding: 30px; border-color: #DC9632;">
+                    <strong style="display: block; font-size: 1.1rem; color:#1B242B;">AIB</strong>
+                    <span style="font-size: 0.85rem; color: #55636B; margin-top: 8px; display: block;">Formazione certificata dall'associazione italiana biblioteche</span>
                 </a>
-                <a href="https://www.dicolab.it" target="_blank" class="card" style="padding: 30px; border-color: #dcfce7;">
-                    <strong style="display: block; font-size: 1.1rem; color:#0f172a;">Dicolab</strong>
-                    <span style="font-size: 0.85rem; color: #64748b; margin-top: 8px; display: block;">Cultura Digitale e percorsi di innovazione.</span>
+                <a href="https://www.dicolab.it" target="_blank" rel="noopener noreferrer" class="card" style="padding: 30px; border-color: #DC9632;">
+                    <strong style="display: block; font-size: 1.1rem; color:#1B242B;">Dicolab</strong>
+                    <span style="font-size: 0.85rem; color: #55636B; margin-top: 8px; display: block;">Cultura Digitale e percorsi di innovazione.</span>
                 </a>
-                <a href="https://europeana.moocit.fr/courses" target="_blank" class="card" style="padding: 30px; border-color: #dcfce7;">
-                    <strong style="display: block; font-size: 1.1rem; color:#0f172a;">Europeana</strong>
-                    <span style="font-size: 0.85rem; color: #64748b; margin-top: 8px; display: block;">Formazione per la piattaforma Europeana</span>
+                <a href="https://europeana.moocit.fr/courses" target="_blank" rel="noopener noreferrer" class="card" style="padding: 30px; border-color: #DC9632;">
+                    <strong style="display: block; font-size: 1.1rem; color:#1B242B;">Europeana</strong>
+                    <span style="font-size: 0.85rem; color: #55636B; margin-top: 8px; display: block;">Formazione per la piattaforma Europeana</span>
                 </a>
-                <a href="https://www.editricebibliografica.it/scheda-corsi_online/pier-francesco-micciche/biblioteconomia-da-zero-gli-strumenti-essenziali-per-chi-inizia-a-lavorare-in-biblioteca-Form_C107-582134.html" target="_blank" class="card" style="padding: 30px; border-color: #dcfce7;">
-                    <strong style="display: block; font-size: 1.1rem; color:#0f172a;">Editrice Bibliografica</strong>
-                    <span style="font-size: 0.85rem; color: #64748b; margin-top: 8px; display: block;">Pier Francesco Micciche. Biblioteconomia da zero</span>
+                <a href="https://www.editricebibliografica.it/scheda-corsi_online/pier-francesco-micciche/biblioteconomia-da-zero-gli-strumenti-essenziali-per-chi-inizia-a-lavorare-in-biblioteca-Form_C107-582134.html" target="_blank" rel="noopener noreferrer" class="card" style="padding: 30px; border-color: #DC9632;">
+                    <strong style="display: block; font-size: 1.1rem; color:#1B242B;">Editrice Bibliografica</strong>
+                    <span style="font-size: 0.85rem; color: #55636B; margin-top: 8px; display: block;">Pier Francesco Micciche. Biblioteconomia da zero</span>
                 </a>
-               <a href="https://www.torino.casadicarita.org/corsi/tecnico-dei-servizi-di-biblioteca-torino-6" target="_blank" class="card" style="padding: 30px; border-color: #dcfce7;">
-                    <strong style="display: block; font-size: 1.1rem; color:#0f172a;">Casa di carità, arti e mestieri</strong>
-                    <span style="font-size: 0.85rem; color: #64748b; margin-top: 8px; display: block;">Qualifica professionale da tecnico bibliotecario</span>
+               <a href="https://www.torino.casadicarita.org/corsi/tecnico-dei-servizi-di-biblioteca-torino-6" target="_blank" rel="noopener noreferrer" class="card" style="padding: 30px; border-color: #DC9632;">
+                    <strong style="display: block; font-size: 1.1rem; color:#1B242B;">Casa di carità, arti e mestieri</strong>
+                    <span style="font-size: 0.85rem; color: #55636B; margin-top: 8px; display: block;">Qualifica professionale da tecnico bibliotecario</span>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- 04. HUB E CATALOGHI (NUOVA GRAFICA) -->
+    <!-- 04. HUB E CATALOGHI -->
     <section class="bg-hub">
         <div class="container">
             <div class="section-label-container">
@@ -287,10 +240,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <h3 class="hub-info-title">Fondi Antichi</h3>
                     <p class="hub-info-sub">Manoscritti, incunaboli e archivi storici nazionali.</p>
                     <div class="hub-link-grid">
-                        <a href="https://manus.iccu.sbn.it" target="_blank" class="hub-btn">Manus</a>
-                        <a href="https://edit16.iccu.sbn.it" target="_blank" class="hub-btn">EDIT16</a>
-                        <a href="https://san.beniculturali.it" target="_blank" class="hub-btn">Archivi SAN</a>
-                        <a href="https://beweb.chiesacattolica.it" target="_blank" class="hub-btn">BeWeb</a>
+                        <a href="https://manus.iccu.sbn.it" target="_blank" rel="noopener noreferrer" class="hub-btn">Manus</a>
+                        <a href="https://edit16.iccu.sbn.it" target="_blank" rel="noopener noreferrer" class="hub-btn">EDIT16</a>
+                        <a href="https://san.beniculturali.it" target="_blank" rel="noopener noreferrer" class="hub-btn">Archivi SAN</a>
+                        <a href="https://beweb.chiesacattolica.it" target="_blank" rel="noopener noreferrer" class="hub-btn">BeWeb</a>
                     </div>
                 </div>
 
@@ -299,10 +252,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <h3 class="hub-info-title">Ricerca e SBN</h3>
                     <p class="hub-info-sub">Cataloghi collettivi, riviste e spogli bibliografici.</p>
                     <div class="hub-link-grid">
-                        <a href="https://opac.sbn.it" target="_blank" class="hub-btn">OPAC SBN</a>
-                        <a href="https://acnpsearch.unibo.it" target="_blank" class="hub-btn">ACNP</a>
-                        <a href="https://www.essper.it" target="_blank" class="hub-btn">ESSPER</a>
-                        <a href="#" target="_blank" class="hub-btn">Emeroteche</a>
+                        <a href="https://opac.sbn.it" target="_blank" rel="noopener noreferrer" class="hub-btn">OPAC SBN</a>
+                        <a href="https://acnpsearch.unibo.it" target="_blank" rel="noopener noreferrer" class="hub-btn">ACNP</a>
+                        <a href="https://www.essper.it" target="_blank" rel="noopener noreferrer" class="hub-btn">ESSPER</a>
+                        <a href="http://digitale.bnc.roma.sbn.it/tecadigitale/emeroteca/classic" target="_blank" rel="noopener noreferrer" class="hub-btn">Emeroteca BNCR</a>
                     </div>
                 </div>
 
@@ -311,10 +264,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <h3 class="hub-info-title">Atenei e Torino</h3>
                     <p class="hub-info-sub">Risorse bibliotecarie dell'area metropolitana piemontese.</p>
                     <div class="hub-link-grid">
-                        <a href="https://www.polodel900.it" target="_blank" class="hub-btn">Polo '900</a>
-                        <a href="https://www.bi-to.it" target="_blank" class="hub-btn">Bi-to.it</a>
-                        <a href="https://www.biblio.polito.it" target="_blank" class="hub-btn">PoliTo</a>
-                        <a href="https://www.sba.unito.it" target="_blank" class="hub-btn">SBA UniTo</a>
+                        <a href="https://www.polodel900.it" target="_blank" rel="noopener noreferrer" class="hub-btn">Polo '900</a>
+                        <a href="https://www.bi-to.it" target="_blank" rel="noopener noreferrer" class="hub-btn">Bi-to.it</a>
+                        <a href="https://www.biblio.polito.it" target="_blank" rel="noopener noreferrer" class="hub-btn">PoliTo</a>
+                        <a href="https://www.sba.unito.it" target="_blank" rel="noopener noreferrer" class="hub-btn">SBA UniTo</a>
                     </div>
                 </div>
             </div>
@@ -324,13 +277,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="bg-subtle">
         <div class="container">
             <div class="section-label-container">
-                <span class="num-label" style="background: #fdf2f8; color: #db2777;">05</span>
+                <span class="num-label" style="background: #F8E1DA; color: #17525A;">05</span>
                 <h2 class="section-title">Biblioteche Digitali e Repository</h2>
             </div>
 
             <div class="section-note">
                 <p><b>Perché una sezione dedicata alle biblioteche digitali?</b><br>
-               Perchè molti enti, come la biblioteca nazionale, fondazioni culturali o insegnanti erogano corsi specialistici gratuiti sull'approfondimento di questi strumenti. Quindi vogliamo dare un introduzione ad alcune biblioteche per poter saperle riconoscere se presente in una comunicazione così da non perdere nessuna opportunità.</p>
+               Perché molti enti, come la biblioteca nazionale, fondazioni culturali o insegnanti erogano corsi specialistici gratuiti sull'approfondimento di questi strumenti. Quindi vogliamo introdurre alcune biblioteche digitali, perché tu possa riconoscerle in una comunicazione e non perdere nessuna opportunità.</p>
             </div>
 
             <div class="grid-2">
@@ -342,10 +295,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     </div>
                     <p class="hub-info-sub">Milioni di oggetti digitali da istituzioni internazionali.</p>
                     <div class="hub-link-grid">
-                        <a href="https://www.europeana.eu" target="_blank" class="hub-btn">Europeana</a>
-                        <a href="https://archive.org" target="_blank" class="hub-btn">Internet Archive</a>
-                        <a href="https://dp.la" target="_blank" class="hub-btn">DPLA (USA)</a>
-                        <a href="https://www.wdl.org" target="_blank" class="hub-btn">World Digital Lib.</a>
+                        <a href="https://www.europeana.eu" target="_blank" rel="noopener noreferrer" class="hub-btn">Europeana</a>
+                        <a href="https://archive.org" target="_blank" rel="noopener noreferrer" class="hub-btn">Internet Archive</a>
+                        <a href="https://dp.la" target="_blank" rel="noopener noreferrer" class="hub-btn">DPLA (USA)</a>
+                        <a href="https://www.loc.gov/collections/world-digital-library/" target="_blank" rel="noopener noreferrer" class="hub-btn">World Digital Lib.</a>
                     </div>
                 </div>
 
@@ -357,10 +310,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     </div>
                     <p class="hub-info-sub">Archivi gestiti dalle biblioteche centrali di Stato.</p>
                     <div class="hub-link-grid">
-                        <a href="https://gallica.bnf.fr" target="_blank" class="hub-btn">Gallica (BnF)</a>
-                        <a href="http://digitale.bnc.roma.sbn.it" target="_blank" class="hub-btn">Teca Digitale</a>
-                        <a href="https://www.loc.gov/collections/" target="_blank" class="hub-btn">Library of Congress</a>
-                        <a href="https://www.bl.uk/manuscripts/" target="_blank" class="hub-btn">British Library</a>
+                        <a href="https://gallica.bnf.fr" target="_blank" rel="noopener noreferrer" class="hub-btn">Gallica (BnF)</a>
+                        <a href="http://digitale.bnc.roma.sbn.it" target="_blank" rel="noopener noreferrer" class="hub-btn">Teca Digitale</a>
+                        <a href="https://www.loc.gov/collections/" target="_blank" rel="noopener noreferrer" class="hub-btn">Library of Congress</a>
+                        <a href="https://www.bl.uk/manuscripts/" target="_blank" rel="noopener noreferrer" class="hub-btn">British Library</a>
                     </div>
                 </div>
 
@@ -372,10 +325,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     </div>
                     <p class="hub-info-sub">Strumenti essenziali per il mondo accademico.</p>
                     <div class="hub-link-grid">
-                        <a href="https://doaj.org" target="_blank" class="hub-btn">DOAJ</a>
-                        <a href="https://www.base-search.net" target="_blank" class="hub-btn">BASE</a>
-                        <a href="https://www.jstor.org" target="_blank" class="hub-btn">JSTOR</a>
-                        <a href="https://www.darwinbooks.it" target="_blank" class="hub-btn">DarwinBooks</a>
+                        <a href="https://doaj.org" target="_blank" rel="noopener noreferrer" class="hub-btn">DOAJ</a>
+                        <a href="https://www.base-search.net" target="_blank" rel="noopener noreferrer" class="hub-btn">BASE</a>
+                        <a href="https://www.jstor.org" target="_blank" rel="noopener noreferrer" class="hub-btn">JSTOR</a>
+                        <a href="https://www.darwinbooks.it" target="_blank" rel="noopener noreferrer" class="hub-btn">DarwinBooks</a>
                     </div>
                 </div>
 
@@ -387,58 +340,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     </div>
                     <p class="hub-info-sub">Pubblico dominio e censimento codici.</p>
                     <div class="hub-link-grid">
-                        <a href="https://www.gutenberg.org" target="_blank" class="hub-btn">Project Gutenberg</a>
-                        <a href="https://www.liberliber.it" target="_blank" class="hub-btn">Liber Liber</a>
-                        <a href="https://www.hathitrust.org" target="_blank" class="hub-btn">HathiTrust</a>
-                        <a href="https://manus.iccu.sbn.it" target="_blank" class="hub-btn">Manus Online</a>
+                        <a href="https://www.gutenberg.org" target="_blank" rel="noopener noreferrer" class="hub-btn">Project Gutenberg</a>
+                        <a href="https://www.liberliber.it" target="_blank" rel="noopener noreferrer" class="hub-btn">Liber Liber</a>
+                        <a href="https://www.hathitrust.org" target="_blank" rel="noopener noreferrer" class="hub-btn">HathiTrust</a>
+                        <a href="https://manus.iccu.sbn.it" target="_blank" rel="noopener noreferrer" class="hub-btn">Manus Online</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const iconOpen = document.getElementById('icon-open');
-            const iconClose = document.getElementById('icon-close');
-
-            if (!mobileMenuBtn || !mobileMenu) return;
-
-            function setMenuState(open) {
-                mobileMenu.classList.toggle('hidden', !open);
-                mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-                mobileMenuBtn.setAttribute('aria-label', open ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione');
-                if (iconOpen) iconOpen.classList.toggle('hidden', open);
-                if (iconClose) iconClose.classList.toggle('hidden', !open);
-            }
-
-            mobileMenuBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setMenuState(mobileMenu.classList.contains('hidden'));
-            });
-
-            mobileMenu.querySelectorAll('a').forEach((link) => {
-                link.addEventListener('click', () => setMenuState(false));
-            });
-
-            document.addEventListener('click', (e) => {
-                if (!mobileMenu.classList.contains('hidden') &&
-                    !mobileMenu.contains(e.target) &&
-                    !mobileMenuBtn.contains(e.target)) {
-                    setMenuState(false);
-                }
-            });
-
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
-                    setMenuState(false);
-                    mobileMenuBtn.focus();
-                }
-            });
-        });
-    </script>
+    </main>
+<script src="assets/footer.js"></script>
 </body>
 </html>

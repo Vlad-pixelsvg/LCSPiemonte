@@ -4,75 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="canonical" href="https://vlad-pixelsvg.github.io/LCSPiemonte/digital.html">
-    <title>Profili Digitali & Ciclo MAB — CulturaLavoro / LCSPiemonte</title>
+    <meta name="description" content="Profili digitali e ciclo di digitalizzazione in musei, archivi e biblioteche: competenze, standard e strumenti.">
+<meta property="og:title" content="Profili digitali e ciclo MAB | Lcspiemonte">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vlad-pixelsvg.github.io/LCSPiemonte/digital.html">
+<script src="https://embeds.iubenda.com/widgets/9aa901dc-28ad-4899-8f5e-6fa6ace80448.js"></script>
+<title>Profili Digitali & Ciclo MAB — Lcspiemonte</title>
     <script src="https://cdn.tailwindcss.com"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='26' fill='%231B242B'/><g transform='translate(0 6)'><rect x='10' y='8' width='76' height='18' rx='9' fill='%234A9AA3'/><rect x='24' y='32' width='86' height='18' rx='9' fill='%23D4552A'/><rect x='10' y='56' width='70' height='18' rx='9' fill='%23DC9632'/><rect x='34' y='80' width='76' height='18' rx='9' fill='%23F4F6F5'/></g></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/design-system.css">
 </head>
-<body class="bg-white text-slate-900 font-sans antialiased leading-relaxed pb-20">
+<body class="bg-white text-[#1B242B] antialiased leading-relaxed">
+<a class="lcs-skip" href="#main-content">Vai al contenuto principale</a>
 
      <!-- HEADER / NAV BAR -->
-    <header class="border-b border-slate-200 bg-white sticky top-0 z-40 shadow-sm">
-      <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between relative" aria-label="Navigazione principale">
-        
-        <a href="index.html" class="text-slate-900 font-extrabold text-lg tracking-tight hover:text-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded px-1 py-0.5 transition-colors shrink-0">
-          CulturaLavoro <span class="text-xs font-semibold text-slate-600 block sm:inline sm:ml-2 uppercase tracking-widest">Guida Professionale</span>
-        </a>
+    <script src="nav.js"></script><noscript><a href="index.html">Home</a></noscript>
 
-        <button id="mobile-menu-btn" 
-                type="button"
-                class="md:hidden p-2 text-slate-800 hover:text-orange-600 hover:bg-slate-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
-                aria-expanded="false" 
-                aria-controls="mobile-menu"
-                aria-label="Apri menu di navigazione">
-          <svg id="icon-open" class="w-6 h-6 block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-
-        <ul class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-semibold text-slate-700 tracking-wide">
-          <li><a href="index.html" class="hover:text-orange-600 transition-colors">Home</a></li>
-          <li><a href="biblioteca.html" class="hover:text-orange-600 transition-colors">Biblioteca</a></li>
-          <li><a href="archivio.html" class="hover:text-orange-600 transition-colors">Archivio</a></li>
-          <li><a href="museo.html" class="hover:text-orange-600 transition-colors">Museo</a></li>
-          <li><a href="digital.html" class="hover:text-orange-600 transition-colors">Digital</a></li>
-          <li><a href="database/index.html" class="hover:text-orange-600 transition-colors">Database</a></li>
-          <li><a href="enti-istruzione/index.html" class="hover:text-orange-600 transition-colors">Formazione</a></li>
-          <li><a href="sitografia.html" class="hover:text-orange-600 transition-colors">Sitografia</a></li>
-          <li><a href="blog/index.html" class="hover:text-orange-600 transition-colors">Blog</a></li>
-        
-        </ul>
-
-        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-xl md:hidden">
-          <ul class="flex flex-col py-4 px-6 gap-2 text-base font-semibold text-slate-800">
-            <li><a href="index.html" class="block py-2 hover:text-orange-600">Home</a></li>
-            <li><a href="biblioteca.html" class="block py-2 hover:text-orange-600">Biblioteca</a></li>
-            <li><a href="archivio.html" class="block py-2 hover:text-orange-600">Archivio</a></li>
-            <li><a href="museo.html" class="block py-2 hover:text-orange-600">Museo</a></li>
-            <li><a href="digital.html" class="block py-2 hover:text-orange-600">Digital</a></li>
-            <li><a href="database/index.html" class="block py-2 hover:text-orange-600">Database</a></li>
-            <li><a href="enti-istruzione/index.html" class="block py-2 hover:text-orange-600">Formazione</a></li>
-            <li><a href="sitografia.html" class="block py-2 hover:text-orange-600">Sitografia</a></li>
-            <li><a href="blog/index.html" class="block py-2 hover:text-orange-600">Blog</a></li>
-          </ul>
-        </div>
-      </nav>
-    </header>
-
-    <main>
+    <main id="main-content" tabindex="-1">
 
         <!-- HERO SECTION PULITA (NO PILLOLE) -->
-        <section class="bg-slate-50 border-b border-slate-200 py-14 sm:py-16">
+        <section class="bg-[#F4F6F5] border-b border-slate-200 py-14 sm:py-16">
             <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-7">
-                    <p class="text-xs font-bold uppercase tracking-widest text-orange-600 mb-3">
+                    <p class="text-xs font-bold uppercase tracking-widest text-[#17525A] mb-3">
                         Competenze &amp; Filiera MAB
                     </p>
-                    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-4">
-                        Competenze digitali per il <span class="text-orange-600">patrimonio culturale</span>
+                    <div aria-hidden="true" style="display:grid;gap:6px;width:180px;margin:0 0 24px"><i style="display:block;height:9px;border-radius:9px;width:72%;margin-left:0%;background:#17525A"></i><i style="display:block;height:9px;border-radius:9px;width:84%;margin-left:12%;background:#D4552A"></i><i style="display:block;height:9px;border-radius:9px;width:64%;margin-left:0%;background:#DC9632"></i><i style="display:block;height:9px;border-radius:9px;width:74%;margin-left:22%;background:#1B242B"></i></div>
+<h1 class="text-3xl sm:text-5xl font-bold text-[#1B242B] tracking-tight leading-[1.12] mb-4">
+                        Competenze digitali per il <span class="kw">patrimonio culturale</span>
                     </h1>
-                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-7 max-w-2xl">
+                    <p class="text-base sm:text-lg text-[#55636B] leading-relaxed mb-7 max-w-2xl">
                         Ogni profilo culturale digitale possiede un'identità ben precisa, strumenti dedicati e un ruolo concreto lungo tutta la filiera che trasforma il dato in conoscenza accessibile.
                     </p>
                    
@@ -80,25 +42,25 @@
 
                 <div class="lg:col-span-5">
                     <div class="bg-white border border-slate-200 rounded-2xl p-6">
-                        <p class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
+                        <p class="text-xs font-bold uppercase tracking-widest text-[#55636B] mb-4">
                             Ruoli chiave del comparto digitale
                         </p>
                         <ul class="divide-y divide-slate-100 text-sm">
                             <li class="py-3 flex items-center justify-between gap-4">
-                                <span class="font-bold text-slate-900">1. Bibliotecario Digitale</span>
-                                <span class="text-slate-500 text-right">IIIF · OAI-PMH</span>
+                                <span class="font-bold text-[#1B242B]">1. Bibliotecario Digitale</span>
+                                <span class="text-[#55636B] text-right">IIIF · OAI-PMH</span>
                             </li>
                             <li class="py-3 flex items-center justify-between gap-4">
-                                <span class="font-bold text-slate-900">2. Archivista Digitale</span>
-                                <span class="text-slate-500 text-right">EAD · AgID</span>
+                                <span class="font-bold text-[#1B242B]">2. Archivista Digitale</span>
+                                <span class="text-[#55636B] text-right">EAD · AgID</span>
                             </li>
                             <li class="py-3 flex items-center justify-between gap-4">
-                                <span class="font-bold text-slate-900">3. Metadata Specialist</span>
-                                <span class="text-slate-500 text-right">METS · LOD</span>
+                                <span class="font-bold text-[#1B242B]">3. Metadata Specialist</span>
+                                <span class="text-[#55636B] text-right">METS · LOD</span>
                             </li>
                             <li class="py-3 flex items-center justify-between gap-4">
-                                <span class="font-bold text-slate-900">4. Cultural Storyteller</span>
-                                <span class="text-slate-500 text-right">Mostre · GeoJSON</span>
+                                <span class="font-bold text-[#1B242B]">4. Cultural Storyteller</span>
+                                <span class="text-[#55636B] text-right">Mostre · GeoJSON</span>
                             </li>
                         </ul>
                     </div>
@@ -110,24 +72,24 @@
         <section id="profili-digitali" class="py-20 border-b border-slate-100 bg-white">
             <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div>
-                    <p class="text-xs font-bold uppercase tracking-widest text-blue-700 mb-2">
+                    <p class="text-xs font-bold uppercase tracking-widest text-[#17525A] mb-2">
                         Repository &amp; Accesso Aperto
                     </p>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4 leading-tight">
-                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-blue-700 text-white font-extrabold text-sm mr-2 align-middle">1</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-[#1B242B] mb-4 leading-tight">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#17525A] text-white font-bold text-sm mr-2 align-middle">1</span>
                         Bibliotecario Digitale
                     </h2>
-                    <p class="text-lg text-slate-700 leading-relaxed mb-6">
+                    <p class="text-lg text-[#55636B] leading-relaxed mb-6">
                         Gestisce e organizza le collezioni digitali, amministrando i repository ad accesso aperto e garantendo l'interoperabilità dei cataloghi su scala internazionale.
                     </p>
-                    <ul class="space-y-3 text-slate-700 text-base">
-                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-orange-600 before:font-bold">
+                    <ul class="space-y-3 text-[#55636B] text-base">
+                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-[#17525A] before:font-bold">
                             <strong>Amministrazione Repository:</strong> Configurazione di piattaforme Open Source come DSpace, Omeka S e Islandora per la conservazione e la ricerca.
                         </li>
-                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-orange-600 before:font-bold">
+                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-[#17525A] before:font-bold">
                             <strong>Protocollo IIIF (International Image Interoperability Framework):</strong> Configurazione di server immagini per permettere lo zoom fluido e la comparazione di manoscritti antichi da biblioteche di tutto il mondo.
                         </li>
-                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-orange-600 before:font-bold">
+                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-[#17525A] before:font-bold">
                             <strong>Harvesting OAI-PMH:</strong> Distribuzione e scambio dei metadati bibliografici verso aggregatori come Internet Culturale ed Europeana.
                         </li>
                     </ul>
@@ -135,78 +97,78 @@
 
                 <!-- WIDGET SIMULATORE IIIF -->
                 <div class="bg-white border border-slate-200 rounded-2xl shadow-lg shadow-slate-200/50 overflow-hidden">
-                    <div class="bg-slate-900 text-slate-50 px-5 py-3 flex justify-between items-center text-xs sm:text-sm font-semibold">
-                        <span>Simulatore Viewer IIIF v3.0</span>
-                        <span class="text-sky-400">● Live Server</span>
+                    <div class="bg-[#1B242B] text-[#F4F6F5] px-5 py-3 flex justify-between items-center text-xs sm:text-sm font-semibold">
+                        <span>Simulazione di viewer IIIF</span>
+                        <span class="text-[#DC9632]">Esempio dimostrativo</span>
                     </div>
                     <div class="p-6">
-                        <p class="text-sm text-slate-500 mb-3">
-                            Prova il principio del protocollo IIIF: passa sopra con il mouse per ingrandire i dettagli del manoscritto in tempo reale.
+                        <p class="text-sm text-[#55636B] mb-3">
+                            Prova il principio del protocollo IIIF: usa i pulsanti per ingrandire il manoscritto di esempio.
                         </p>
-                        <div class="bg-slate-900 text-white h-72 rounded-lg relative flex items-center justify-center overflow-hidden">
-                            <div class="w-4/5 h-4/5 bg-amber-600 rounded flex flex-col items-center justify-center shadow-inner transition-transform duration-300 ease-out hover:scale-125 cursor-zoom-in p-4">
-                                <span class="text-white font-serif text-lg text-center">
+                        <div class="bg-[#1B242B] text-white h-72 rounded-lg relative flex items-center justify-center overflow-hidden">
+                            <div id="iiif-img" class="w-4/5 h-4/5 bg-[#DC9632] rounded flex flex-col items-center justify-center p-4">
+                                <span class="text-[#1B242B] font-serif text-lg text-center">
                                     📜 Manoscritto Storico<br>
                                     <small class="text-xs opacity-90">[Dettaglio Miniatura Foglio 12r]</small>
                                 </span>
                             </div>
-                            <div class="absolute bottom-3 right-3 flex gap-1.5">
-                                <button type="button" class="bg-white/20 hover:bg-white/30 text-white px-3 py-1.5 rounded text-xs transition-colors">Zoom +</button>
-                                <button type="button" class="bg-white/20 hover:bg-white/30 text-white px-3 py-1.5 rounded text-xs transition-colors">IIIF Manifest XML</button>
                             </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<div class="flex flex-wrap gap-2 mt-3 items-center lcs-iiif">
+<button type="button" id="z-out" class="bg-[#F4F6F5] text-[#1B242B] px-3 py-2 rounded text-xs font-bold disabled:opacity-50 disabled:cursor-not-allowed" disabled>Zoom −</button>
+<button type="button" id="z-in" class="bg-[#F4F6F5] text-[#1B242B] px-3 py-2 rounded text-xs font-bold disabled:opacity-50 disabled:cursor-not-allowed">Zoom +</button>
+<output id="z-val" class="text-sm" aria-live="polite">100%</output>
+<button type="button" id="mf-btn" aria-expanded="false" aria-controls="mf" class="border-2 border-[#1B242B] px-3 py-1.5 rounded text-xs font-bold">IIIF Manifest (JSON)</button>
+</div>
+<pre id="mf" tabindex="0" hidden class="mt-3 bg-[#1B242B] text-[#F4F6F5] p-4 rounded-lg text-xs overflow-auto max-h-56"></pre>
+</div></div></div></section>
 
         <!-- SEZIONE 2: ARCHIVISTA DIGITALE -->
-        <section class="py-20 border-b border-slate-100 bg-slate-50">
+        <section class="py-20 border-b border-slate-100 bg-[#F4F6F5]">
             <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
                 <!-- WIDGET ALBERO ARCHIVISTICO -->
                 <div class="order-2 lg:order-1 bg-white border border-slate-200 rounded-2xl shadow-lg shadow-slate-200/50 overflow-hidden">
-                    <div class="bg-slate-900 text-slate-50 px-5 py-3 flex justify-between items-center text-xs sm:text-sm font-semibold">
+                    <div class="bg-[#1B242B] text-[#F4F6F5] px-5 py-3 flex justify-between items-center text-xs sm:text-sm font-semibold">
                         <span>Navigatore del Vincolo Archivistico (EAD)</span>
-                        <span class="text-orange-500">● Struttura Gerarchica</span>
+                        <span class="text-[#4A9AA3]">● Struttura Gerarchica</span>
                     </div>
                     <div class="p-6">
-                        <p class="text-sm text-slate-500 mb-3">
+                        <p class="text-sm text-[#55636B] mb-3">
                             Esplora le relazioni logiche tra complesso documentario, serie e singole unità archiviate:
                         </p>
-                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 text-sm font-semibold text-slate-800">
-                            <div class="py-1 px-2 rounded hover:bg-orange-50 hover:text-orange-600 cursor-pointer inline-block">📁 Fondo Storico Piemonte (1848-1900)</div>
+                        <div class="bg-[#F4F6F5] p-4 rounded-lg border border-slate-200 text-sm font-semibold text-[#55636B]">
+                            <div class="py-1 px-2 rounded inline-block">📁 Fondo Storico Piemonte (1848-1900)</div>
                             <div class="ml-4 border-l-2 border-slate-200 pl-3 mt-2 space-y-1">
-                                <div class="py-1 px-2 rounded hover:bg-orange-50 hover:text-orange-600 cursor-pointer inline-block">📂 Serie I - Corrispondenza Ufficiale</div>
+                                <div class="py-1 px-2 rounded inline-block">📂 Serie I - Corrispondenza Ufficiale</div>
                                 <div class="ml-4 border-l-2 border-slate-200 pl-3 mt-1 space-y-1">
-                                    <div class="py-1 px-2 rounded hover:bg-orange-50 hover:text-orange-600 cursor-pointer block">📄 Unità 1: Lettere Autografe (XML EAD)</div>
-                                    <div class="py-1 px-2 rounded hover:bg-orange-50 hover:text-orange-600 cursor-pointer block">📄 Unità 2: Registri di Protocollo</div>
+                                    <div class="py-1 px-2 rounded block">📄 Unità 1: Lettere Autografe (XML EAD)</div>
+                                    <div class="py-1 px-2 rounded block">📄 Unità 2: Registri di Protocollo</div>
                                 </div>
-                                <div class="py-1 px-2 rounded hover:bg-orange-50 hover:text-orange-600 cursor-pointer inline-block">📂 Serie II - Mappe e Catasti Storici</div>
+                                <div class="py-1 px-2 rounded inline-block">📂 Serie II - Mappe e Catasti Storici</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="order-1 lg:order-2">
-                    <p class="text-xs font-bold uppercase tracking-widest text-orange-700 mb-2">
+                    <p class="text-xs font-bold uppercase tracking-widest text-[#17525A] mb-2">
                         Conservazione &amp; Born Digital
                     </p>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4 leading-tight">
-                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-orange-600 text-white font-extrabold text-sm mr-2 align-middle">2</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-[#1B242B] mb-4 leading-tight">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#17525A] text-white font-bold text-sm mr-2 align-middle">2</span>
                         Archivista Digitale
                     </h2>
-                    <p class="text-lg text-slate-700 leading-relaxed mb-6">
+                    <p class="text-lg text-[#55636B] leading-relaxed mb-6">
                         Tutela la memoria documentaria sia per i fondi storici digitalizzati, sia per i documenti nativi digitali (born digital), garantendo l'autenticità e il vincolo archivistico nel tempo.
                     </p>
-                    <ul class="space-y-3 text-slate-700 text-base">
-                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-orange-600 before:font-bold">
+                    <ul class="space-y-3 text-[#55636B] text-base">
+                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-[#17525A] before:font-bold">
                             <strong>Modellazione XML EAD &amp; EAC-CPF:</strong> Traduzione delle strutture complesse degli archivi storici e delle relazioni tra soggetti produttori e conservatori.
                         </li>
-                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-orange-600 before:font-bold">
+                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-[#17525A] before:font-bold">
                             <strong>Conservazione a Norma:</strong> Applicazione delle regole tecniche AgID per i depositi digitali protetti, evitando l'obsolescenza dei formati.
                         </li>
-                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-orange-600 before:font-bold">
+                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-[#17525A] before:font-bold">
                             <strong>Catena di Custodia e Checksum:</strong> Monitoraggio dell'integrità dei dati tramite impronte digitali uniche (MD5 / SHA-256) per prevenire alterazioni.
                         </li>
                     </ul>
@@ -218,24 +180,24 @@
         <section class="py-20 border-b border-slate-100 bg-white">
             <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                 <div>
-                    <p class="text-xs font-bold uppercase tracking-widest text-green-700 mb-2">
+                    <p class="text-xs font-bold uppercase tracking-widest text-[#17525A] mb-2">
                         Data Governance &amp; LOD
                     </p>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4 leading-tight">
-                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-green-700 text-white font-extrabold text-sm mr-2 align-middle">3</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-[#1B242B] mb-4 leading-tight">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#DC9632] text-[#1B242B] font-bold text-sm mr-2 align-middle">3</span>
                         Metadata Specialist
                     </h2>
-                    <p class="text-lg text-slate-700 leading-relaxed mb-6">
+                    <p class="text-lg text-[#55636B] leading-relaxed mb-6">
                         Progetta l'architettura dei metadati affinché ogni opera o documento sia descritto in modo uniforme, ricercabile sui motori di ricerca e interconnesso nel Web Semantico.
                     </p>
-                    <ul class="space-y-3 text-slate-700 text-base">
-                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-orange-600 before:font-bold">
+                    <ul class="space-y-3 text-[#55636B] text-base">
+                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-[#17525A] before:font-bold">
                             <strong>Mapping tra Formati:</strong> Trasformazione fluida dei dati catalografici da UNIMARC e SBN verso schemi gestionali XML METS, MAG e Dublin Core.
                         </li>
-                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-orange-600 before:font-bold">
+                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-[#17525A] before:font-bold">
                             <strong>Linked Open Data (LOD):</strong> Collegamento dei dati culturali a vocabolari aperti e ontologie internazionali per rendere il patrimonio interrogabile tramite SPARQL.
                         </li>
-                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-orange-600 before:font-bold">
+                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-[#17525A] before:font-bold">
                             <strong>Principi FAIR:</strong> Garanzia che i dataset culturali siano Findable (Trovabili), Accessible (Accessibili), Interoperable (Interoperabili) e Reusable (Riusabili).
                         </li>
                     </ul>
@@ -243,17 +205,17 @@
 
                 <!-- WIDGET CODE SWITCHER METADATI -->
                 <div class="bg-white border border-slate-200 rounded-2xl shadow-lg shadow-slate-200/50 overflow-hidden">
-                    <div class="bg-slate-900 text-slate-50 px-5 py-3 flex justify-between items-center text-xs sm:text-sm font-semibold">
+                    <div class="bg-[#1B242B] text-[#F4F6F5] px-5 py-3 flex justify-between items-center text-xs sm:text-sm font-semibold">
                         <span>Trasformatore di Metadati</span>
-                        <span class="text-green-400">● Multi-Schema</span>
+                        <span class="text-[#DC9632]">● Multi-Schema</span>
                     </div>
                     <div class="p-6">
                         <div class="flex flex-wrap gap-2 mb-3">
-                            <button type="button" class="code-tab-btn bg-green-700 text-white px-3.5 py-1.5 rounded-md font-bold text-xs cursor-pointer transition-colors" onclick="switchCode('mets', this)">XML METS</button>
-                            <button type="button" class="code-tab-btn bg-slate-100 text-slate-800 hover:bg-slate-200 px-3.5 py-1.5 rounded-md font-bold text-xs cursor-pointer transition-colors" onclick="switchCode('unimarc', this)">UNIMARC</button>
-                            <button type="button" class="code-tab-btn bg-slate-100 text-slate-800 hover:bg-slate-200 px-3.5 py-1.5 rounded-md font-bold text-xs cursor-pointer transition-colors" onclick="switchCode('jsonld', this)">JSON-LD (LOD)</button>
+                            <button type="button" class="code-tab-btn bg-[#DC9632] text-[#1B242B] px-3.5 py-1.5 rounded-md font-bold text-xs cursor-pointer transition-colors" aria-pressed="true" aria-controls="codeDisplay" onclick="switchCode('mets', this)">XML METS</button>
+                            <button type="button" class="code-tab-btn bg-slate-100 text-[#55636B] hover:bg-slate-200 px-3.5 py-1.5 rounded-md font-bold text-xs cursor-pointer transition-colors" aria-pressed="false" aria-controls="codeDisplay" onclick="switchCode('unimarc', this)">UNIMARC</button>
+                            <button type="button" class="code-tab-btn bg-slate-100 text-[#55636B] hover:bg-slate-200 px-3.5 py-1.5 rounded-md font-bold text-xs cursor-pointer transition-colors" aria-pressed="false" aria-controls="codeDisplay" onclick="switchCode('jsonld', this)">JSON-LD (LOD)</button>
                         </div>
-                        <pre class="bg-slate-800 text-sky-400 p-4 rounded-lg font-mono text-xs h-44 overflow-y-auto" id="codeDisplay">&lt;mets:mets xmlns:mets="http://www.loc.gov/METS/"&gt;
+                        <pre tabindex="0" class="bg-[#1B242B] text-[#DC9632] p-4 rounded-lg font-mono text-xs h-44 overflow-y-auto" id="codeDisplay">&lt;mets:mets xmlns:mets="http://www.loc.gov/METS/"&gt;
   &lt;mets:dmdSec ID="DMD1"&gt;
     &lt;mets:mdWrap MDTYPE="DC"&gt;
       &lt;dc:title&gt;Manoscritto Storico Piemontese&lt;/dc:title&gt;
@@ -266,46 +228,46 @@
         </section>
 
         <!-- SEZIONE 4: DIGITAL CULTURAL STORYTELLER -->
-        <section class="py-20 border-b border-slate-100 bg-slate-50">
+        <section class="py-20 border-b border-slate-100 bg-[#F4F6F5]">
             <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
                 <!-- WIDGET STORYMAP INTERATTIVA -->
                 <div class="order-2 lg:order-1 bg-white border border-slate-200 rounded-2xl shadow-lg shadow-slate-200/50 overflow-hidden">
-                    <div class="bg-slate-900 text-slate-50 px-5 py-3 flex justify-between items-center text-xs sm:text-sm font-semibold">
+                    <div class="bg-[#1B242B] text-[#F4F6F5] px-5 py-3 flex justify-between items-center text-xs sm:text-sm font-semibold">
                         <span>Geo-Storytelling del Territorio</span>
-                        <span class="text-purple-400">● Mappa Interattiva</span>
+                        <span class="text-[#DC9632]">● Mappa Interattiva</span>
                     </div>
                     <div class="p-6">
                         <div class="bg-slate-200 h-64 rounded-lg relative flex items-center justify-center">
-                            <span class="font-bold text-slate-500">[Mappa Storica del Piemonte]</span>
-                            <div class="absolute w-4 h-4 bg-purple-700 border-2 border-white rounded-full cursor-pointer shadow-md transition-transform hover:scale-150" style="top:40%; left:45%;"></div>
+                            <span class="font-bold text-[#55636B]">[Mappa Storica del Piemonte]</span>
+                            <div class="absolute w-4 h-4 bg-[#1B242B] border-2 border-white rounded-full shadow-md" style="top:40%; left:45%;"></div>
                             <div class="absolute bottom-5 bg-white px-4 py-3 rounded-lg shadow-md text-xs max-w-[220px]">
-                                <strong class="text-slate-900">Torino</strong><br>
-                                <span class="text-slate-600">Mostra virtuale: "I bandi a stampa del 1848"</span>
+                                <strong class="text-[#1B242B]">Torino</strong><br>
+                                <span class="text-[#55636B]">Mostra virtuale: "I bandi a stampa del 1848"</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="order-1 lg:order-2">
-                    <p class="text-xs font-bold uppercase tracking-widest text-purple-700 mb-2">
+                    <p class="text-xs font-bold uppercase tracking-widest text-[#17525A] mb-2">
                         Valorizzazione &amp; Engagement
                     </p>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4 leading-tight">
-                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-purple-700 text-white font-extrabold text-sm mr-2 align-middle">4</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-[#1B242B] mb-4 leading-tight">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#1B242B] text-white font-bold text-sm mr-2 align-middle">4</span>
                         Digital Cultural Storyteller
                     </h2>
-                    <p class="text-lg text-slate-700 leading-relaxed mb-6">
+                    <p class="text-lg text-[#55636B] leading-relaxed mb-6">
                         Cura la mediazione tra i dati digitali grezzi e il pubblico, trasformando archivi e collezioni in narrazioni coinvolgenti, mostre virtuali e percorsi partecipativi.
                     </p>
-                    <ul class="space-y-3 text-slate-700 text-base">
-                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-orange-600 before:font-bold">
+                    <ul class="space-y-3 text-[#55636B] text-base">
+                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-[#17525A] before:font-bold">
                             <strong>Curatela di Mostre Virtuali:</strong> Allestimento di percorsi espositivi digitali su piattaforme come Movio, Omeka/Neatline ed Exhibit.so.
                         </li>
-                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-orange-600 before:font-bold">
+                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-[#17525A] before:font-bold">
                             <strong>Cartografia Storica e GeoJSON:</strong> Contestualizzazione geografica di fotografie e documenti d'archivio su mappe interattive del territorio piemontese.
                         </li>
-                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-orange-600 before:font-bold">
+                        <li class="pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-[#17525A] before:font-bold">
                             <strong>Crowdsourcing e HTR Partecipativo:</strong> Coinvolgimento di studenti e cittadini in campagne di trascrizione e indicizzazione condivisa del patrimonio.
                         </li>
                     </ul>
@@ -314,96 +276,96 @@
         </section>
 
         <!-- SEZIONE CICLO DI VITA COMPLETO DELL'ARCHIVIO DIGITALE -->
-        <section id="ciclo-mab" class="py-24 bg-white border-t-2 border-slate-900">
+        <section id="ciclo-mab" class="py-24 bg-white ">
             <div class="max-w-6xl mx-auto px-6">
 
                 <div class="text-center max-w-3xl mx-auto mb-16">
-                    <p class="text-xs font-bold uppercase tracking-widest text-orange-600 mb-3">
+                    <p class="text-xs font-bold uppercase tracking-widest text-[#17525A] mb-3">
                         Filiera della Cultura Digitale
                     </p>
-                    <h2 class="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight leading-snug uppercase">
-                        OGNUNO HA UN SUO RUOLO E LAVORO ALL'INTERNO DI UN PERCORSO DI DIGITALIZZAZIONE
+                    <h2 class="text-2xl sm:text-4xl font-bold text-[#1B242B] tracking-tight leading-snug">
+                        Ognuno ha un ruolo preciso nel percorso di digitalizzazione
                     </h2>
-                    <p class="text-lg text-slate-600 mt-4 leading-relaxed">
+                    <p class="text-lg text-[#55636B] mt-4 leading-relaxed">
                         Dall'ingresso dell'oggetto fisico alla sua trasformazione in bene comune: le 7 fasi sequenziali che collegano tutte le professionalità MAB.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
 
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-orange-600">
-                        <span class="text-3xl font-black text-orange-600 leading-none mb-4 block">01</span>
-                        <h3 class="text-xl font-extrabold text-slate-900 mb-2.5">Data Entry</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                    <div class="bg-[#F4F6F5] border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-[#D4552A]">
+                        <span class="text-3xl font-bold text-[#17525A] leading-none mb-4 block">01</span>
+                        <h3 class="text-xl font-bold text-[#1B242B] mb-2.5">Data Entry</h3>
+                        <p class="text-sm text-[#55636B] leading-relaxed mb-4">
                             L'immissione primaria dei dati sintetici, degli inventari o dei registri cartacei nei sistemi informativi. È la base da cui partono le ricerche.
                         </p>
-                        <p class="text-xs font-bold text-slate-500">
+                        <p class="text-xs font-bold text-[#55636B]">
                             Focus: Catalogatore / Assistente
                         </p>
                     </div>
 
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-orange-600">
-                        <span class="text-3xl font-black text-orange-600 leading-none mb-4 block">02</span>
-                        <h3 class="text-xl font-extrabold text-slate-900 mb-2.5">Normalizzazione</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                    <div class="bg-[#F4F6F5] border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-[#D4552A]">
+                        <span class="text-3xl font-bold text-[#17525A] leading-none mb-4 block">02</span>
+                        <h3 class="text-xl font-bold text-[#1B242B] mb-2.5">Normalizzazione</h3>
+                        <p class="text-sm text-[#55636B] leading-relaxed mb-4">
                             La bonifica dei dati: controllo e pulizia delle difformità, eliminazione dei duplicati e applicazione di vocabolari controllati e authority file.
                         </p>
-                        <p class="text-xs font-bold text-slate-500">
+                        <p class="text-xs font-bold text-[#55636B]">
                             Focus: Catalogatore Senior
                         </p>
                     </div>
 
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-orange-600">
-                        <span class="text-3xl font-black text-orange-600 leading-none mb-4 block">03</span>
-                        <h3 class="text-xl font-extrabold text-slate-900 mb-2.5">Digitalizzazione</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                    <div class="bg-[#F4F6F5] border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-[#D4552A]">
+                        <span class="text-3xl font-bold text-[#17525A] leading-none mb-4 block">03</span>
+                        <h3 class="text-xl font-bold text-[#1B242B] mb-2.5">Digitalizzazione</h3>
+                        <p class="text-sm text-[#55636B] leading-relaxed mb-4">
                             Acquisizione ottica con scanner planetari o professionali secondo i parametri del PND (master TIFF uncompressed ad alta risoluzione).
                         </p>
-                        <p class="text-xs font-bold text-slate-500">
+                        <p class="text-xs font-bold text-[#55636B]">
                             Focus: Operatore di Scansione
                         </p>
                     </div>
 
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-orange-600">
-                        <span class="text-3xl font-black text-orange-600 leading-none mb-4 block">04</span>
-                        <h3 class="text-xl font-extrabold text-slate-900 mb-2.5">Metadatazione</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                    <div class="bg-[#F4F6F5] border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-[#D4552A]">
+                        <span class="text-3xl font-bold text-[#17525A] leading-none mb-4 block">04</span>
+                        <h3 class="text-xl font-bold text-[#1B242B] mb-2.5">Metadatazione</h3>
+                        <p class="text-sm text-[#55636B] leading-relaxed mb-4">
                             Legame indissolubile tra il file immagine e le schede descrittive, gestionali e strutturali tramite tracciati XML (METS, MAG, Dublin Core).
                         </p>
-                        <p class="text-xs font-bold text-slate-500">
+                        <p class="text-xs font-bold text-[#55636B]">
                             Focus: Metadata Specialist
                         </p>
                     </div>
 
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-orange-600">
-                        <span class="text-3xl font-black text-orange-600 leading-none mb-4 block">05</span>
-                        <h3 class="text-xl font-extrabold text-slate-900 mb-2.5">Archiviazione &amp; Preservation</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                    <div class="bg-[#F4F6F5] border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-[#D4552A]">
+                        <span class="text-3xl font-bold text-[#17525A] leading-none mb-4 block">05</span>
+                        <h3 class="text-xl font-bold text-[#1B242B] mb-2.5">Archiviazione &amp; Preservation</h3>
+                        <p class="text-sm text-[#55636B] leading-relaxed mb-4">
                             Ingestione nei depositi digitali protetti, monitoraggio delle impronte checksum (MD5/SHA256) e piani di preservazione contro l'obsolescenza dei formati.
                         </p>
-                        <p class="text-xs font-bold text-slate-500">
+                        <p class="text-xs font-bold text-[#55636B]">
                             Focus: Archivista Digitale
                         </p>
                     </div>
 
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-orange-600">
-                        <span class="text-3xl font-black text-orange-600 leading-none mb-4 block">06</span>
-                        <h3 class="text-xl font-extrabold text-slate-900 mb-2.5">Gestione al Pubblico</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                    <div class="bg-[#F4F6F5] border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-[#D4552A]">
+                        <span class="text-3xl font-bold text-[#17525A] leading-none mb-4 block">06</span>
+                        <h3 class="text-xl font-bold text-[#1B242B] mb-2.5">Gestione al Pubblico</h3>
+                        <p class="text-sm text-[#55636B] leading-relaxed mb-4">
                             Messa online delle collezioni su repository istituzionali (DSpace, Omeka) tramite server IIIF, API aperte e protocolli di scambio OAI-PMH.
                         </p>
-                        <p class="text-xs font-bold text-slate-500">
+                        <p class="text-xs font-bold text-[#55636B]">
                             Focus: Bibliotecario Digitale
                         </p>
                     </div>
 
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-orange-600">
-                        <span class="text-3xl font-black text-orange-600 leading-none mb-4 block">07</span>
-                        <h3 class="text-xl font-extrabold text-slate-900 mb-2.5">Narrazione e Valorizzazione</h3>
-                        <p class="text-sm text-slate-700 leading-relaxed mb-4">
+                    <div class="bg-[#F4F6F5] border border-slate-200 rounded-2xl p-8 transition-all duration-200 hover:-translate-y-1 hover:border-[#D4552A]">
+                        <span class="text-3xl font-bold text-[#17525A] leading-none mb-4 block">07</span>
+                        <h3 class="text-xl font-bold text-[#1B242B] mb-2.5">Narrazione e Valorizzazione</h3>
+                        <p class="text-sm text-[#55636B] leading-relaxed mb-4">
                             Il momento restitutivo: trasformazione dei dati in mostre virtuali, percorsi ad alta accessibilità, cartografia interattiva e crowdsourcing con la cittadinanza.
                         </p>
-                        <p class="text-xs font-bold text-slate-500">
+                        <p class="text-xs font-bold text-[#55636B]">
                             Focus: Digital Storyteller
                         </p>
                     </div>
@@ -415,71 +377,24 @@
 
     </main>
 
-    <!-- FOOTER -->
-    <footer class="max-w-6xl mx-auto px-6 border-t border-slate-100 pt-10 text-center text-sm text-slate-500">
-        <p>© CulturaLavoro / LCSPiemonte — Guida per accedere alle professioni culturali e MAB in Piemonte.</p>
-    </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const iconOpen = document.getElementById('icon-open');
-            const iconClose = document.getElementById('icon-close');
-
-            if (mobileMenuBtn && mobileMenu) {
-                const setMenuState = (open) => {
-                    mobileMenu.classList.toggle('hidden', !open);
-                    mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-                    mobileMenuBtn.setAttribute('aria-label', open ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione');
-                    if (iconOpen) iconOpen.classList.toggle('hidden', open);
-                    if (iconClose) iconClose.classList.toggle('hidden', !open);
-                };
-
-                mobileMenuBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setMenuState(mobileMenu.classList.contains('hidden'));
-                });
-
-                mobileMenu.querySelectorAll('a').forEach((link) => {
-                    link.addEventListener('click', () => setMenuState(false));
-                });
-
-                document.addEventListener('click', (e) => {
-                    if (!mobileMenu.classList.contains('hidden') &&
-                        !mobileMenu.contains(e.target) &&
-                        !mobileMenuBtn.contains(e.target)) {
-                        setMenuState(false);
-                    }
-                });
-
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
-                        setMenuState(false);
-                        mobileMenuBtn.focus();
-                    }
-                });
-            }
-        });
-
-        function switchCode(type, btn) {
-            document.querySelectorAll('.code-tab-btn').forEach((b) => {
-                b.classList.remove('bg-green-700', 'text-white');
-                b.classList.add('bg-slate-100', 'text-slate-800', 'hover:bg-slate-200');
-            });
-            btn.classList.remove('bg-slate-100', 'text-slate-800', 'hover:bg-slate-200');
-            btn.classList.add('bg-green-700', 'text-white');
-
-            const display = document.getElementById('codeDisplay');
-            if (type === 'mets') {
-                display.textContent = `<mets:mets xmlns:mets="http://www.loc.gov/METS/">\n  <mets:dmdSec ID="DMD1">\n    <mets:mdWrap MDTYPE="DC">\n      <dc:title>Manoscritto Storico Piemontese</dc:title>\n    </mets:mdWrap>\n  </mets:dmdSec>\n</mets:mets>`;
-            } else if (type === 'unimarc') {
-                display.textContent = `200 1$aManoscritto Storico Piemontese$fBiblioteca Regionale\n700  1$aAutore Anonimo$4340\n856 4 $uhttps://lcspiemonte.it/viewer/iiif/manifest.json`;
-            } else if (type === 'jsonld') {
-                display.textContent = `{\n  "@context": "https://schema.org",\n  "@type": "Manuscript",\n  "name": "Manoscritto Storico Piemontese",\n  "license": "https://creativecommons.org/licenses/by/4.0/"\n}`;
-            }
-        }
-    </script>
+    <script src="assets/footer.js"></script>
+<script>
+function switchCode(type, btn){
+ var on=['bg-[#DC9632]','text-[#1B242B]'],off=['bg-slate-100','text-[#55636B]','hover:bg-slate-200'];
+ document.querySelectorAll('.code-tab-btn').forEach(function(b){var s=b===btn;b.classList.remove(...(s?off:on));b.classList.add(...(s?on:off));b.setAttribute('aria-pressed',s);});
+ var code={
+  mets:'<mets:mets xmlns:mets="http://www.loc.gov/METS/">\n  <mets:dmdSec ID="DMD1">\n    <mets:mdWrap MDTYPE="DC">\n      <dc:title>Manoscritto Storico Piemontese</dc:title>\n    </mets:mdWrap>\n  </mets:dmdSec>\n</mets:mets>',
+  unimarc:'200 1$aManoscritto Storico Piemontese$fBiblioteca Regionale\n700  1$aAutore Anonimo$4340\n856 4 $uhttps://lcspiemonte.it/viewer/iiif/manifest.json',
+  jsonld:JSON.stringify({"@context":"https://schema.org","@type":"Manuscript",name:"Manoscritto Storico Piemontese",license:"https://creativecommons.org/licenses/by/4.0/"},null,2)};
+ document.getElementById('codeDisplay').textContent=code[type];
+}
+(function(){
+ var $=function(i){return document.getElementById(i);},z=1;
+ function zoom(d){z=Math.min(2,Math.max(1,z+d));$('iiif-img').style.transform='scale('+z+')';$('z-val').textContent=z*100+'%';$('z-out').disabled=z===1;$('z-in').disabled=z===2;}
+ $('z-in').onclick=function(){zoom(.25);};$('z-out').onclick=function(){zoom(-.25);};
+ $('mf').textContent=JSON.stringify({"@context":"http://iiif.io/api/presentation/3/context.json",id:"https://example.org/iiif/manoscritto/manifest.json",type:"Manifest",label:{it:["Esempio dimostrativo: gli indirizzi example.org sono fittizi"]},items:[{id:"https://example.org/iiif/canvas/12r",type:"Canvas",label:{none:["f. 12r"]},height:2000,width:1500,items:[]}]},null,2);
+ $('mf-btn').onclick=function(){var o=$('mf').hidden;$('mf').hidden=!o;this.setAttribute('aria-expanded',o);};
+})();
+</script>
 </body>
 </html>

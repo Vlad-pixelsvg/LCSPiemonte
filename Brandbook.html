@@ -33,12 +33,15 @@ p{max-width:62ch;margin:0 0 1em;color:var(--muted)}
 .lk.v{flex-direction:column;gap:.4em}.lk.v .mk{height:3.4em}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,64px);align-items:center;min-height:min(78vh,640px)}
 .hero .big{width:100%;max-width:420px;justify-self:center}
-.theme{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 12px);z-index:5;font:inherit;font-size:.8rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:99px;padding:6px 14px;cursor:pointer}
-button:focus-visible{outline:3px solid #DC9632;outline-offset:2px}
+.theme{display:block;margin:12px clamp(18px,4vw,40px) 0 auto;font:inherit;font-size:.8rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:99px;padding:6px 14px;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #17525A;outline-offset:2px}
+:root[data-theme="dark"] :focus-visible,.web-foot :focus-visible{outline-color:#DC9632}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) :focus-visible{outline-color:#DC9632}}
+.browser :is(a,button,input,select):focus-visible{outline-color:#17525A}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .sp{border-radius:14px;min-height:190px;display:flex;align-items:center;justify-content:center;padding:28px;border:1px solid var(--line);overflow:hidden}
 .cap{display:block;font-size:.82rem;color:var(--muted);margin-top:10px}.sp small{display:block;font-size:.85rem;color:inherit;opacity:.88;margin-top:10px}
-.light{background:#F4F6F5;color:#1B242B}.dark{background:#1B242B;color:#F4F6F5}.teal{background:#17525A;color:#fff}.ocra{background:#DC9632;color:#1B242B}.terra{background:#D4552A;color:#fff}
+.light{background:#F4F6F5;color:#1B242B}.dark{background:#1B242B;color:#F4F6F5}.teal{background:#17525A;color:#fff}.ocra{background:#DC9632;color:#1B242B}.terra{background:#D4552A;color:#fff}.sw.terra{background:#fff;color:#1B242B;border-top:56px solid #D4552A}
 .wide{grid-column:1/-1}
 .sw{border-radius:14px;padding:22px 20px 18px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end}
 .sw b{font-weight:600}.sw span{font-size:.85rem;opacity:.92}
@@ -143,7 +146,7 @@ button:focus-visible{outline:3px solid #DC9632;outline-offset:2px}
 <div class="grid">
 <div class="sw dark"><b>Antracite</b><span>#1B242B, testo, barra inferiore</span></div>
 <div class="sw teal"><b>Blu petrolio</b><span>#17525A, barra superiore, titoli</span></div>
-<div class="sw terra"><b>Terracotta</b><span>#D4552A, azioni e link</span></div>
+<div class="sw terra"><b>Terracotta</b><span>#D4552A, segni e accenti non testuali</span></div>
 <div class="sw ocra"><b>Ocra</b><span>#DC9632, evidenze</span></div>
 </div>
 <p class="cap" style="max-width:70ch">Proporzione consigliata: antracite e neutri chiari circa 70%, petrolio 15%, terracotta 10%, ocra 5%. L’ordine delle barre non cambia mai: petrolio, terracotta, ocra, antracite dall’alto in basso.</p>
