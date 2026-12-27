@@ -1,6 +1,6 @@
 (function(){
 if(document.querySelector('.lcs-h'))return;
-var me=document.currentScript,base=new URL('.',me.src);
+var me=document.currentScript,base=new URL('../',me.src);
 if(!document.querySelector('link[href$="assets/design-system.css"]')){
  var l=document.createElement('link');l.rel='stylesheet';l.href=new URL('assets/design-system.css',base).href;document.head.appendChild(l);
 }
