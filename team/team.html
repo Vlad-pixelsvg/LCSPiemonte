@@ -49,6 +49,7 @@
     font-family: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
     line-height: 1.55;
     forced-color-adjust: none;
+    overflow-x: clip;
   }
 
   main {
@@ -56,9 +57,9 @@
     margin: 0 auto;
     padding: 28px 20px 64px;
     background: var(--bg);
+    min-width: 0;
   }
 
-  /* Header & Logo */
   .top {
     display: flex;
     align-items: center;
@@ -103,9 +104,10 @@
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
-  /* Hero */
   .hero {
     display: grid;
     grid-template-columns: 1fr 220px;
@@ -141,7 +143,6 @@
     border-radius: 999px;
   }
 
-  /* Filters */
   .filters {
     display: flex;
     flex-wrap: wrap;
@@ -194,12 +195,18 @@
     color: var(--muted);
   }
 
-  /* Workspace: lista a sinistra + dossier a destra */
   .workspace {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 28px;
     align-items: start;
+  }
+
+  .groups,
+  .dossier,
+  .meta div,
+  .meta dd {
+    min-width: 0;
   }
 
   .group-title {
@@ -290,7 +297,6 @@
     border-radius: 999px;
   }
 
-  /* Dossier laterale */
   .dossier {
     position: sticky;
     top: 24px;
@@ -330,12 +336,14 @@
     font-size: 13px;
     font-weight: 600;
     color: var(--c1);
+    overflow-wrap: anywhere;
   }
 
   .dossier p {
     margin: 0 0 18px;
     font-size: 14px;
     color: var(--fg);
+    overflow-wrap: anywhere;
   }
 
   .dossier .bars {
@@ -360,6 +368,7 @@
   .meta dt {
     color: var(--muted);
     font-weight: 400;
+    flex-shrink: 0;
   }
 
   .meta dd {
@@ -367,9 +376,9 @@
     color: var(--fg);
     font-weight: 600;
     text-align: right;
+    overflow-wrap: anywhere;
   }
 
-  /* Footer */
   .foot {
     margin-top: 48px;
     padding-top: 20px;
@@ -393,7 +402,6 @@
     }
   }
 </style>
-<script src="../assets/nav.js" defer></script>
 <script src="../assets/filters.js" defer></script>
 <script src="../assets/footer.js" defer></script>
 </head>
@@ -407,7 +415,8 @@
   </symbol>
 </svg>
 
-<div id="site-nav" data-nav="team"></div>
+<!-- nav.js si auto-inserisce qui, subito prima di sé stesso -->
+<script src="../assets/nav.js"></script>
 
 <main>
   <header class="top">
@@ -478,7 +487,6 @@ const root = document.documentElement;
 const themeBtn = document.getElementById("th");
 const logoMk = document.getElementById("logo-mk");
 
-// Parte sempre in chiaro all'apertura
 root.setAttribute("data-theme", "light");
 
 function syncLogo() {
@@ -619,7 +627,6 @@ roleSelect.addEventListener("change", () => {
 });
 
 window.addEventListener("DOMContentLoaded", () => {
-  if (typeof window.initNav === "function") window.initNav("#site-nav");
   if (typeof window.initFooter === "function") window.initFooter("#site-footer");
 });
 
