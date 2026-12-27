@@ -21,38 +21,7 @@ export const TEAM_MEMBERS = [
       enti: 85
     }
   },
-  {
-    id: "lcs-02",
-    name: "Gabriel",
-    group: "ricercatori",
-    role: "Archivista",
-    shortRole: "Censimento operatori archivistici e documentali",
-    bio: "Supporta l'individuazione e la verifica degli elenchi di società archivistiche e operatori di gestione documentale per il database regionale.",
-    scope: "Mappatura fonti e operatori regionali",
-    status: "Attivo",
-    channels: {
-      concorsi: 60,
-      cooperative: 70,
-      fondazioni: 55,
-      enti: 90
-    }
-  },
-  {
-    id: "lcs-03",
-    name: "Redazione e firme ospiti",
-    group: "ricercatori",
-    role: "Bibliotecaria dell'infanzia",
-    shortRole: "Approfondimenti, note di campo e revisione blog",
-    bio: "Spazio editoriale per contributi tematici, aggiornamenti normativi e note dal territorio MAB piemontese.",
-    scope: "Rubriche editoriali e aggiornamenti",
-    status: "Aperto a contributi",
-    channels: {
-      concorsi: 50,
-      cooperative: 65,
-      fondazioni: 70,
-      enti: 60
-    }
-  },
+
   {
     id: "lcs-04",
     name: "Comollo Ilaria",
