@@ -1,123 +1,205 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog MAB e digitale | Lcspiemonte</title>
+  <meta name="description" content="Notizie, strumenti e riflessioni su musei, archivi e biblioteche nell'era digitale, in Piemonte.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1B242B">
+  <link rel="canonical" href="https://vlad-pixelsvg.github.io/LCSPiemonte/blog/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='26' fill='%231B242B'/><g transform='translate(0 6)'><rect x='10' y='8' width='76' height='18' rx='9' fill='%234A9AA3'/><rect x='24' y='32' width='86' height='18' rx='9' fill='%23D4552A'/><rect x='10' y='56' width='70' height='18' rx='9' fill='%23DC9632'/><rect x='34' y='80' width='76' height='18' rx='9' fill='%23F4F6F5'/></g></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/design-system.css">
   <style>
-    :root{--ink:#0F172A;--muted:#475569;--text:#334155;--bg:#F1F4F9;--line:#E2E8F0;--line2:#CBD5E1;--focus:#1D4ED8;--accent:#C2410C;--max:1104px}
-    *,*::before,*::after{box-sizing:border-box}
-    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-    a{color:inherit}a:hover{color:#1D4ED8}
-    a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-    h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.12}
-    img{max-width:100%;height:auto}
-    .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:12px;background:#fff;padding:8px 12px;z-index:20}
-    .topbar{height:8px;background:#1E293B}
-    .site-header{background:#fff;border-bottom:1px solid var(--line)}
-    .bar{max-width:var(--max);margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
-    .brand{text-decoration:none;display:flex;align-items:baseline;gap:12px}
-    .brand b{font-size:20px;font-weight:800;letter-spacing:-.02em}
-    .brand small{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--muted)}
-    .nav{display:flex;flex-wrap:wrap;gap:4px 24px}
-    .nav a{font-size:15px;font-weight:600;text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}
-    .nav a[aria-current="page"]{border-bottom-color:var(--accent)}
-    .nav a:hover{border-bottom-color:var(--line2);color:inherit}
-    .chip.menu-btn{display:none}
-    .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-    .hero{text-align:center;padding:72px 0 48px}
-    .hero h1{font-size:clamp(34px,6vw,64px);max-width:900px;margin:0 auto}
-    .hero p{font-size:clamp(18px,2.4vw,22px);color:var(--text);max-width:720px;margin:24px auto 0}
-    .hl{color:var(--accent);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
-    .search{margin:32px auto 0;max-width:640px;text-align:left}
-    .search label{display:block;font-weight:600;font-size:14px;margin-bottom:8px;text-align:center}
-    .search-field{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line2);border-radius:999px;padding:6px 6px 6px 20px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
-    .search-field:focus-within{border-color:var(--focus);outline:3px solid var(--focus);outline-offset:2px}
-    .search-field svg{flex:none;color:var(--muted)}
-    .search-field input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:17px;min-height:44px;color:var(--ink)}
-    .search-field input:focus-visible{outline:none}
-    .search-field input::placeholder{color:#64748B}
-    .search-field button{flex:none;min-height:44px;padding:0 24px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-weight:700;cursor:pointer}
-    .search-field button:hover{background:#1E293B}
-    .chip{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
-    .chip[aria-pressed="true"],.chip.dark{background:var(--ink);border-color:var(--ink);color:#fff}
-    .chip.dark:hover{color:#fff}
-    .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:48px}
-    .filters p{margin:0;font-weight:700}
-    .sec{font-size:30px;padding-bottom:16px;border-bottom:1px solid var(--line2);margin:0 0 24px}.sec span{font-weight:400;color:var(--muted)}
-    .pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:6px}
-    .B{background:#EDE9FE;color:#5B21B6}.A{background:#FFEDD5;color:#9A3412}.M{background:#D1FAE5;color:#065F46}.D{background:#DBEAFE;color:#1E40AF}
-    .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
-    .card h3{font-size:22px}.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}
-    .card p{margin:0;font-size:15px;color:var(--text)}
-    .card[hidden]{display:none}
-    .more{margin-top:auto;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#1E40AF}
-    .more:hover{text-decoration:underline}
-    .meta{font-size:13px;color:var(--muted)}
-    .ph{background:repeating-linear-gradient(45deg,#E2E8F0,#E2E8F0 10px,#EAEFF6 10px,#EAEFF6 20px);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;text-align:center;min-height:150px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-    .feature{flex-direction:row;flex-wrap:wrap;gap:40px;padding:32px;align-items:center}
-    .feature .ph,.feature>img{flex:1 1 380px;min-height:300px}.feature>div:last-child{flex:1 1 380px;display:flex;flex-direction:column;gap:16px}
-    .feature h3{font-size:clamp(28px,4vw,40px)}
-    .cta{margin-top:64px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:32px;background:var(--ink);border-color:var(--ink);color:#fff}
-    .cta p{color:#E2E8F0;font-size:17px;margin-top:8px}.cta h2{font-size:30px}.cta .chip{background:#fff}
-    .pager{margin-top:32px;text-align:center}
-    .crumbs{font-size:14px;color:var(--muted)}
-    .layout{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start;padding-top:40px}
-    .article{flex:1 1 560px;max-width:720px;min-width:0}
-    .article h1{font-size:clamp(34px,5vw,52px);margin-top:16px}
-    .lead{font-size:21px;color:var(--text);margin:20px 0 0}
-    .article h2{font-size:32px;margin:40px 0 12px}
-    .article p{font-size:18px;margin:0 0 24px}
-    .article figure{margin:0 0 40px}.article .ph{min-height:340px}
-    .note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:32px 0}
-    .note p{margin:0;font-size:17px}.note strong{font-weight:800}
-    .aside{flex:0 0 288px;margin-top:80px;display:flex;flex-direction:column;gap:24px}
-    .aside h2{font-size:18px}.aside ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
-    .site-footer{background:var(--ink);color:#E2E8F0;margin-top:80px}
-    .site-footer .wrap{padding:40px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
-    .site-footer p{margin:0}.site-footer a{color:#E2E8F0}.site-footer strong{color:#fff}
-    @media (max-width:900px){
-      .chip.menu-btn{display:inline-flex}.nav{display:none;width:100%;flex-direction:column;gap:0}.nav.open{display:flex}
-      .nav a{min-height:48px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
-      .hero{padding:40px 0 32px}.aside{flex-basis:100%;margin-top:0}.feature{padding:20px;gap:24px}
+    :root {
+      --bg-pure: #F4F6F5;
+      --bg-card: #FFFFFF;
+      --text-main: #1B242B;
+      --text-muted: #55636B;
+      --line: rgba(27,36,43,.14);
+      --accent: #17525A;
+      --accent-hover: #1B242B;
+      --focus-ring: #17525A;
+      --radius: 14px;
+      --font-sans: 'Lexend', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --max: 1200px;
     }
-    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-pure);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, [tabindex="-1"]:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+    h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+    img { max-width: 100%; height: auto; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .bars { display: grid; gap: 6px; width: 180px; margin: 0 auto 24px; }
+    .bars i { display: block; height: 9px; border-radius: 9px; }
+
+    /* HERO & SEARCH */
+    .hero { text-align: center; padding: 56px 0 36px; }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3rem); max-width: 900px; margin: 0 auto 12px; letter-spacing: -0.03em; }
+    .hero p { font-size: 1.125rem; color: var(--text-muted); max-width: 720px; margin: 0 auto 28px; }
+
+    .search { margin: 0 auto; max-width: 560px; }
+    .search-field {
+      display: flex; align-items: center; gap: 8px;
+      background: #FFFFFF; border: 2px solid #6B7A82; border-radius: 12px;
+      padding: 6px 6px 6px 16px;
+      box-shadow: 0 2px 8px rgba(27,36,43,0.04);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .search-field:focus-within {
+      border-color: var(--focus-ring);
+      box-shadow: 0 0 0 4px rgba(23,82,90,0.18);
+    }
+    .search-field svg { flex: none; color: var(--text-muted); }
+    .search-field input {
+      flex: 1; min-width: 0; border: 0; background: transparent;
+      font: inherit; font-size: 1rem; min-height: 44px; color: var(--text-main);
+    }
+    .search-field input:focus-visible { outline: none; }
+    .search-field input::placeholder { color: var(--text-muted); }
+    .search-field button {
+      flex: none; min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px;
+      background: var(--accent); color: #FFFFFF; font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    .search-field button:hover { background: var(--accent-hover); }
+
+    /* FILTRI */
+    .filters {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      align-items: center; margin: 24px 0 40px;
+    }
+    .chip {
+      font: inherit; font-size: 0.875rem; font-weight: 600;
+      min-height: 42px; padding: 0 18px; border-radius: 999px;
+      border: 1.5px solid var(--text-main); background: #FFFFFF; color: var(--text-main);
+      cursor: pointer; display: inline-flex; align-items: center; text-decoration: none;
+      transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .chip:hover { background: #E3EEEF; }
+    .chip[aria-pressed="true"] {
+      background: var(--accent); border-color: var(--accent); color: #FFFFFF;
+    }
+
+    /* SEZIONI & CARD */
+    .sec {
+      font-size: 1.75rem; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+      margin: 0 0 24px;
+    }
+    .sec span { font-weight: 400; font-size: 1.15rem; color: var(--text-muted); }
+
+    .pill {
+      display: inline-block; font-size: 0.75rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line);
+      color: var(--text-main); background: transparent;
+    }
+    .B { border-color: rgba(220,150,50,.55); }
+    .A { border-color: rgba(212,85,42,.55); }
+    .M { border-color: rgba(23,82,90,.55); }
+    .D { border-color: rgba(74,154,163,.55); }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; display: flex; flex-direction: column; gap: 12px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(27,36,43,0.08); }
+    .card h3 { font-size: 1.3rem; line-height: 1.3; }
+    .card h3 a { text-decoration: none; }
+    .card h3 a:hover { color: var(--accent); text-decoration: underline; }
+    .card p { margin: 0; font-size: 0.95rem; color: var(--text-muted); }
+    .card[hidden] { display: none; }
+
+    .more {
+      margin-top: auto; padding-top: 8px; font-size: 0.875rem; font-weight: 700;
+      text-decoration: underline; text-underline-offset: 3px; color: var(--accent); width: fit-content;
+    }
+    .more:hover { color: var(--accent-hover); }
+    .meta { font-size: 0.875rem; font-weight: 600; color: var(--text-muted); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 24px; }
+    .feature { flex-direction: row; flex-wrap: wrap; gap: 36px; padding: 32px; align-items: center; }
+    .feature > img, .feature .ph { flex: 1 1 360px; min-height: 260px; border-radius: 10px; object-fit: cover; }
+    .feature > div:last-child { flex: 1 1 360px; display: flex; flex-direction: column; gap: 14px; }
+    .feature h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+
+    .ph {
+      background: #E9EEED; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: 0.9rem; text-align: center; min-height: 150px;
+    }
+
+    /* CTA FINALE */
+    .cta {
+      margin-top: 64px; flex-direction: row; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 24px; padding: 36px;
+      background: var(--text-main); border-color: var(--text-main); color: #F4F6F5;
+    }
+    .cta:hover { transform: none; box-shadow: none; }
+    .cta h2 { font-size: 1.75rem; color: #FFFFFF; }
+    .cta p { color: #DCE3E2; font-size: 1rem; margin-top: 8px; }
+    .cta .chip { background: #FFFFFF; border-color: #FFFFFF; color: var(--text-main); font-weight: 700; }
+    .cta .chip:hover { background: #E3EEEF; border-color: #E3EEEF; }
+
+    /* FOOTER */
+    .site-footer {
+      background: #1B242B; color: #F4F6F5; margin-top: 80px;
+      padding: 48px 24px; text-align: center; font-size: 0.875rem;
+    }
+    .lk { display: inline-flex; align-items: center; gap: 10px; font-size: 1.3rem; line-height: 1; margin-bottom: 14px; }
+    .wm { font-weight: 300; letter-spacing: -.015em; }
+    .wm b { font-weight: 700; }
+    .site-footer p { margin: 6px 0 0; }
+    .site-footer a { font-weight: 600; text-decoration: underline; border-radius: 4px; padding: 0 4px; }
+    .site-footer a:focus-visible { outline-color: #DC9632; }
+
+    @media (max-width: 700px) {
+      .hero { padding: 40px 0 28px; }
+      .feature { padding: 22px; gap: 22px; }
+      .cta { padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+    }
   </style>
-  <title>Blog MAB e digitale · LCSPiemonte</title>
-  <meta name="description" content="Notizie, strumenti e riflessioni su musei, archivi e biblioteche nell'era digitale, in Piemonte.">
-  <link rel="canonical" href="https://vlad-pixelsvg.github.io/LCSPiemonte/blog/">
 </head>
 <body>
-  <a class="skip" href="#contenuto">Vai al contenuto</a>
-  <div class="topbar"></div>
-  <header class="site-header">
-    <div class="bar">
-      <a class="brand" href="../index.html"><b>LCSPiemonte</b><small>GUIDA PROFESSIONALE</small></a>
-      <button class="chip menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-      <nav class="nav" id="menu" aria-label="Principale">
-        <a href="../index.html">Home</a>
-        <a href="../biblioteca.html">Biblioteca</a>
-        <a href="../archivio.html">Archivio</a>
-        <a href="../digital.html">Digital</a>
-        <a href="index.html" aria-current="page">Blog</a>
-        <a href="../database/">Database</a>
-        <a href="../enti-istruzione/">Formazione</a>
-        <a href="../sitografia.html">Sitografia</a>
-      </nav>
-    </div>
-  </header>
+  <a href="#contenuto" class="lcs-skip">Vai al contenuto principale</a>
+  <script src="../assets/nav.js"></script><noscript><a href="../index.html">Home</a></noscript>
 
-  <main id="contenuto" class="wrap">
+  <main id="contenuto" tabindex="-1" class="wrap">
     <section class="hero">
-      <h1>Il blog su musei, archivi e biblioteche <span class="hl">nell'era digitale.</span></h1>
+      <div class="bars" aria-hidden="true">
+        <i style="width:72%;margin-left:0%;background:#17525A"></i>
+        <i style="width:84%;margin-left:12%;background:#D4552A"></i>
+        <i style="width:64%;margin-left:0%;background:#DC9632"></i>
+        <i style="width:74%;margin-left:22%;background:#1B242B"></i>
+      </div>
+      <h1>Il blog su musei, archivi e biblioteche <span class="kw">nell'era digitale.</span></h1>
       <p>Notizie, strumenti e riflessioni per orientarsi nel lavoro culturale in Piemonte, tra pubblico, privato e fondazioni.</p>
+
       <form class="search" role="search" onsubmit="return false;">
-        <label for="q">Cerca nel blog</label>
+        <label for="q" class="sr-only">Cerca nel blog</label>
         <div class="search-field">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"/>
             <path d="m20 20-3.5-3.5"/>
           </svg>
@@ -127,8 +209,7 @@
       </form>
     </section>
 
-    <div class="filters" role="group" aria-labelledby="fl">
-      <p id="fl">Filtra per area</p>
+    <div class="filters" role="group" aria-label="Filtra per area">
       <button class="chip" type="button" data-f="all" aria-pressed="true">Tutti</button>
       <button class="chip" type="button" data-f="B" aria-pressed="false">Biblioteca</button>
       <button class="chip" type="button" data-f="A" aria-pressed="false">Archivio</button>
@@ -139,8 +220,8 @@
     <h2 class="sec">In evidenza <span>/ L'articolo del momento</span></h2>
     <article class="card feature"><div class="ph" role="img" aria-label="Come leggere un bando pubblico senza perdersi">[Immagine in evidenza]</div><div><div><span class="pill B">Biblioteca</span></div><h3><a href="primoarticolo.html" style="text-decoration:none">Come leggere un bando pubblico senza perdersi</a></h3><p style="font-size:17px">Requisiti, titoli e scadenze: una guida pratica per i primi concorsi nelle biblioteche piemontesi.</p><p class="meta">Redazione · 2026-12-05 · 1 min</p><a class="more" href="primoarticolo.html" style="margin-top:0">Leggi l'articolo →</a></div></article>
 
-    <h2 class="sec" style="margin-top:64px">Ultimi articoli <span>/ Dal blog</span></h2>
-    <p class="meta" id="count" role="status" style="margin:-8px 0 16px"></p>
+    <h2 class="sec" style="margin-top:56px">Ultimi articoli <span>/ Dal blog</span></h2>
+    <p class="meta" id="count" role="status" style="margin:-8px 0 20px"></p>
     <div class="grid" id="lista">
       <article class="card" data-cat="B"><div class="ph" role="img" aria-label="Come leggere un bando pubblico senza perdersi">[Immagine]</div><div><span class="pill B">Biblioteca</span></div><h3><a href="primoarticolo.html">Come leggere un bando pubblico senza perdersi</a></h3><p>Requisiti, titoli e scadenze: una guida pratica per i primi concorsi nelle biblioteche piemontesi.</p><p class="meta">Redazione · 2026-12-05 · 1 min</p><a class="more" href="primoarticolo.html">Leggi l'articolo →</a></article>
     </div>
@@ -154,48 +235,50 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p><strong>LCSPiemonte</strong> · Guida professionale a biblioteche, archivi e musei in Piemonte</p>
-      <p><a href="../sitografia.html">Sitografia</a> · <a href="../enti-istruzione/">Formazione</a></p>
+  <footer class="site-footer lcs-dark">
+    <div class="lk">
+      <svg width="38" height="34" viewBox="0 0 120 108" aria-hidden="true" focusable="false">
+        <rect x="10" y="8" width="76" height="18" rx="9" fill="#4A9AA3"/>
+        <rect x="24" y="32" width="86" height="18" rx="9" fill="#D4552A"/>
+        <rect x="10" y="56" width="70" height="18" rx="9" fill="#DC9632"/>
+        <rect x="34" y="80" width="76" height="18" rx="9" fill="#F4F6F5"/>
+      </svg>
+      <span class="wm"><b>Lcs</b>piemonte</span>
     </div>
+    <p>Guida professionale a biblioteche, archivi e musei in Piemonte &copy; 2026</p>
+    <p><a href="../sitografia.html">Sitografia</a> · <a href="../enti-istruzione/">Formazione</a></p>
   </footer>
 
   <script>
-    var b = document.querySelector(".menu-btn"), m = document.getElementById("menu");
-    b.addEventListener("click", function () {
-      var o = m.classList.toggle("open");
-      b.setAttribute("aria-expanded", o);
-      b.textContent = o ? "Chiudi" : "Menu";
-    });
+    (function () {
+      var cards = [].slice.call(document.querySelectorAll("#lista .card")),
+          fb = document.querySelectorAll("[data-f]"),
+          ct = document.getElementById("count"),
+          qInput = document.getElementById("q"),
+          currentCat = "all";
 
-    var cards = [].slice.call(document.querySelectorAll("#lista .card")),
-        fb = document.querySelectorAll("[data-f]"),
-        ct = document.getElementById("count"),
-        qInput = document.getElementById("q"),
-        currentCat = "all";
+      function upd() {
+        var q = (qInput.value || "").trim().toLowerCase(), n = 0;
+        cards.forEach(function (c) {
+          var matchCat = currentCat === "all" || c.dataset.cat === currentCat;
+          var matchTxt = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+          var s = matchCat && matchTxt;
+          c.hidden = !s;
+          if (s) n++;
+        });
+        ct.textContent = n + (n === 1 ? " articolo" : " articoli");
+      }
 
-    function upd() {
-      var q = (qInput.value || "").trim().toLowerCase(), n = 0;
-      cards.forEach(function (c) {
-        var matchCat = currentCat === "all" || c.dataset.cat === currentCat;
-        var matchTxt = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
-        var s = matchCat && matchTxt;
-        c.hidden = !s;
-        if (s) n++;
+      fb.forEach(function (x) {
+        x.addEventListener("click", function () {
+          fb.forEach(function (y) { y.setAttribute("aria-pressed", y === x); });
+          currentCat = x.dataset.f;
+          upd();
+        });
       });
-      ct.textContent = n + (n === 1 ? " articolo" : " articoli");
-    }
-
-    fb.forEach(function (x) {
-      x.addEventListener("click", function () {
-        fb.forEach(function (y) { y.setAttribute("aria-pressed", y === x); });
-        currentCat = x.dataset.f;
-        upd();
-      });
-    });
-    qInput.addEventListener("input", upd);
-    upd();
+      qInput.addEventListener("input", upd);
+      upd();
+    })();
   </script>
 </body>
 </html>
