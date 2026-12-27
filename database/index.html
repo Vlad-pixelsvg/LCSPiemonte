@@ -13,6 +13,8 @@
     
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
     
     <style>
         :root {
@@ -28,7 +30,6 @@
             --font-sans: 'Lexend', system-ui, -apple-system, 'Segoe UI', sans-serif;
         }
 
-        
         html { scroll-behavior: smooth; }
 
         body { 
@@ -56,9 +57,7 @@
             font-weight: 700;
             text-decoration: none;
         }
-        .skip-link:focus {
-            left: 12px;
-        }
+        .skip-link:focus { left: 12px; }
 
         .sr-only {
             position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0;
@@ -70,6 +69,76 @@
         .hero-section { padding: 56px 0 28px; text-align: center; }
         .hero-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px; color: #1B242B; line-height: 1.15; }
         .hero-subtitle { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 24px; }
+
+        /* MAPPA REGIONALE INTEGRATA */
+        .map-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: 0 auto 24px;
+            max-width: 860px;
+            box-shadow: 0 4px 18px rgba(27,36,43,0.04);
+            position: relative;
+        }
+        .map-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .map-title { font-size: 1rem; font-weight: 700; color: var(--text-main); }
+        .map-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; color: var(--text-muted); }
+        .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+        .map-swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(27,36,43,.25); display: inline-block; }
+
+        .map-stage {
+            position: relative;
+            width: 100%;
+            min-height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F9FBFA;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            overflow: hidden;
+        }
+        #italia-map-svg { width: 100%; height: auto; max-height: 460px; display: block; }
+
+        .region-shape {
+            fill: #E4EAE8;
+            stroke: #1B242B;
+            stroke-width: 0.8;
+            cursor: pointer;
+            transition: fill 0.16s ease;
+        }
+        .region-shape.has-entities { fill: #CFE2E4; }
+        .region-shape:hover, .region-shape:focus-visible { fill: #DC9632; outline: none; }
+        .region-shape.is-active { fill: #17525A; stroke: #1B242B; stroke-width: 1.4; }
+
+        .map-tooltip {
+            position: fixed;
+            pointer-events: none;
+            z-index: 80;
+            background: #1B242B;
+            color: #F4F6F5;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            line-height: 1.35;
+            box-shadow: 0 8px 24px rgba(27,36,43,0.22);
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.12s ease, transform 0.12s ease;
+            max-width: 240px;
+            text-align: left;
+        }
+        .map-tooltip.is-visible { opacity: 1; transform: translateY(0); }
+        .map-status { font-size: 0.85rem; color: var(--text-muted); margin-top: 10px; text-align: left; }
 
         .search-wrapper { max-width: 520px; margin: 0 auto; }
         #hero-search { 
@@ -127,11 +196,12 @@
         @media (max-width: 600px) {
             .accademia-item { flex-direction: column; }
             .acc-letter { width: 100%; height: 80px; }
+            .map-stage { min-height: 280px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .card, .accademia-item, #hero-search { transition: none; }
+            .card, .accademia-item, #hero-search, .region-shape, .map-tooltip { transition: none; }
         }
 
         .lk { display: inline-flex; align-items: center; gap: 10px; font-size: 1.3rem; line-height: 1; white-space: nowrap; }
@@ -148,7 +218,7 @@
         #empty-state { display: none; text-align: center; padding: 56px 0; color: var(--text-main); font-size: 1.1rem; font-weight: 500; }
         .pill::before{display:none}.pill,.badge-prov{background:transparent}.badge-prov{border-color:rgba(27,36,43,.2)}.pill-museo{border-color:rgba(23,82,90,.45)}.pill-arch{border-color:rgba(212,85,42,.45)}.pill-biblio{border-color:rgba(220,150,50,.45)}.pill-ricerca{border-color:rgba(27,36,43,.45)}.pill-digital{border-color:rgba(74,154,163,.45)}
     </style>
-<link rel="stylesheet" href="../assets/design-system.css">
+    <link rel="stylesheet" href="../assets/design-system.css">
 </head>
 <body>
 
@@ -173,6 +243,22 @@
                 <a href="index.html?regione=lazio" class="region-pill min-h-[44px] inline-flex items-center px-5 py-2 rounded-full text-sm font-semibold" data-reg="lazio">Lazio</a>
                 <a href="index.html?regione=liguria" class="region-pill min-h-[44px] inline-flex items-center px-5 py-2 rounded-full text-sm font-semibold" data-reg="liguria">Liguria</a>
             </nav>
+
+            <!-- MAPPA CLICCABILE DELLE 20 REGIONI -->
+            <section aria-label="Mappa interattiva delle regioni italiane" class="map-panel !p-5 !m-auto !mb-6">
+                <div class="map-header">
+                    <h2 class="map-title">Seleziona una regione sulla mappa</h2>
+                    <div class="map-legend" aria-hidden="true">
+                        <span><i class="map-swatch" style="background:#17525A"></i>Selezionata</span>
+                        <span><i class="map-swatch" style="background:#CFE2E4"></i>Con enti nel database</span>
+                        <span><i class="map-swatch" style="background:#E4EAE8"></i>Nessun ente censito</span>
+                    </div>
+                </div>
+                <div class="map-stage">
+                    <svg id="italia-map-svg" viewBox="0 0 600 680" role="img" aria-label="Mappa dell'Italia divisa in regioni cliccabili"></svg>
+                </div>
+                <p id="map-status" class="map-status" role="status" aria-live="polite">Caricamento confini regionali...</p>
+            </section>
 
             <div class="search-wrapper">
                 <label for="hero-search" class="sr-only">Cerca enti culturali, email o province</label>
@@ -216,6 +302,8 @@
 
     </main>
 
+    <div id="map-tooltip" class="map-tooltip" role="tooltip"></div>
+
     <footer class="py-12 mt-20 text-center text-sm" style="background:#1B242B;color:#F4F6F5">
         <div class="lk mb-4"><svg width="38" height="34" viewBox="0 0 120 108" aria-hidden="true" focusable="false"><rect x="10" y="8" width="76" height="18" rx="9" fill="#4A9AA3"/><rect x="24" y="32" width="86" height="18" rx="9" fill="#D4552A"/><rect x="10" y="56" width="70" height="18" rx="9" fill="#DC9632"/><rect x="34" y="80" width="76" height="18" rx="9" fill="#F4F6F5"/></svg><span class="wm"><b>Lcs</b>piemonte</span></div>
         <p id="footer-text">Database enti &copy; 2026</p>
@@ -226,144 +314,325 @@
     <script src="enti-data.js"></script>
     <script>
       document.addEventListener('DOMContentLoaded', () => {
-        const urlParams = new URLSearchParams(window.location.search);
-        const paramRegione = (urlParams.get('regione') || 'piemonte').toLowerCase().trim();
-        
-        const normalizza = (str) => {
-            return str.toLowerCase().trim()
-                      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-                      .replace(/[''`\s-]+/g, '');
+        const normalizza = (str) => String(str || '')
+          .toLowerCase()
+          .trim()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[''`\s-]+/g, '');
+
+        const REGIONI_CANONICHE = {
+          valledaosta: { slug: 'valle-d-aosta', label: "Valle d'Aosta" },
+          valledaostavalleedaoste: { slug: 'valle-d-aosta', label: "Valle d'Aosta" },
+          trentinoaltoadige: { slug: 'trentino-alto-adige', label: 'Trentino-Alto Adige' },
+          trentinoaltoadigesudtirol: { slug: 'trentino-alto-adige', label: 'Trentino-Alto Adige' },
+          emiliaromagna: { slug: 'emilia-romagna', label: 'Emilia-Romagna' },
+          friuliveneziagiulia: { slug: 'friuli-venezia-giulia', label: 'Friuli-Venezia Giulia' }
         };
 
-        const regioneNormalizzata = normalizza(paramRegione);
-        const nomeRegioneFormattato = paramRegione.replace(/[-_]/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        const risolviRegione = (valore) => {
+          const norm = normalizza(valore);
+          if (REGIONI_CANONICHE[norm]) return REGIONI_CANONICHE[norm];
 
-        document.querySelectorAll('.region-pill').forEach(pill => {
-            const regPill = pill.getAttribute('data-reg');
-            const isCurrent = Boolean(regPill && normalizza(regPill) === regioneNormalizzata);
-            if (isCurrent) {
-                pill.setAttribute('aria-current', 'page');
-            }
-        });
+          const base = String(valore || '').split('/')[0].trim();
+          const slug = base
+            .toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/['’`]+/g, '')
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '') || 'piemonte';
+
+          const label = base
+            .replace(/[-_]+/g, ' ')
+            .replace(/\b\w/g, (l) => l.toUpperCase())
+            .replace(/\bD\b/g, 'd') || 'Piemonte';
+
+          return { slug, label };
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        let regioneAttiva = risolviRegione(urlParams.get('regione') || 'piemonte');
 
         const pageTitle = document.getElementById('page-title');
         const heroTitle = document.getElementById('hero-title');
-        const heroSubtitle = document.getElementById('hero-subtitle');
-
-        if (pageTitle) pageTitle.textContent = `Archivio Enti Culturali ${nomeRegioneFormattato} | Lcspiemonte`;
-        if (heroTitle) { const k = document.createElement('span'); k.className = 'kw'; k.textContent = nomeRegioneFormattato; heroTitle.replaceChildren('Enti culturali in ', k); }
-
         const searchInput = document.getElementById('hero-search');
         const emptyState = document.getElementById('empty-state');
         const resultsCount = document.getElementById('results-count');
+        const mapStatus = document.getElementById('map-status');
+        const tooltip = document.getElementById('map-tooltip');
+
+        const dati = typeof databaseCulturale !== 'undefined' && Array.isArray(databaseCulturale)
+          ? databaseCulturale
+          : [];
+
+        function contaEntiPerRegione() {
+          const counts = new Map();
+          dati.forEach((ente) => {
+            const regs = Array.isArray(ente.regioni) ? ente.regioni : [];
+            regs.forEach((r) => {
+              const key = normalizza(risolviRegione(r).slug);
+              const prev = counts.get(key) || { total: 0, cooperative: 0 };
+              prev.total += 1;
+              if (ente.categoria === 'cooperative') prev.cooperative += 1;
+              counts.set(key, prev);
+            });
+          });
+          return counts;
+        }
+
+        function aggiornaStatoUI(regObj) {
+          const normSlug = normalizza(regObj.slug);
+
+          document.querySelectorAll('.region-pill').forEach((pill) => {
+            const regPill = pill.getAttribute('data-reg');
+            if (regPill && normalizza(risolviRegione(regPill).slug) === normSlug) {
+              pill.setAttribute('aria-current', 'page');
+            } else {
+              pill.removeAttribute('aria-current');
+            }
+          });
+
+          document.querySelectorAll('.region-shape').forEach((shape) => {
+            const isSel = shape.dataset.regNorm === normSlug;
+            shape.classList.toggle('is-active', isSel);
+            shape.setAttribute('aria-pressed', String(isSel));
+          });
+
+          if (pageTitle) pageTitle.textContent = `Archivio Enti Culturali ${regObj.label} | Lcspiemonte`;
+          if (heroTitle) {
+            const k = document.createElement('span');
+            k.className = 'kw';
+            k.textContent = regObj.label;
+            heroTitle.replaceChildren('Enti culturali in ', k);
+          }
+        }
+
+        function selezionaRegione(valore, { scrollToResults = false, updateUrl = true } = {}) {
+          regioneAttiva = risolviRegione(valore);
+          if (updateUrl) {
+            const nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set('regione', regioneAttiva.slug);
+            window.history.replaceState({ regione: regioneAttiva.slug }, '', nextUrl.toString());
+          }
+          aggiornaStatoUI(regioneAttiva);
+          renderizzatore();
+
+          if (scrollToResults) {
+            const target = document.getElementById('sec-cooperative') || document.getElementById('results-count');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+
+        document.querySelectorAll('.region-pill').forEach((pill) => {
+          pill.addEventListener('click', (e) => {
+            e.preventDefault();
+            const reg = pill.getAttribute('data-reg');
+            if (reg) selezionaRegione(reg, { scrollToResults: false, updateUrl: true });
+          });
+        });
 
         function renderizzatore() {
-            const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-            const dati = typeof databaseCulturale !== 'undefined' && Array.isArray(databaseCulturale) ? databaseCulturale : [];
+          const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+          const normReg = normalizza(regioneAttiva.slug);
 
-            const containers = {
-                'cooperative': document.getElementById('grid-cooperative'),
-                'servizi': document.getElementById('grid-servizi'),
-                'fondazioni': document.getElementById('grid-fondazioni'),
-                'accademie': document.getElementById('container-accademie'),
-                'orientamento': document.getElementById('grid-orientamento')
-            };
+          const containers = {
+            cooperative: document.getElementById('grid-cooperative'),
+            servizi: document.getElementById('grid-servizi'),
+            fondazioni: document.getElementById('grid-fondazioni'),
+            accademie: document.getElementById('container-accademie'),
+            orientamento: document.getElementById('grid-orientamento')
+          };
 
-            Object.values(containers).forEach(c => { if(c) c.innerHTML = ''; });
+          Object.values(containers).forEach((c) => { if (c) c.innerHTML = ''; });
 
-            let totalVisible = 0;
+          let totalVisible = 0;
+          let coopVisible = 0;
 
-            const entiFiltrati = dati.filter(ente => {
-                const matchRegione = (ente.regioni || []).some(r => normalizza(r) === regioneNormalizzata);
-                
-                const matchQuery = query === '' || 
-                                   (ente.nome && ente.nome.toLowerCase().includes(query)) || 
-                                   (ente.focus && ente.focus.toLowerCase().includes(query)) ||
-                                   (ente.province && ente.province.some(p => p.toLowerCase().includes(query))) ||
-                                   (ente.email && ente.email.toLowerCase().includes(query)) ||
-                                   (ente.contatti && ente.contatti.toLowerCase().includes(query));
-                                   
-                return matchRegione && matchQuery;
-            });
+          const entiFiltrati = dati.filter((ente) => {
+            const matchRegione = (ente.regioni || []).some((r) => normalizza(risolviRegione(r).slug) === normReg);
+            const matchQuery = query === '' ||
+              (ente.nome && ente.nome.toLowerCase().includes(query)) ||
+              (ente.focus && ente.focus.toLowerCase().includes(query)) ||
+              (ente.province && ente.province.some((p) => p.toLowerCase().includes(query))) ||
+              (ente.email && ente.email.toLowerCase().includes(query)) ||
+              (ente.contatti && ente.contatti.toLowerCase().includes(query));
+            return matchRegione && matchQuery;
+          });
 
-            const sezioniDOM = {
-                'cooperative': document.getElementById('sec-cooperative'),
-                'servizi': document.getElementById('sec-servizi'),
-                'fondazioni': document.getElementById('sec-fondazioni'),
-                'accademie': document.getElementById('sec-accademie'),
-                'orientamento': document.getElementById('sec-orientamento')
-            };
+          const sezioniDOM = {
+            cooperative: document.getElementById('sec-cooperative'),
+            servizi: document.getElementById('sec-servizi'),
+            fondazioni: document.getElementById('sec-fondazioni'),
+            accademie: document.getElementById('sec-accademie'),
+            orientamento: document.getElementById('sec-orientamento')
+          };
 
-            let contatoriSezione = { cooperative: 0, servizi: 0, fondazioni: 0, accademie: 0, orientamento: 0 };
+          const contatoriSezione = { cooperative: 0, servizi: 0, fondazioni: 0, accademie: 0, orientamento: 0 };
 
-            entiFiltrati.forEach(ente => {
-                totalVisible++;
-                if (contatoriSezione[ente.categoria] !== undefined) {
-                    contatoriSezione[ente.categoria]++;
-                }
+          entiFiltrati.forEach((ente) => {
+            totalVisible++;
+            if (ente.categoria === 'cooperative') coopVisible++;
+            if (contatoriSezione[ente.categoria] !== undefined) contatoriSezione[ente.categoria]++;
 
-                const testoLink = ente.testoBtn || 'Sito Ufficiale';
-                const labelLink = `${testoLink} — ${ente.nome}`;
+            const testoLink = ente.testoBtn || 'Sito Ufficiale';
+            const labelLink = `${testoLink} — ${ente.nome}`;
 
-                if (ente.categoria !== 'accademie') {
-                    const card = document.createElement('article');
-                    card.className = 'card';
-                    
-                    let pilloleHTML = '';
-                    if (ente.pillole && ente.pillole.length > 0) {
-                        pilloleHTML = '<div class="badge-container">' + ente.pillole.map(p => `<span class="pill pill-${p.tipo}">${p.testo}</span>`).join('') + '</div>';
-                    }
+            if (ente.categoria !== 'accademie') {
+              const card = document.createElement('article');
+              card.className = 'card';
 
-                    const contattoValore = ente.email || ente.contatti || '';
-                    const etichettaContatto = contattoValore.includes('@') ? 'Email' : 'Contatti';
+              let pilloleHTML = '';
+              if (ente.pillole && ente.pillole.length > 0) {
+                pilloleHTML = '<div class="badge-container">' +
+                  ente.pillole.map((p) => `<span class="pill pill-${p.tipo}">${p.testo}</span>`).join('') +
+                  '</div>';
+              }
 
-                    card.innerHTML = `
-                        <span class="badge-prov">${(ente.province || []).join('/')}</span>
-                        ${pilloleHTML}
-                        <h3 class="ente-nome">${ente.nome}</h3>
-                        ${ente.focus ? `<div class="info-label">Focus</div><p class="focus-text">${ente.focus}</p>` : ''}
-                        ${contattoValore ? `<div class="info-label">${etichettaContatto}</div><div class="info-content">${contattoValore}</div>` : ''}
-                        <a href="${ente.sito}" target="_blank" rel="noopener noreferrer" aria-label="${labelLink}" class="btn-site">${testoLink}</a>
-                    `;
-                    if (containers[ente.categoria]) {
-                        containers[ente.categoria].appendChild(card);
-                    }
-                } else {
-                    const item = document.createElement('article');
-                    item.className = 'accademia-item';
-                    item.innerHTML = `
-                        <div class="acc-letter" aria-hidden="true">${ente.lettera || 'A'}</div>
-                        <div class="acc-body">
-                            <h3 class="ente-nome">${ente.nome}</h3>
-                            ${ente.contatti ? `<div class="info-label">Contatti</div><div class="info-content">${ente.contatti}</div>` : ''}
-                            <a href="${ente.sito}" target="_blank" rel="noopener noreferrer" aria-label="Sito Istituzionale — ${ente.nome}" class="btn-site">Sito Istituzionale</a>
-                        </div>
-                    `;
-                    if (containers['accademie']) {
-                        containers['accademie'].appendChild(item);
-                    }
-                }
-            });
+              const contattoValore = ente.email || ente.contatti || '';
+              const etichettaContatto = contattoValore.includes('@') ? 'Email' : 'Contatti';
 
-            Object.keys(sezioniDOM).forEach(cat => {
-                if(sezioniDOM[cat]) {
-                    sezioniDOM[cat].style.display = contatoriSezione[cat] > 0 ? 'block' : 'none';
-                }
-            });
-
-            if (resultsCount) {
-                resultsCount.textContent = `${totalVisible} ${totalVisible === 1 ? 'ente trovato' : 'enti trovati'} per ${nomeRegioneFormattato}`;
+              card.innerHTML = `
+                <span class="badge-prov">${(ente.province || []).join('/')}</span>
+                ${pilloleHTML}
+                <h3 class="ente-nome">${ente.nome}</h3>
+                ${ente.focus ? `<div class="info-label">Focus</div><p class="focus-text">${ente.focus}</p>` : ''}
+                ${contattoValore ? `<div class="info-label">${etichettaContatto}</div><div class="info-content">${contattoValore}</div>` : ''}
+                <a href="${ente.sito}" target="_blank" rel="noopener noreferrer" aria-label="${labelLink}" class="btn-site">${testoLink}</a>
+              `;
+              if (containers[ente.categoria]) containers[ente.categoria].appendChild(card);
+            } else {
+              const item = document.createElement('article');
+              item.className = 'accademia-item';
+              item.innerHTML = `
+                <div class="acc-letter" aria-hidden="true">${ente.lettera || 'A'}</div>
+                <div class="acc-body">
+                  <h3 class="ente-nome">${ente.nome}</h3>
+                  ${ente.contatti ? `<div class="info-label">Contatti</div><div class="info-content">${ente.contatti}</div>` : ''}
+                  <a href="${ente.sito}" target="_blank" rel="noopener noreferrer" aria-label="Sito Istituzionale — ${ente.nome}" class="btn-site">Sito Istituzionale</a>
+                </div>
+              `;
+              if (containers.accademie) containers.accademie.appendChild(item);
             }
+          });
 
-            if (emptyState) {
-                emptyState.style.display = totalVisible === 0 ? 'block' : 'none';
+          Object.keys(sezioniDOM).forEach((cat) => {
+            if (sezioniDOM[cat]) sezioniDOM[cat].style.display = contatoriSezione[cat] > 0 ? 'block' : 'none';
+          });
+
+          if (resultsCount) {
+            resultsCount.textContent = `${totalVisible} ${totalVisible === 1 ? 'ente trovato' : 'enti trovati'} (${coopVisible} ${coopVisible === 1 ? 'cooperativa' : 'cooperative'}) per ${regioneAttiva.label}`;
+          }
+          if (emptyState) {
+            emptyState.style.display = totalVisible === 0 ? 'block' : 'none';
+          }
+        }
+
+        async function initMappaItalia() {
+          const svgEl = document.getElementById('italia-map-svg');
+          if (!svgEl || typeof d3 === 'undefined' || typeof topojson === 'undefined') {
+            if (mapStatus) mapStatus.textContent = 'Mappa non disponibile: usa i pulsanti regione qui sopra.';
+            return;
+          }
+
+          const sources = [
+            'https://cdn.jsdelivr.net/npm/italy-atlas@1/regions-topo.json',
+            'https://raw.githubusercontent.com/openpolis/geojson-italy/master/topojson/limits_IT_regions.topo.json'
+          ];
+
+          const counts = contaEntiPerRegione();
+          let geojson = null;
+
+          for (const url of sources) {
+            try {
+              const res = await fetch(url);
+              if (!res.ok) continue;
+              const topo = await res.json();
+              const objKey = Object.keys(topo.objects || {})[0];
+              if (!objKey) continue;
+              geojson = topojson.feature(topo, topo.objects[objKey]);
+              break;
+            } catch (_) {
+              // Prova sorgente successiva
             }
+          }
+
+          if (!geojson || !geojson.features?.length) {
+            if (mapStatus) mapStatus.textContent = 'Impossibile caricare i confini geografici da rete. Puoi comunque filtrare tramite i pill sopra.';
+            return;
+          }
+
+          const svg = d3.select(svgEl);
+          svg.selectAll('*').remove();
+
+          const projection = d3.geoMercator().fitSize([580, 660], geojson);
+          const pathGen = d3.geoPath().projection(projection);
+          const g = svg.append('g').attr('transform', 'translate(10, 10)');
+
+          const showTooltip = (event, nome, info) => {
+            tooltip.innerHTML = `<strong>${nome}</strong><br>${info.cooperative} cooperative · ${info.total} enti totali`;
+            tooltip.classList.add('is-visible');
+            moveTooltip(event);
+          };
+          const moveTooltip = (event) => {
+            tooltip.style.left = `${event.clientX + 14}px`;
+            tooltip.style.top = `${event.clientY + 14}px`;
+          };
+          const hideTooltip = () => tooltip.classList.remove('is-visible');
+
+          g.selectAll('path')
+            .data(geojson.features)
+            .join('path')
+            .attr('d', pathGen)
+            .attr('class', (d) => {
+              const rawNome = d.properties?.reg_name || d.properties?.DEN_REG || d.properties?.name || 'Regione';
+              const regObj = risolviRegione(rawNome);
+              const norm = normalizza(regObj.slug);
+              const info = counts.get(norm) || { total: 0, cooperative: 0 };
+              return `region-shape${info.total > 0 ? ' has-entities' : ''}${norm === normalizza(regioneAttiva.slug) ? ' is-active' : ''}`;
+            })
+            .attr('tabindex', 0)
+            .attr('role', 'button')
+            .attr('aria-pressed', (d) => {
+              const rawNome = d.properties?.reg_name || d.properties?.DEN_REG || d.properties?.name || '';
+              return String(normalizza(risolviRegione(rawNome).slug) === normalizza(regioneAttiva.slug));
+            })
+            .each(function (d) {
+              const rawNome = d.properties?.reg_name || d.properties?.DEN_REG || d.properties?.name || 'Regione';
+              const regObj = risolviRegione(rawNome);
+              const norm = normalizza(regObj.slug);
+              const info = counts.get(norm) || { total: 0, cooperative: 0 };
+              this.dataset.regNorm = norm;
+              this.dataset.regSlug = regObj.slug;
+              this.dataset.regNome = regObj.label;
+              this.setAttribute('aria-label', `${regObj.label}: ${info.cooperative} cooperative, ${info.total} enti`);
+            })
+            .on('mouseenter', function (event) {
+              const info = counts.get(this.dataset.regNorm) || { total: 0, cooperative: 0 };
+              showTooltip(event, this.dataset.regNome, info);
+            })
+            .on('mousemove', moveTooltip)
+            .on('mouseleave', hideTooltip)
+            .on('click', function () {
+              selezionaRegione(this.dataset.regSlug, { scrollToResults: true, updateUrl: true });
+            })
+            .on('keydown', function (event) {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                this.click();
+              }
+            });
+
+          if (mapStatus) {
+            mapStatus.textContent = 'Mappa pronta: clicca su una regione per visualizzarne cooperative ed enti.';
+          }
         }
 
         if (searchInput) {
-            searchInput.addEventListener('input', renderizzatore);
+          searchInput.addEventListener('input', renderizzatore);
         }
+
+        aggiornaStatoUI(regioneAttiva);
         renderizzatore();
+        initMappaItalia();
       });
     </script>
 </body>
