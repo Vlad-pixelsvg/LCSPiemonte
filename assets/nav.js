@@ -4,11 +4,40 @@ var me=document.currentScript,base=new URL('../',me.src);
 if(!document.querySelector('link[href$="assets/design-system.css"]')){
  var l=document.createElement('link');l.rel='stylesheet';l.href=new URL('assets/design-system.css',base).href;document.head.appendChild(l);
 }
-var items=[['index.html','Home'],['biblioteca.html','Biblioteca'],['archivio.html','Archivio'],['museo.html','Museo'],['digital.html','Digital'],['database/index.html','Database'],['enti-istruzione/index.html','Formazione'],['sitografia.html','Sitografia'],['blog/index.html','Blog'],['team/team.html','Team']];
+var items=[
+  ['index.html','Home'],
+  ['biblioteca.html','Biblioteca'],
+  ['archivio.html','Archivio'],
+  ['museo.html','Museo'],
+  ['digital.html','Digital'],
+  ['database/index.html','Database'],
+  {
+    label:'Formazione',
+    dir:'enti-istruzione',
+    children:[
+      ['enti-istruzione/universita.html','Università'],
+      ['enti-istruzione/index.html','Competenze']
+    ]
+  },
+  ['sitografia.html','Sitografia'],
+  ['blog/index.html','Blog'],
+  ['team/team.html','Team']
+];
 // /x, /x/, /x.html e /x/index.html sono equivalenti
 function norm(p){return p.replace(/\/index(\.html)?$/,'/').replace(/\.html$/,'').replace(/\/+$/,'');}
 var here=norm(location.pathname),root=norm(base.pathname);
-var links=items.map(function(i){
+var links=items.map(function(i,idx){
+ if(typeof i==='object'&&i.children){
+  var subHtml=i.children.map(function(ch){
+   var u=new URL(ch[0],base),p=norm(u.pathname),cur='';
+   if(p===here)cur=' aria-current="page"';
+   return '<li><a href="'+u.href+'"'+cur+'>'+ch[1]+'</a></li>';
+  }).join('');
+  var inDir=here===norm(new URL(i.dir+'/',base).pathname)||here.indexOf(norm(new URL(i.dir+'/',base).pathname)+'/')===0;
+  var parentCur=inDir?' aria-current="true"':'';
+  var ddId='lcs-dd-'+idx;
+  return '<li class="lcs-dd"><button type="button" class="lcs-dd-btn" aria-expanded="false" aria-controls="'+ddId+'"'+parentCur+'>'+i.label+'</button><ul id="'+ddId+'" class="lcs-dd-menu">'+subHtml+'</ul></li>';
+ }
  var u=new URL(i[0],base),p=norm(u.pathname),cur='';
  var dir=i[0]==='team.html'?root+'/persone':(/\/index\.html$/.test(i[0])?p:'');
  if(p===here)cur=' aria-current="page"';else if(dir&&here.indexOf(dir+'/')===0)cur=' aria-current="true"';
@@ -18,5 +47,32 @@ me.insertAdjacentHTML('beforebegin','<header class="lcs-h"><nav aria-label="Navi
 var b=document.getElementById('lcs-btn'),m=document.getElementById('lcs-menu');
 function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);}
 b.addEventListener('click',function(){set(!m.classList.contains('open'));});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus();}});
+
+var dds=m.querySelectorAll('.lcs-dd');
+function closeAllDd(except){
+ dds.forEach(function(dd){
+  if(dd===except)return;
+  dd.classList.remove('open');
+  var btn=dd.querySelector('.lcs-dd-btn');
+  if(btn)btn.setAttribute('aria-expanded','false');
+ });
+}
+dds.forEach(function(dd){
+ var btn=dd.querySelector('.lcs-dd-btn');
+ btn.addEventListener('click',function(e){
+  e.stopPropagation();
+  var open=!dd.classList.contains('open');
+  closeAllDd(open?dd:null);
+  dd.classList.toggle('open',open);
+  btn.setAttribute('aria-expanded',open);
+ });
+});
+document.addEventListener('click',function(e){if(!e.target.closest('.lcs-dd'))closeAllDd(null);});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){
+  var openDd=m.querySelector('.lcs-dd.open');
+  if(openDd){closeAllDd(null);openDd.querySelector('.lcs-dd-btn').focus();return;}
+  if(m.classList.contains('open')){set(false);b.focus();}
+ }
+});
 })();
