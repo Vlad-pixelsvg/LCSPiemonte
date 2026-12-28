@@ -27,9 +27,9 @@ export const TEAM_MEMBERS = [
     name: "Comollo Ilaria",
     group: "ricercatori",
     role: "Bibliotecaria dell'infanzia",
-    shortRole: "Educatrice dell'arte · Valorizzazione, comunicazione e catalogazione fotografica/moderna",
+    shortRole: "Educatrice dell'arte · Valorizzazione e comunicazione del patrimonio artistico · Catalogazione dei beni fotografici e dei beni librari moderni",
     bio: "Unisce servizi per l'infanzia, educazione all'arte, valorizzazione e comunicazione del patrimonio con la catalogazione di beni fotografici e beni librari moderni.",
-    scope: "Mediazione culturale, comunicazione del patrimonio, fondi fotografici e moderni",
+    scope: "Mediazione culturale, comunicazione del patrimonio, fondi fotografici e  librari moderni",
     status: "Attivo",
     channels: {
       concorsi: 65,
