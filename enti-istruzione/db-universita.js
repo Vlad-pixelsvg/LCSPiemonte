@@ -15,6 +15,30 @@ const databaseUniversita = [
     "fonte": "GuidaLaurea (MUR 14/12/2026)",
     "sito": "https://www.guidalaurea.it/classi-di-laurea/l-1-beni-culturali/"
   },
+ {
+    "ateneo": "Accademia Albertina di Belle Arti di Torino",
+    "citta": "Torino",
+    "provincia": "TO",
+    "regioni": ["piemonte"],
+    "livello": "afam",
+    "classe": "Diploma I liv. (AFAM)",
+    "corso": "Comunicazione e valorizzazione del patrimonio artistico contemporaneo",
+    "focus": "Triennio AFAM (Dipartimento di Comunicazione e Didattica dell'Arte): fruizione, divulgazione, curatela e allestimento del contemporaneo; accesso con diploma secondario ed esame di ammissione.",
+    "fonte": "Accademia Albertina (scheda ufficiale)",
+    "sito": "https://albertina-academy.it/scuola/comunicazione-e-valorizzazione-del-patrimonio-artistico-contemporaneo/"
+  },
+  {
+    "ateneo": "Accademia Albertina di Belle Arti di Torino",
+    "citta": "Torino",
+    "provincia": "TO",
+    "regioni": ["piemonte"],
+    "livello": "afam",
+    "classe": "Diploma II liv. (AFAM)",
+    "corso": "Comunicazione e valorizzazione del patrimonio artistico contemporaneo",
+    "focus": "Biennio AFAM: critica, pratiche curatoriali, management e sistemi dell'arte contemporanea; accesso diretto da I livello Albertina o selezione/colloquio (eventuali debiti fino a 30 CFU).",
+    "fonte": "Accademia Albertina (scheda ufficiale)",
+    "sito": "https://albertina-academy.it/scuola/comunicazione-e-valorizzazione-del-patrimonio-artistico-contemporaneo/"
+  }
   {
     "ateneo": "Università di Torino",
     "citta": "Torino",
