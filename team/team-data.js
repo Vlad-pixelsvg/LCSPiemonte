@@ -60,8 +60,8 @@ export const TEAM_MEMBERS = [
     group: "ricercatori",
     role: "Bibliotecaria storica",
     shortRole: "Storica antichista (romanista imperialista) · Catalogatrice di beni librari moderni",
-    bio: "Affianca la ricerca storica antichista in ambito romano imperiale alla biblioteconomia storica e alla catalogazione di beni librari moderni.",
-    scope: "Storia romana imperiale, fondi storici, catalogazione libraria moderna",
+    bio: "Affianca le conoscenze storiche per la conservazione e la valorizzazione dei beni librari antichi, storici e moderni",
+    scope: "Storia, fondi storici, catalogazione libraria",
     status: "Attivo",
     channels: {
       concorsi: 85,
