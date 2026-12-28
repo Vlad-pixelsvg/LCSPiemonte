@@ -23,7 +23,7 @@ export const TEAM_MEMBERS = [
   },
 
   {
-    id: "lcs-04",
+    id: "lcs-02",
     name: "Comollo Ilaria",
     group: "ricercatori",
     role: "Bibliotecaria dell'infanzia",
@@ -39,7 +39,7 @@ export const TEAM_MEMBERS = [
     }
   },
   {
-    id: "lcs-05",
+    id: "lcs-03",
     name: "Giusy Augello",
     group: "ricercatori",
     role: "Bibliotecaria dell'infanzia",
@@ -55,7 +55,7 @@ export const TEAM_MEMBERS = [
     }
   },
   {
-    id: "lcs-06",
+    id: "lcs-04",
     name: "Sosso Jessica",
     group: "ricercatori",
     role: "Bibliotecaria storica",
@@ -69,5 +69,22 @@ export const TEAM_MEMBERS = [
       fondazioni: 75,
       enti: 80
     }
+    },
+   {
+    id: "lcs-05",
+    name: "Stefano De Luca ",
+    group: "ricercatori",
+    role: "Bibliotecario della comunità",
+    shortRole: "Information literacy, reference",
+    bio: "Lavora su percorsi alternativi ed educativi per valorizzare la biblioteca mettendo al centro l'utente ",
+    scope: "Information literacy, educazione, valorizzazione della biblioteca, comunità",
+    status: "Attivo",
+    channels: {
+      concorsi: 70,
+      cooperative: 80,
+      fondazioni: 65,
+      enti: 75
+    }
+  },
   }
 ];
