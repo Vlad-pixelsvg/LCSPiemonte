@@ -24,19 +24,21 @@ var items=[
   ['team/team.html','Team']
 ];
 // /x, /x/, /x.html e /x/index.html sono equivalenti
-function norm(p){return p.replace(/\/index(\.html)?$/,'/').replace(/\.html$/,'').replace(/\/+$/,'');}
+function norm(p){return p.replace(/\/index(\.html)?$/,'/').replace(/\.html$/,'').replace(/\/+$/,'')||'/';}
 var here=norm(location.pathname),root=norm(base.pathname);
 var links=items.map(function(i,idx){
  if(typeof i==='object'&&i.children){
+  var hasActiveChild=false;
   var subHtml=i.children.map(function(ch){
    var u=new URL(ch[0],base),p=norm(u.pathname),cur='';
-   if(p===here)cur=' aria-current="page"';
+   if(p===here){cur=' aria-current="page"';hasActiveChild=true;}
    return '<li><a href="'+u.href+'"'+cur+'>'+ch[1]+'</a></li>';
   }).join('');
-  var inDir=here===norm(new URL(i.dir+'/',base).pathname)||here.indexOf(norm(new URL(i.dir+'/',base).pathname)+'/')===0;
+  var dirPath=norm(new URL(i.dir+'/',base).pathname);
+  var inDir=hasActiveChild||here===dirPath||here.indexOf(dirPath+'/')===0;
   var parentCur=inDir?' aria-current="true"':'';
   var ddId='lcs-dd-'+idx;
-  return '<li class="lcs-dd"><button type="button" class="lcs-dd-btn" aria-expanded="false" aria-controls="'+ddId+'"'+parentCur+'>'+i.label+'</button><ul id="'+ddId+'" class="lcs-dd-menu">'+subHtml+'</ul></li>';
+  return '<li class="lcs-dd'+(inDir?' is-active':'')+'"><button type="button" class="lcs-dd-btn" aria-expanded="false" aria-controls="'+ddId+'"'+parentCur+'>'+i.label+'</button><ul id="'+ddId+'" class="lcs-dd-menu">'+subHtml+'</ul></li>';
  }
  var u=new URL(i[0],base),p=norm(u.pathname),cur='';
  var dir=i[0]==='team.html'?root+'/persone':(/\/index\.html$/.test(i[0])?p:'');
