@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Università e Corsi MAB | Lcspiemonte</title>
+  <meta name="description" content="Mappa interattiva e database dei corsi universitari in Italia per biblioteche, archivi, musei e beni culturali (L-1, LM-5, LM-89, LM-2).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vlad-pixelsvg.github.io/LCSPiemonte/enti-istruzione/universita.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='26' fill='%231B242B'/><g transform='translate(0 6)'><rect x='10' y='8' width='76' height='18' rx='9' fill='%234A9AA3'/><rect x='24' y='32' width='86' height='18' rx='9' fill='%23D4552A'/><rect x='10' y='56' width='70' height='18' rx='9' fill='%23DC9632'/><rect x='34' y='80' width='76' height='18' rx='9' fill='%23F4F6F5'/></g></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
+  <link rel="stylesheet" href="../assets/design-system.css">
+  <style>
+    :root {
+      --bg-pure: #F4F6F5;
+      --bg-card: #FFFFFF;
+      --text-main: #1B242B;
+      --text-muted: #55636B;
+      --line: rgba(27,36,43,.14);
+      --accent: #17525A;
+      --focus-ring: #17525A;
+      --radius: 14px;
+      color-scheme: light;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg-pure); color: var(--text-main); font-family: 'Lexend', system-ui, -apple-system, 'Segoe UI', sans-serif; line-height: 1.6; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+    .container-custom { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .bars { display: grid; gap: 6px; width: 180px; margin: 0 auto 24px; }
+    .bars i { display: block; height: 9px; border-radius: 9px; }
+    .map-panel { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin: 0 auto 24px; max-width: 860px; box-shadow: 0 4px 18px rgba(27,36,43,0.04); }
+    .map-stage { position: relative; width: 100%; min-height: 360px; display: flex; align-items: center; justify-content: center; background: #F9FBFA; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; }
+    #italia-map-svg { width: 100%; height: auto; max-height: 460px; display: block; }
+    .region-shape { fill: #E4EAE8; stroke: #1B242B; stroke-width: 0.8; cursor: pointer; transition: fill 0.16s ease; }
+    .region-shape.has-entities { fill: #CFE2E4; }
+    .region-shape:hover, .region-shape:focus-visible { fill: #DC9632; outline: none; }
+    .region-shape.is-active { fill: #17525A; stroke: #1B242B; stroke-width: 1.4; }
+    .map-swatch { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(27,36,43,.25); display: inline-block; }
+    .map-tooltip { position: fixed; pointer-events: none; z-index: 80; background: #1B242B; color: #F4F6F5; padding: 8px 12px; border-radius: 8px; font-size: 0.82rem; line-height: 1.35; box-shadow: 0 8px 24px rgba(27,36,43,0.22); opacity: 0; transition: opacity 0.12s ease; max-width: 260px; text-align: left; }
+    .map-tooltip.is-visible { opacity: 1; }
+    .region-pill { border: 2px solid var(--text-main); background: transparent; }
+    .region-pill[aria-current] { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .grid-entities { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+    .card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; position: relative; }
+    .badge-prov { position: absolute; top: 22px; right: 22px; font-size: 0.75rem; font-weight: 700; border: 1px solid rgba(27,36,43,.25); padding: 3px 8px; border-radius: 6px; }
+    .pill { display: inline-flex; align-items: center; font-size: 0.75rem; padding: 3px 10px; border-radius: 99px; border: 1px solid rgba(27,36,43,.25); font-weight: 600; }
+    .pill-l1 { border-color: rgba(23,82,90,.55); color: #17525A; }
+    .pill-lm5 { border-color: rgba(212,85,42,.55); color: #A63B18; }
+    .pill-lm89 { border-color: rgba(220,150,50,.7); color: #7C520B; }
+    .pill-telematica { border-color: rgba(74,154,163,.65); color: #17525A; }
+    .info-label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-top: 12px; }
+    .info-content { font-size: 0.92rem; margin-top: 2px; }
+    .btn-site { margin-top: auto; padding-top: 18px; color: var(--accent); font-weight: 700; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="lcs-skip">Vai al contenuto principale</a>
+  <script src="../assets/nav.js"></script><noscript><a href="../index.html">Home</a></noscript>
+
+  <main id="main-content" tabindex="-1" class="container-custom">
+    <div class="pt-14 pb-7 text-center">
+      <div class="bars" aria-hidden="true">
+        <i style="width:72%;background:#17525A"></i>
+        <i style="width:84%;margin-left:12%;background:#D4552A"></i>
+        <i style="width:64%;background:#DC9632"></i>
+        <i style="width:74%;margin-left:22%;background:#1B242B"></i>
+      </div>
+      <h1 id="hero-title" class="text-3xl sm:text-[2.75rem] font-bold tracking-[-0.03em] leading-tight mb-2">Università in <span class="kw">Piemonte</span></h1>
+      <p class="text-lg text-[#55636B] mb-6">Mappa dei corsi triennali (L-1) e magistrali (LM-5, LM-89 / LM-2) per biblioteche, archivi e musei</p>
+
+      <nav aria-label="Filtra per regione" class="flex flex-wrap justify-center gap-2 mb-6" id="region-pills"></nav>
+
+      <section aria-label="Mappa interattiva delle regioni italiane" class="map-panel">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3 text-left">
+          <h2 class="text-base font-bold">Seleziona una regione sulla mappa</h2>
+          <div class="flex flex-wrap gap-3 text-xs text-[#55636B]" aria-hidden="true">
+            <span class="inline-flex items-center gap-1.5"><i class="map-swatch" style="background:#17525A"></i>Selezionata</span>
+            <span class="inline-flex items-center gap-1.5"><i class="map-swatch" style="background:#CFE2E4"></i>Con corsi censiti</span>
+            <span class="inline-flex items-center gap-1.5"><i class="map-swatch" style="background:#E4EAE8"></i>Nessun corso censito</span>
+          </div>
+        </div>
+        <div class="map-stage">
+          <svg id="italia-map-svg" viewBox="0 0 600 680" role="img" aria-label="Mappa dell'Italia divisa in regioni cliccabili"></svg>
+        </div>
+        <p id="map-status" class="text-sm text-[#55636B] mt-2.5 text-left" role="status" aria-live="polite">Caricamento confini regionali...</p>
+      </section>
+
+      <div class="flex flex-wrap justify-center gap-2 mb-5" role="group" aria-label="Filtra per classe di laurea" id="level-filters">
+        <button type="button" data-level="tutti" class="px-4 py-2 rounded-full text-sm font-semibold border bg-[#17525A] text-white border-[#17525A]" aria-pressed="true">Tutti</button>
+        <button type="button" data-level="l1" class="px-4 py-2 rounded-full text-sm font-semibold border bg-white text-[#1B242B] border-[#1B242B]" aria-pressed="false">Triennale L-1</button>
+        <button type="button" data-level="lm5" class="px-4 py-2 rounded-full text-sm font-semibold border bg-white text-[#1B242B] border-[#1B242B]" aria-pressed="false">Magistrale LM-5</button>
+        <button type="button" data-level="lm89" class="px-4 py-2 rounded-full text-sm font-semibold border bg-white text-[#1B242B] border-[#1B242B]" aria-pressed="false">LM-89 / LM-2</button>
+        <button type="button" data-level="telematica" class="px-4 py-2 rounded-full text-sm font-semibold border bg-white text-[#1B242B] border-[#1B242B]" aria-pressed="false">Telematiche</button>
+      </div>
+
+      <div class="max-w-[520px] mx-auto">
+        <label for="hero-search" class="sr-only">Cerca ateneo, corso, classe o città</label>
+        <input type="search" id="hero-search" placeholder="Cerca ateneo, corso, LM-5, L-1, archivi..." class="w-full px-5 py-3.5 rounded-xl border-2 border-[#6B7A82] bg-white text-[#1B242B]">
+      </div>
+      <p id="results-count" class="mt-4 text-sm font-semibold text-[#55636B]" role="status" aria-live="polite"></p>
+    </div>
+
+    <p id="empty-state" class="text-center py-14 text-[#55636B] text-lg" hidden>Nessun corso corrisponde ai filtri o alla ricerca per questa regione.</p>
+
+    <section class="py-8" id="sec-l1"><h2 class="text-2xl font-bold mb-6">Triennale — Beni culturali (L-1)</h2><div id="grid-l1" class="grid-entities"></div></section>
+    <section class="py-8" id="sec-lm5"><h2 class="text-2xl font-bold mb-6">Magistrale — Archivistica e biblioteconomia (LM-5)</h2><div id="grid-lm5" class="grid-entities"></div></section>
+    <section class="py-8" id="sec-lm89"><h2 class="text-2xl font-bold mb-6">Magistrale — Storia dell'arte e musei (LM-89 / LM-2)</h2><div id="grid-lm89" class="grid-entities"></div></section>
+    <section class="py-8" id="sec-telematica"><h2 class="text-2xl font-bold mb-6">Università telematiche</h2><div id="grid-telematica" class="grid-entities"></div></section>
+
+    <aside class="my-10 p-5 rounded-xl border border-[#1B242B]/15 bg-white text-sm text-[#55636B]">
+      <strong>Nota sulla completezza:</strong> l'elenco deriva da tabelle parziali e non include tutti i 45 corsi L-1 né tutti i 43 corsi LM-89/LM-2 attivi a livello nazionale; include invece l'elenco completo dei corsi LM-5 segnalati per il 2026/27 (con nota su Bergamo in doppia classe LM-5/LM-92).
+    </aside>
+  </main>
+
+  <div id="map-tooltip" class="map-tooltip" role="tooltip"></div>
+
+  <footer class="py-12 mt-16 text-center text-sm lcs-dark" style="background:#1B242B;color:#F4F6F5">
+    <p>Database Università &amp; Corsi MAB &copy; 2026 — Lcspiemonte</p>
+    <p class="mt-2">Per segnalazioni: <a href="mailto:gabriel.corcodel04@gmail.com" class="font-semibold underline rounded px-1">Invia email</a></p>
+  </footer>
+
+  <script src="db-universita.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const dati = (typeof databaseUniversita !== 'undefined' && Array.isArray(databaseUniversita))
+        ? databaseUniversita
+        : [];
+
+      const normalizza = (s) => String(s || '').toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[''`\s-]+/g, '');
+      const REGIONI_CANONICHE = {
+        valledaosta: { slug: 'valle-d-aosta', label: "Valle d'Aosta" },
+        valledaostavalleedaoste: { slug: 'valle-d-aosta', label: "Valle d'Aosta" },
+        trentinoaltoadige: { slug: 'trentino-alto-adige', label: 'Trentino-Alto Adige' },
+        trentinoaltoadigesudtirol: { slug: 'trentino-alto-adige', label: 'Trentino-Alto Adige' },
+        emiliaromagna: { slug: 'emilia-romagna', label: 'Emilia-Romagna' },
+        friuliveneziagiulia: { slug: 'friuli-venezia-giulia', label: 'Friuli-Venezia Giulia' }
+      };
+      const risolviRegione = (val) => {
+        const norm = normalizza(val);
+        if (REGIONI_CANONICHE[norm]) return REGIONI_CANONICHE[norm];
+        const base = String(val || '').split('/')[0].trim();
+        const slug = base.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’`]+/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'piemonte';
+        const label = base.replace(/[-_]+/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase()).replace(/\bD\b/g, 'd') || 'Piemonte';
+        return { slug, label };
+      };
+
+      const pillsQuick = ['piemonte', 'lombardia', 'veneto', 'emilia-romagna', 'toscana', 'lazio', 'campania', 'sicilia'];
+      const pillsBox = document.getElementById('region-pills');
+      pillsQuick.forEach((slug) => {
+        const r = risolviRegione(slug);
+        const a = document.createElement('a');
+        a.href = `?regione=${r.slug}`;
+        a.className = 'region-pill min-h-[44px] inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold';
+        a.dataset.reg = r.slug;
+        a.textContent = r.label;
+        a.addEventListener('click', (e) => { e.preventDefault(); selezionaRegione(r.slug, true); });
+        pillsBox.appendChild(a);
+      });
+
+      const params = new URLSearchParams(location.search);
+      let regioneAttiva = risolviRegione(params.get('regione') || 'piemonte');
+      let livelloAttivo = 'tutti';
+
+      const searchInput = document.getElementById('hero-search');
+      const tooltip = document.getElementById('map-tooltip');
+      const mapStatus = document.getElementById('map-status');
+
+      function contaPerRegione() {
+        const map = new Map();
+        dati.forEach((c) => {
+          const regs = Array.isArray(c.regioni) ? c.regioni : (c.regione ? [c.regione] : []);
+          regs.forEach((reg) => {
+            if (reg === 'tutte') return;
+            const k = normalizza(risolviRegione(reg).slug);
+            map.set(k, (map.get(k) || 0) + 1);
+          });
+        });
+        return map;
+      }
+
+      function cardHTML(c) {
+        const pillClass = c.livello === 'l1' ? 'pill-l1' : c.livello === 'lm5' ? 'pill-lm5' : c.livello === 'telematica' ? 'pill-telematica' : 'pill-lm89';
+        return `<article class="card">
+          <span class="badge-prov">${c.provincia}</span>
+          <div class="mb-3 pr-16"><span class="pill ${pillClass}">${c.classe}</span></div>
+          <h3 class="text-lg font-bold leading-snug mb-1">${c.corso}</h3>
+          <div class="text-sm font-semibold text-[#17525A]">${c.ateneo} — ${c.citta}</div>
+          <div class="info-label">Focus</div>
+          <p class="info-content text-[#55636B]">${c.focus}</p>
+          <div class="info-label">Fonte</div>
+          <div class="info-content">${c.fonte}</div>
+          <a href="${c.sito}" target="_blank" rel="noopener noreferrer" class="btn-site">Scheda / Fonte</a>
+        </article>`;
+      }
+
+      function render() {
+        const q = (searchInput.value || '').toLowerCase().trim();
+        const normReg = normalizza(regioneAttiva.slug);
+        const grids = {
+          l1: document.getElementById('grid-l1'),
+          lm5: document.getElementById('grid-lm5'),
+          lm89: document.getElementById('grid-lm89'),
+          telematica: document.getElementById('grid-telematica')
+        };
+        Object.values(grids).forEach((g) => { g.innerHTML = ''; });
+
+        const filtrati = dati.filter((c) => {
+          const regs = Array.isArray(c.regioni) ? c.regioni : (c.regione ? [c.regione] : []);
+          const matchLevel = livelloAttivo === 'tutti' || c.livello === livelloAttivo;
+          const matchReg = regs.includes('tutte')
+            ? (livelloAttivo === 'telematica' || q.length > 0)
+            : regs.some((r) => normalizza(risolviRegione(r).slug) === normReg);
+          const testo = [c.ateneo, c.citta, c.provincia, c.classe, c.corso, c.focus, c.fonte].join(' ').toLowerCase();
+          return matchLevel && matchReg && (!q || testo.includes(q));
+        });
+
+        const counts = { l1: 0, lm5: 0, lm89: 0, telematica: 0 };
+        filtrati.forEach((c) => {
+          if (grids[c.livello]) {
+            grids[c.livello].insertAdjacentHTML('beforeend', cardHTML(c));
+            counts[c.livello]++;
+          }
+        });
+
+        Object.keys(counts).forEach((k) => {
+          const sec = document.getElementById('sec-' + k);
+          if (sec) sec.style.display = counts[k] > 0 ? 'block' : 'none';
+        });
+
+        document.getElementById('empty-state').hidden = filtrati.length > 0;
+        document.getElementById('results-count').textContent = `${filtrati.length} ${filtrati.length === 1 ? 'corso trovato' : 'corsi trovati'} per ${regioneAttiva.label}`;
+      }
+
+      function aggiornaUI() {
+        const normSlug = normalizza(regioneAttiva.slug);
+        document.querySelectorAll('.region-pill').forEach((p) => {
+          if (normalizza(risolviRegione(p.dataset.reg).slug) === normSlug) p.setAttribute('aria-current', 'page');
+          else p.removeAttribute('aria-current');
+        });
+        document.querySelectorAll('.region-shape').forEach((s) => {
+          const sel = s.dataset.regNorm === normSlug;
+          s.classList.toggle('is-active', sel);
+          s.setAttribute('aria-pressed', String(sel));
+        });
+        document.getElementById('page-title').textContent = `Università ${regioneAttiva.label} | Lcspiemonte`;
+        const h1 = document.getElementById('hero-title');
+        const kw = document.createElement('span');
+        kw.className = 'kw';
+        kw.textContent = regioneAttiva.label;
+        h1.replaceChildren('Università in ', kw);
+      }
+
+      function selezionaRegione(val, updateUrl = true) {
+        regioneAttiva = risolviRegione(val);
+        if (updateUrl) {
+          const u = new URL(location.href);
+          u.searchParams.set('regione', regioneAttiva.slug);
+          history.replaceState({ regione: regioneAttiva.slug }, '', u.toString());
+        }
+        aggiornaUI();
+        render();
+      }
+
+      document.querySelectorAll('#level-filters button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          livelloAttivo = btn.dataset.level;
+          document.querySelectorAll('#level-filters button').forEach((b) => {
+            const on = b === btn;
+            b.className = 'px-4 py-2 rounded-full text-sm font-semibold border ' + (on ? 'bg-[#17525A] text-white border-[#17525A]' : 'bg-white text-[#1B242B] border-[#1B242B]');
+            b.setAttribute('aria-pressed', String(on));
+          });
+          render();
+        });
+      });
+
+      searchInput.addEventListener('input', render);
+
+      async function initMappa() {
+        const svgEl = document.getElementById('italia-map-svg');
+        if (!svgEl || typeof d3 === 'undefined' || typeof topojson === 'undefined') {
+          mapStatus.textContent = 'Mappa non disponibile: usa i pulsanti regione qui sopra.';
+          return;
+        }
+        const sources = [
+          'https://cdn.jsdelivr.net/npm/italy-atlas@1/regions-topo.json',
+          'https://raw.githubusercontent.com/openpolis/geojson-italy/master/topojson/limits_IT_regions.topo.json'
+        ];
+        const counts = contaPerRegione();
+        let geojson = null;
+        for (const url of sources) {
+          try {
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const topo = await res.json();
+            const key = Object.keys(topo.objects || {})[0];
+            if (!key) continue;
+            geojson = topojson.feature(topo, topo.objects[key]);
+            break;
+          } catch (_) {}
+        }
+        if (!geojson || !geojson.features?.length) {
+          mapStatus.textContent = 'Confini non caricati da rete: filtra tramite i pulsanti sopra.';
+          return;
+        }
+        const svg = d3.select(svgEl);
+        svg.selectAll('*').remove();
+        const proj = d3.geoMercator().fitSize([580, 660], geojson);
+        const pathGen = d3.geoPath().projection(proj);
+        const g = svg.append('g').attr('transform', 'translate(10, 10)');
+
+        g.selectAll('path')
+          .data(geojson.features)
+          .join('path')
+          .attr('d', pathGen)
+          .attr('class', (d) => {
+            const reg = risolviRegione(d.properties?.reg_name || d.properties?.DEN_REG || d.properties?.name || 'Regione');
+            const norm = normalizza(reg.slug);
+            const n = counts.get(norm) || 0;
+            return `region-shape${n > 0 ? ' has-entities' : ''}${norm === normalizza(regioneAttiva.slug) ? ' is-active' : ''}`;
+          })
+          .attr('tabindex', 0)
+          .attr('role', 'button')
+          .each(function (d) {
+            const reg = risolviRegione(d.properties?.reg_name || d.properties?.DEN_REG || d.properties?.name || 'Regione');
+            const norm = normalizza(reg.slug);
+            const n = counts.get(norm) || 0;
+            this.dataset.regNorm = norm;
+            this.dataset.regSlug = reg.slug;
+            this.dataset.regNome = reg.label;
+            this.setAttribute('aria-label', `${reg.label}: ${n} corsi censiti`);
+          })
+          .on('mouseenter', function (ev) {
+            const n = counts.get(this.dataset.regNorm) || 0;
+            tooltip.innerHTML = `<strong>${this.dataset.regNome}</strong><br>${n} corsi censiti nell'elenco`;
+            tooltip.classList.add('is-visible');
+            tooltip.style.left = `${ev.clientX + 14}px`;
+            tooltip.style.top = `${ev.clientY + 14}px`;
+          })
+          .on('mousemove', (ev) => {
+            tooltip.style.left = `${ev.clientX + 14}px`;
+            tooltip.style.top = `${ev.clientY + 14}px`;
+          })
+          .on('mouseleave', () => tooltip.classList.remove('is-visible'))
+          .on('click', function () { selezionaRegione(this.dataset.regSlug, true); })
+          .on('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); this.click(); }
+          });
+
+        mapStatus.textContent = 'Mappa pronta: clicca su una regione per filtrare i corsi.';
+      }
+
+      aggiornaUI();
+      render();
+      initMappa();
+    });
+  </script>
+</body>
+</html>
