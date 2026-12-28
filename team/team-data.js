@@ -69,8 +69,8 @@ export const TEAM_MEMBERS = [
       fondazioni: 75,
       enti: 80
     }
-    },
-   {
+  },
+  {
     id: "lcs-05",
     name: "Stefano De Luca ",
     group: "ricercatori",
@@ -86,5 +86,4 @@ export const TEAM_MEMBERS = [
       enti: 75
     }
   },
-  }
 ];
