@@ -1,4 +1,4 @@
-// Database corsi universitari MAB (L-1, LM-5, LM-89 / LM-2, Telematiche)
+// Database corsi universitari MAB (L-1, LM-5, LM-89 / LM-2, AFAM, Telematiche)
 // Aggiungi nuovi oggetti all'array databaseUniversita seguendo lo schema qui sotto.
 const databaseUniversita = [
   {
@@ -15,7 +15,7 @@ const databaseUniversita = [
     "fonte": "GuidaLaurea (MUR 14/12/2026)",
     "sito": "https://www.guidalaurea.it/classi-di-laurea/l-1-beni-culturali/"
   },
- {
+  {
     "ateneo": "Accademia Albertina di Belle Arti di Torino",
     "citta": "Torino",
     "provincia": "TO",
