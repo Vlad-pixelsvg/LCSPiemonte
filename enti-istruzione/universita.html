@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title id="page-title">Università e Corsi MAB | Lcspiemonte</title>
-  <meta name="description" content="Mappa interattiva e database dei corsi universitari in Italia per biblioteche, archivi, musei e beni culturali (L-1, LM-5, LM-89, LM-2).">
+  <meta name="description" content="Mappa interattiva e database dei corsi universitari in Italia per biblioteche, archivi, musei e beni culturali (L-1, LM-5, LM-89, LM-2, AFAM).">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://vlad-pixelsvg.github.io/LCSPiemonte/enti-istruzione/universita.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' rx='26' fill='%231B242B'/><g transform='translate(0 6)'><rect x='10' y='8' width='76' height='18' rx='9' fill='%234A9AA3'/><rect x='24' y='32' width='86' height='18' rx='9' fill='%23D4552A'/><rect x='10' y='56' width='70' height='18' rx='9' fill='%23DC9632'/><rect x='34' y='80' width='76' height='18' rx='9' fill='%23F4F6F5'/></g></svg>">
@@ -50,6 +50,7 @@
     .pill-l1 { border-color: rgba(23,82,90,.55); color: #17525A; }
     .pill-lm5 { border-color: rgba(212,85,42,.55); color: #A63B18; }
     .pill-lm89 { border-color: rgba(220,150,50,.7); color: #7C520B; }
+    .pill-afam { border-color: rgba(27,36,43,.55); color: #1B242B; }
     .pill-telematica { border-color: rgba(74,154,163,.65); color: #17525A; }
     .info-label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin-top: 12px; }
     .info-content { font-size: 0.92rem; margin-top: 2px; }
@@ -69,7 +70,7 @@
         <i style="width:74%;margin-left:22%;background:#1B242B"></i>
       </div>
       <h1 id="hero-title" class="text-3xl sm:text-[2.75rem] font-bold tracking-[-0.03em] leading-tight mb-2">Università in <span class="kw">Piemonte</span></h1>
-      <p class="text-lg text-[#55636B] mb-6">Mappa dei corsi triennali (L-1) e magistrali (LM-5, LM-89 / LM-2) per biblioteche, archivi e musei</p>
+      <p class="text-lg text-[#55636B] mb-6">Mappa dei corsi triennali (L-1), magistrali (LM-5, LM-89 / LM-2) e AFAM per biblioteche, archivi e musei</p>
 
       <nav aria-label="Filtra per regione" class="flex flex-wrap justify-center gap-2 mb-6" id="region-pills"></nav>
 
@@ -93,12 +94,13 @@
         <button type="button" data-level="l1" class="px-4 py-2 rounded-full text-sm font-semibold border bg-white text-[#1B242B] border-[#1B242B]" aria-pressed="false">Triennale L-1</button>
         <button type="button" data-level="lm5" class="px-4 py-2 rounded-full text-sm font-semibold border bg-white text-[#1B242B] border-[#1B242B]" aria-pressed="false">Magistrale LM-5</button>
         <button type="button" data-level="lm89" class="px-4 py-2 rounded-full text-sm font-semibold border bg-white text-[#1B242B] border-[#1B242B]" aria-pressed="false">LM-89 / LM-2</button>
+        <button type="button" data-level="afam" class="px-4 py-2 rounded-full text-sm font-semibold border bg-white text-[#1B242B] border-[#1B242B]" aria-pressed="false">AFAM / Accademie</button>
         <button type="button" data-level="telematica" class="px-4 py-2 rounded-full text-sm font-semibold border bg-white text-[#1B242B] border-[#1B242B]" aria-pressed="false">Telematiche</button>
       </div>
 
       <div class="max-w-[520px] mx-auto">
         <label for="hero-search" class="sr-only">Cerca ateneo, corso, classe o città</label>
-        <input type="search" id="hero-search" placeholder="Cerca ateneo, corso, LM-5, L-1, archivi..." class="w-full px-5 py-3.5 rounded-xl border-2 border-[#6B7A82] bg-white text-[#1B242B]">
+        <input type="search" id="hero-search" placeholder="Cerca ateneo, corso, LM-5, L-1, AFAM, archivi..." class="w-full px-5 py-3.5 rounded-xl border-2 border-[#6B7A82] bg-white text-[#1B242B]">
       </div>
       <p id="results-count" class="mt-4 text-sm font-semibold text-[#55636B]" role="status" aria-live="polite"></p>
     </div>
@@ -108,6 +110,7 @@
     <section class="py-8" id="sec-l1"><h2 class="text-2xl font-bold mb-6">Triennale — Beni culturali (L-1)</h2><div id="grid-l1" class="grid-entities"></div></section>
     <section class="py-8" id="sec-lm5"><h2 class="text-2xl font-bold mb-6">Magistrale — Archivistica e biblioteconomia (LM-5)</h2><div id="grid-lm5" class="grid-entities"></div></section>
     <section class="py-8" id="sec-lm89"><h2 class="text-2xl font-bold mb-6">Magistrale — Storia dell'arte e musei (LM-89 / LM-2)</h2><div id="grid-lm89" class="grid-entities"></div></section>
+    <section class="py-8" id="sec-afam"><h2 class="text-2xl font-bold mb-6">Alta Formazione Artistica — Accademie (AFAM)</h2><div id="grid-afam" class="grid-entities"></div></section>
     <section class="py-8" id="sec-telematica"><h2 class="text-2xl font-bold mb-6">Università telematiche</h2><div id="grid-telematica" class="grid-entities"></div></section>
 
     <aside class="my-10 p-5 rounded-xl border border-[#1B242B]/15 bg-white text-sm text-[#55636B]">
@@ -182,7 +185,11 @@
       }
 
       function cardHTML(c) {
-        const pillClass = c.livello === 'l1' ? 'pill-l1' : c.livello === 'lm5' ? 'pill-lm5' : c.livello === 'telematica' ? 'pill-telematica' : 'pill-lm89';
+        const pillClass = c.livello === 'l1' ? 'pill-l1'
+          : c.livello === 'lm5' ? 'pill-lm5'
+          : c.livello === 'telematica' ? 'pill-telematica'
+          : c.livello === 'afam' ? 'pill-afam'
+          : 'pill-lm89';
         return `<article class="card">
           <span class="badge-prov">${c.provincia}</span>
           <div class="mb-3 pr-16"><span class="pill ${pillClass}">${c.classe}</span></div>
@@ -203,6 +210,7 @@
           l1: document.getElementById('grid-l1'),
           lm5: document.getElementById('grid-lm5'),
           lm89: document.getElementById('grid-lm89'),
+          afam: document.getElementById('grid-afam'),
           telematica: document.getElementById('grid-telematica')
         };
         Object.values(grids).forEach((g) => { g.innerHTML = ''; });
@@ -217,7 +225,7 @@
           return matchLevel && matchReg && (!q || testo.includes(q));
         });
 
-        const counts = { l1: 0, lm5: 0, lm89: 0, telematica: 0 };
+        const counts = { l1: 0, lm5: 0, lm89: 0, afam: 0, telematica: 0 };
         filtrati.forEach((c) => {
           if (grids[c.livello]) {
             grids[c.livello].insertAdjacentHTML('beforeend', cardHTML(c));
