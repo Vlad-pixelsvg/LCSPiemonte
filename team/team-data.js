@@ -86,4 +86,20 @@ export const TEAM_MEMBERS = [
       enti: 75
     }
   },
+   {
+    id: "lcs-05",
+    name: "Irene Ferro ",
+    group: "ricercatori",
+    role: "Operatrice museale",
+    shortRole: "Valorizzazione e comunicazione del patrimonio",
+    bio: "Lavora su percorsi alternativi ed educativi per valorizzare la biblioteca mettendo al centro l'utente ",
+    scope: "Information literacy, educazione, valorizzazione delle collezioni",
+    status: "Attivo",
+    channels: {
+      concorsi: 70,
+      cooperative: 80,
+      fondazioni: 65,
+      enti: 75
+    }
+  },
 ];
