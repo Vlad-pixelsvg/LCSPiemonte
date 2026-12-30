@@ -21,7 +21,6 @@ export const TEAM_MEMBERS = [
       enti: 85
     }
   },
-
   {
     id: "lcs-02",
     name: "Comollo Ilaria",
@@ -29,7 +28,7 @@ export const TEAM_MEMBERS = [
     role: "Bibliotecaria dell'infanzia",
     shortRole: "Educatrice dell'arte · Valorizzazione e comunicazione del patrimonio artistico · Catalogazione dei beni fotografici e dei beni librari moderni",
     bio: "Unisce servizi per l'infanzia, educazione all'arte, valorizzazione e comunicazione del patrimonio con la catalogazione di beni fotografici e beni librari moderni.",
-    scope: "Mediazione culturale, comunicazione del patrimonio, fondi fotografici e  librari moderni",
+    scope: "Mediazione culturale, comunicazione del patrimonio, fondi fotografici e librari moderni",
     status: "Attivo",
     channels: {
       concorsi: 65,
@@ -60,7 +59,7 @@ export const TEAM_MEMBERS = [
     group: "ricercatori",
     role: "Bibliotecaria storica",
     shortRole: "Storica antichista (romanista imperialista) · Catalogatrice di beni librari moderni",
-    bio: "Affianca le conoscenze storiche per la conservazione e la valorizzazione dei beni librari antichi, storici e moderni",
+    bio: "Affianca le conoscenze storiche per la conservazione e la valorizzazione dei beni librari antichi, storici e moderni.",
     scope: "Storia, fondi storici, catalogazione libraria",
     status: "Attivo",
     channels: {
@@ -72,11 +71,11 @@ export const TEAM_MEMBERS = [
   },
   {
     id: "lcs-05",
-    name: "Stefano De Luca ",
+    name: "Stefano De Luca",
     group: "ricercatori",
     role: "Bibliotecario della comunità",
     shortRole: "Information literacy, reference",
-    bio: "Lavora su percorsi alternativi ed educativi per valorizzare la biblioteca mettendo al centro l'utente ",
+    bio: "Lavora su percorsi alternativi ed educativi per valorizzare la biblioteca mettendo al centro l'utente.",
     scope: "Information literacy, educazione, valorizzazione della biblioteca, comunità",
     status: "Attivo",
     channels: {
@@ -86,13 +85,13 @@ export const TEAM_MEMBERS = [
       enti: 75
     }
   },
-   {
-    id: "lcs-05",
-    name: "Irene Ferro ",
+  {
+    id: "lcs-06",
+    name: "Irene Ferro",
     group: "ricercatori",
     role: "Operatrice museale",
     shortRole: "Valorizzazione e comunicazione del patrimonio",
-    bio: "Lavora su percorsi alternativi ed educativi per valorizzare la biblioteca mettendo al centro l'utente ",
+    bio: "Cura la valorizzazione e la comunicazione delle collezioni museali, affiancando percorsi educativi e di mediazione culturale.",
     scope: "Information literacy, educazione, valorizzazione delle collezioni",
     status: "Attivo",
     channels: {
@@ -101,5 +100,5 @@ export const TEAM_MEMBERS = [
       fondazioni: 65,
       enti: 75
     }
-  },
+  }
 ];
