@@ -4,6 +4,7 @@ export const TEAM_GROUPS = {
   redattori: "Redattori"
 };
 
+
 export const TEAM_MEMBERS = [
   {
     id: "lcs-01",
